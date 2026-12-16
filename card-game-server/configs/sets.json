@@ -1,0 +1,84 @@
+[
+  {
+    "id": 1,
+    "name": "梁山聚义套",
+    "group": "armor",
+    "bonuses": [
+      {
+        "pieces": 3,
+        "pct": {
+          "atk": 1200
+        }
+      },
+      {
+        "pieces": 6,
+        "pct": {
+          "atk": 1800
+        },
+        "skill": "聚义先声",
+        "buff": {
+          "type": "ATK_UP",
+          "prob": 10000,
+          "value": 1500,
+          "duration": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "铁壁金钟套",
+    "group": "armor",
+    "bonuses": [
+      {
+        "pieces": 3,
+        "pct": {
+          "hp": 1500
+        }
+      },
+      {
+        "pieces": 6,
+        "pct": {
+          "def": 2000
+        },
+        "skill": "金钟护体",
+        "rage": 50
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "天罡神行套",
+    "group": "accessory",
+    "bonuses": [
+      {
+        "pieces": 3,
+        "flat": {
+          "spd": 15
+        },
+        "skill": "神行太保",
+        "rage": 50
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "玄冥噬魂套",
+    "group": "accessory",
+    "bonuses": [
+      {
+        "pieces": 3,
+        "pct": {
+          "atk": 1500
+        },
+        "skill": "玄冥煞气",
+        "buff": {
+          "type": "ATK_UP",
+          "prob": 10000,
+          "value": 2000,
+          "duration": 2
+        }
+      }
+    ]
+  }
+]

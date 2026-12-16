@@ -1,0 +1,16 @@
+.tools/
+bin/
+dist/
+*.exe
+*.test
+*.out
+*.prof
+coverage.*
+.vscode/
+.idea/
+*.swp
+*.tmp
+*.log
+.env
+.DS_Store
+Thumbs.db

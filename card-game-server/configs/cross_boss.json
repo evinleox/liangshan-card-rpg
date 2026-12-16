@@ -1,0 +1,97 @@
+[
+  {
+    "id": 9001,
+    "name": "方腊魔君",
+    "base": {
+      "hp": 10000000,
+      "atk": 350,
+      "def": 155,
+      "spd": 105
+    },
+    "normal_skill_ids": [
+      10101,
+      10102,
+      10103
+    ],
+    "ultimate_skill_id": 10104,
+    "daily_limit": 3,
+    "top": 50,
+    "title_days": 7,
+    "participation": [
+      {
+        "kind": "gold",
+        "id": 0,
+        "count": 2000
+      },
+      {
+        "kind": "diamond",
+        "id": 0,
+        "count": 50
+      }
+    ],
+    "weekly": [
+      {
+        "from": 1,
+        "to": 1,
+        "title_id": 1,
+        "title": "梁山第一猛将",
+        "rewards": [
+          {
+            "kind": "diamond",
+            "id": 0,
+            "count": 2000
+          },
+          {
+            "kind": "fragment",
+            "id": 301002,
+            "count": 30
+          }
+        ]
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "title_id": 2,
+        "title": "天罡战神",
+        "rewards": [
+          {
+            "kind": "diamond",
+            "id": 0,
+            "count": 1200
+          },
+          {
+            "kind": "fragment",
+            "id": 301002,
+            "count": 15
+          }
+        ]
+      },
+      {
+        "from": 4,
+        "to": 10,
+        "title_id": 3,
+        "title": "聚义先锋",
+        "rewards": [
+          {
+            "kind": "diamond",
+            "id": 0,
+            "count": 800
+          }
+        ]
+      },
+      {
+        "from": 11,
+        "to": 50,
+        "title_id": 4,
+        "title": "梁山好汉",
+        "rewards": [
+          {
+            "kind": "diamond",
+            "id": 0,
+            "count": 400
+          }
+        ]
+      }
+    ]
+  }
+]

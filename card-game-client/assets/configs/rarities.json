@@ -1,0 +1,5 @@
+[
+  {"id": 1, "name": "R", "scale": 10000, "fragments": 0, "gold": 0},
+  {"id": 2, "name": "SR", "scale": 12500, "fragments": 60, "gold": 10000},
+  {"id": 3, "name": "SSR", "scale": 16000, "fragments": 120, "gold": 30000}
+]

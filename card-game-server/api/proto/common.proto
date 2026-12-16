@@ -1,0 +1,139 @@
+syntax = "proto3";
+package card;
+option go_package = "card-game-server/pkg/pb";
+
+enum ErrorCode {
+  OK = 0;
+  ERR_INTERNAL = 1;
+  ERR_INVALID_ARGUMENT = 2;
+  ERR_CONFIG_NOT_FOUND = 3;
+  ERR_ACCOUNT_INVALID = 4;
+  ERR_PASSWORD_INVALID = 5;
+  ERR_TOKEN_INVALID = 6;
+  ERR_TOKEN_EXPIRED = 7;
+  ERR_AUTH_REQUIRED = 8;
+  ERR_DUPLICATE_LOGIN = 9;
+  ERR_HEARTBEAT_TIMEOUT = 10;
+  ERR_UNKNOWN_CMD = 11;
+  ERR_INVALID_PACKET = 12;
+  ERR_SERVER_BUSY = 13;
+  ERR_PLAYER_NOT_FOUND = 14;
+  ERR_CURRENCY_NOT_ENOUGH = 15;
+  ERR_ITEM_NOT_ENOUGH = 16;
+  ERR_GACHA_POOL_NOT_FOUND = 17;
+  ERR_INVALID_DRAW_COUNT = 18;
+  ERR_HERO_NOT_FOUND = 19;
+  ERR_HERO_ALREADY_OWNED = 20;
+  ERR_FRAGMENT_NOT_ENOUGH = 21;
+  ERR_EQUIP_NOT_FOUND = 22;
+  ERR_EQUIP_NOT_OWNED = 23;
+  ERR_INVALID_SLOT = 24;
+  ERR_SLOT_EMPTY = 25;
+  ERR_INVALID_FORMATION = 26;
+  ERR_INVALID_POSITION = 27;
+  ERR_DUPLICATE_HERO = 28;
+  ERR_HERO_NOT_OWNED = 29;
+  ERR_STAGE_NOT_FOUND = 30;
+  ERR_STAGE_LOCKED = 31;
+  ERR_INVALID_TARGET = 32;
+  ERR_OPPONENT_NOT_FOUND = 33;
+  ERR_SNAPSHOT_NOT_FOUND = 34;
+  ERR_HERO_MAX_RARITY = 35;
+  ERR_HERO_MAX_STAR = 36;
+  ERR_MODULE_DISABLED = 37;
+  ERR_ALREADY_CLAIMED = 38;
+  ERR_DAILY_LIMIT_REACHED = 39;
+  ERR_EQUIP_HERO_MISMATCH = 40;
+  ERR_PURCHASE_LIMIT_REACHED = 41;
+  ERR_CARD_INACTIVE = 42;
+  ERR_LEVEL_LOCKED = 43;
+  ERR_PREMIUM_LOCKED = 44;
+  ERR_ALREADY_UNLOCKED = 45;
+  ERR_TITLE_NOT_OWNED = 46;
+  ERR_TITLE_EXPIRED = 47;
+  ERR_NO_WEEKLY_REWARD = 48;
+  ERR_BOSS_PERIOD_CHANGED = 49;
+}
+message Error { ErrorCode code = 1; }
+message Attr { int64 hp = 1; int64 atk = 2; int64 def = 3; int64 spd = 4; }
+message Hero {
+  int32 hero_id = 1;
+  int32 level = 2;
+  int32 star = 3;
+  repeated int64 equip_uids = 4; // Slots 0..9, zero means empty.
+  Attr attr = 5;
+  int64 power = 6;
+  string rarity = 7;
+}
+message Affix { Attr flat = 1; Attr pct = 2; }
+message StartBuff { string type = 1; int32 duration = 2; int64 value = 3; }
+message Equip {
+  int64 equip_uid = 1;
+  int32 cfg_id = 2;
+  int32 slot = 3;
+  int32 level = 4;
+  Attr flat = 5;
+  Attr pct = 6;
+  int32 owner_hero_id = 7;
+  int32 set_id = 8;
+  repeated Affix affixes = 9;
+  int32 exclusive_hero_id = 10;
+}
+message Item { int32 item_id = 1; int64 count = 2; }
+message Reward { string kind = 1; int32 id = 2; int64 count = 3; }
+enum FormationType { FORMATION_UNSPECIFIED = 0; FORMATION_PVE = 1; FORMATION_PVP_DEF = 2; }
+message Position { int32 pos = 1; int32 hero_id = 2; }
+message Formation { FormationType type = 1; repeated Position members = 2; }
+message UnitSnap {
+  int32 pos = 1;
+  int32 hero_id = 2;
+  Attr attr = 3;
+  int32 normal_skill_id = 4;
+  int32 ultimate_skill_id = 5;
+  int32 rage = 6;
+  repeated int32 normal_skill_ids = 7;
+  string rarity = 8;
+  int32 star = 9;
+  repeated StartBuff start_buffs = 10;
+}
+message FormationSnap { repeated UnitSnap units = 1; }
+message RankEntry { int64 uid = 1; string nickname = 2; int64 score = 3; int32 rank = 4; int64 power = 5; }
+message PvpSnapshot { RankEntry player = 1; FormationSnap defense = 2; }
+message UnitRef { bool attacker = 1; int32 pos = 2; }
+message EffectLog {
+  UnitRef target = 1;
+  string kind = 2;
+  int64 amount = 3;
+  int64 hp_after = 4;
+  int32 rage_after = 5;
+  string buff = 6;
+  int32 duration = 7;
+}
+message ActionEvent {
+  UnitRef actor = 1;
+  string kind = 2;
+  int32 skill_id = 3;
+  repeated EffectLog effects = 4;
+}
+message RoundLog { int32 round = 1; repeated ActionEvent events = 2; }
+message BattleReport {
+  int64 seed = 1;
+  FormationSnap attacker = 2;
+  FormationSnap defender = 3;
+  repeated RoundLog rounds = 4;
+  bool attacker_won = 5;
+  bool timeout = 6;
+  int64 total_damage = 7;
+}
+
+message PlayerTitle {
+  int32 title_id = 1;
+  string name = 2;
+  int64 expire_at = 3; // Exclusive Unix timestamp in seconds.
+}
+
+message BossRankEntry {
+  int64 uid = 1;
+  int64 damage = 2;
+  int32 rank = 3;
+}

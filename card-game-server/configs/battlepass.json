@@ -1,0 +1,131 @@
+[
+  {
+    "id": 1,
+    "exp_per_level": 100,
+    "campaign": 100,
+    "arena": 50,
+    "gacha": 10,
+    "levels": [
+      {
+        "free": {
+          "kind": "gold",
+          "count": 1000,
+          "id": 0
+        },
+        "premium": {
+          "kind": "diamond",
+          "count": 100,
+          "id": 0
+        }
+      },
+      {
+        "free": {
+          "kind": "gold",
+          "count": 2000,
+          "id": 0
+        },
+        "premium": {
+          "kind": "diamond",
+          "count": 200,
+          "id": 0
+        }
+      },
+      {
+        "free": {
+          "kind": "gold",
+          "count": 3000,
+          "id": 0
+        },
+        "premium": {
+          "kind": "diamond",
+          "count": 300,
+          "id": 0
+        }
+      },
+      {
+        "free": {
+          "kind": "gold",
+          "count": 4000,
+          "id": 0
+        },
+        "premium": {
+          "kind": "diamond",
+          "count": 400,
+          "id": 0
+        }
+      },
+      {
+        "free": {
+          "kind": "gold",
+          "count": 5000,
+          "id": 0
+        },
+        "premium": {
+          "kind": "diamond",
+          "count": 500,
+          "id": 0
+        }
+      },
+      {
+        "free": {
+          "kind": "gold",
+          "count": 6000,
+          "id": 0
+        },
+        "premium": {
+          "kind": "diamond",
+          "count": 600,
+          "id": 0
+        }
+      },
+      {
+        "free": {
+          "kind": "gold",
+          "count": 7000,
+          "id": 0
+        },
+        "premium": {
+          "kind": "diamond",
+          "count": 700,
+          "id": 0
+        }
+      },
+      {
+        "free": {
+          "kind": "gold",
+          "count": 8000,
+          "id": 0
+        },
+        "premium": {
+          "kind": "diamond",
+          "count": 800,
+          "id": 0
+        }
+      },
+      {
+        "free": {
+          "kind": "gold",
+          "count": 9000,
+          "id": 0
+        },
+        "premium": {
+          "kind": "diamond",
+          "count": 900,
+          "id": 0
+        }
+      },
+      {
+        "free": {
+          "kind": "gold",
+          "count": 10000,
+          "id": 0
+        },
+        "premium": {
+          "kind": "diamond",
+          "count": 1000,
+          "id": 0
+        }
+      }
+    ]
+  }
+]

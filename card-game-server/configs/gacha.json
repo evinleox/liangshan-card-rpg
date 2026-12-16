@@ -1,0 +1,384 @@
+[
+  {
+    "id": 1,
+    "name": "聚义厅寻访",
+    "currency": "diamond",
+    "single_cost": 300,
+    "ten_cost": 2700,
+    "pity": 50,
+    "drops": [
+      {
+        "fragment_id": 201001,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201001,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201001,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      },
+      {
+        "fragment_id": 201002,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201002,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201002,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      },
+      {
+        "fragment_id": 201003,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201003,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201003,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      },
+      {
+        "fragment_id": 201004,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201004,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201004,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      },
+      {
+        "fragment_id": 201005,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201005,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201005,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      },
+      {
+        "fragment_id": 201006,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201006,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201006,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      },
+      {
+        "fragment_id": 201007,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201007,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201007,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      },
+      {
+        "fragment_id": 201008,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201008,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201008,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      },
+      {
+        "fragment_id": 201009,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201009,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201009,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      },
+      {
+        "fragment_id": 201010,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201010,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 201010,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      }
+    ],
+    "kind": "hero"
+  },
+  {
+    "id": 2,
+    "name": "神兵寻访",
+    "currency": "diamond",
+    "single_cost": 300,
+    "ten_cost": 2700,
+    "pity": 50,
+    "drops": [
+      {
+        "fragment_id": 301001,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301001,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301001,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      },
+      {
+        "fragment_id": 301002,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301002,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301002,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      },
+      {
+        "fragment_id": 301003,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301003,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301003,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      },
+      {
+        "fragment_id": 301004,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301004,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301004,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      },
+      {
+        "fragment_id": 301005,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301005,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301005,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      },
+      {
+        "fragment_id": 301006,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301006,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301006,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      },
+      {
+        "fragment_id": 301007,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301007,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301007,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      },
+      {
+        "fragment_id": 301008,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301008,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301008,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      },
+      {
+        "fragment_id": 301009,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301009,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301009,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      },
+      {
+        "fragment_id": 301010,
+        "count": 5,
+        "weight": 700,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301010,
+        "count": 10,
+        "weight": 260,
+        "pity_target": false
+      },
+      {
+        "fragment_id": 301010,
+        "count": 30,
+        "weight": 40,
+        "pity_target": true
+      }
+    ],
+    "kind": "weapon"
+  }
+]

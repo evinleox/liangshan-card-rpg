@@ -1,0 +1,560 @@
+[
+  {
+    "id": 4001,
+    "name": "聚义令旗",
+    "slot": 0,
+    "exclusive_hero_id": 1001,
+    "fragment_id": 301001,
+    "need_fragments": 30,
+    "flat": {
+      "atk": 75
+    },
+    "pct": {
+      "atk": 1000
+    }
+  },
+  {
+    "id": 4002,
+    "name": "水磨禅杖",
+    "slot": 0,
+    "exclusive_hero_id": 1002,
+    "fragment_id": 301002,
+    "need_fragments": 30,
+    "flat": {
+      "atk": 77
+    },
+    "pct": {
+      "atk": 1000
+    }
+  },
+  {
+    "id": 4003,
+    "name": "麒麟黄金枪",
+    "slot": 0,
+    "exclusive_hero_id": 1003,
+    "fragment_id": 301003,
+    "need_fragments": 30,
+    "flat": {
+      "atk": 79
+    },
+    "pct": {
+      "atk": 1000
+    }
+  },
+  {
+    "id": 4004,
+    "name": "天机羽扇",
+    "slot": 0,
+    "exclusive_hero_id": 1004,
+    "fragment_id": 301004,
+    "need_fragments": 30,
+    "flat": {
+      "atk": 81
+    },
+    "pct": {
+      "atk": 1000
+    }
+  },
+  {
+    "id": 4005,
+    "name": "松纹古定剑",
+    "slot": 0,
+    "exclusive_hero_id": 1005,
+    "fragment_id": 301005,
+    "need_fragments": 30,
+    "flat": {
+      "atk": 83
+    },
+    "pct": {
+      "atk": 1000
+    }
+  },
+  {
+    "id": 4006,
+    "name": "青龙偃月刀",
+    "slot": 0,
+    "exclusive_hero_id": 1006,
+    "fragment_id": 301006,
+    "need_fragments": 30,
+    "flat": {
+      "atk": 85
+    },
+    "pct": {
+      "atk": 1000
+    }
+  },
+  {
+    "id": 4007,
+    "name": "丈八蛇矛",
+    "slot": 0,
+    "exclusive_hero_id": 1007,
+    "fragment_id": 301007,
+    "need_fragments": 30,
+    "flat": {
+      "atk": 87
+    },
+    "pct": {
+      "atk": 1000
+    }
+  },
+  {
+    "id": 4008,
+    "name": "李广雕弓",
+    "slot": 0,
+    "exclusive_hero_id": 1008,
+    "fragment_id": 301008,
+    "need_fragments": 30,
+    "flat": {
+      "atk": 89
+    },
+    "pct": {
+      "atk": 1000
+    }
+  },
+  {
+    "id": 4009,
+    "name": "雪花镔铁双戒刀",
+    "slot": 0,
+    "exclusive_hero_id": 1009,
+    "fragment_id": 301009,
+    "need_fragments": 30,
+    "flat": {
+      "atk": 91
+    },
+    "pct": {
+      "atk": 1000
+    }
+  },
+  {
+    "id": 4010,
+    "name": "宣花双板斧",
+    "slot": 0,
+    "exclusive_hero_id": 1010,
+    "fragment_id": 301010,
+    "need_fragments": 30,
+    "flat": {
+      "atk": 93
+    },
+    "pct": {
+      "atk": 1000
+    }
+  },
+  {
+    "id": 3011,
+    "name": "梁山聚义盔",
+    "slot": 1,
+    "set_id": 1,
+    "flat": {
+      "hp": 250
+    },
+    "pct": {},
+    "affixes": [
+      {
+        "flat": {
+          "hp": 25
+        }
+      },
+      {
+        "pct": {
+          "atk": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": 3012,
+    "name": "梁山聚义甲",
+    "slot": 2,
+    "set_id": 1,
+    "flat": {
+      "hp": 120,
+      "def": 25
+    },
+    "pct": {},
+    "affixes": [
+      {
+        "flat": {
+          "hp": 30
+        }
+      },
+      {
+        "pct": {
+          "atk": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": 3013,
+    "name": "梁山聚义护腕",
+    "slot": 3,
+    "set_id": 1,
+    "flat": {
+      "atk": 20,
+      "def": 15
+    },
+    "pct": {},
+    "affixes": [
+      {
+        "flat": {
+          "hp": 35
+        }
+      },
+      {
+        "pct": {
+          "atk": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": 3014,
+    "name": "梁山聚义护裆",
+    "slot": 4,
+    "set_id": 1,
+    "flat": {
+      "def": 12
+    },
+    "pct": {
+      "hp": 1200
+    },
+    "affixes": [
+      {
+        "flat": {
+          "hp": 40
+        }
+      },
+      {
+        "pct": {
+          "atk": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": 3015,
+    "name": "梁山聚义护腿",
+    "slot": 5,
+    "set_id": 1,
+    "flat": {
+      "hp": 110,
+      "spd": 6
+    },
+    "pct": {},
+    "affixes": [
+      {
+        "flat": {
+          "hp": 45
+        }
+      },
+      {
+        "pct": {
+          "atk": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": 3016,
+    "name": "梁山聚义靴",
+    "slot": 6,
+    "set_id": 1,
+    "flat": {
+      "spd": 14
+    },
+    "pct": {},
+    "affixes": [
+      {
+        "flat": {
+          "hp": 50
+        }
+      },
+      {
+        "pct": {
+          "atk": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": 3021,
+    "name": "铁壁金钟盔",
+    "slot": 1,
+    "set_id": 2,
+    "flat": {
+      "hp": 250
+    },
+    "pct": {},
+    "affixes": [
+      {
+        "flat": {
+          "hp": 25
+        }
+      },
+      {
+        "pct": {
+          "def": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": 3022,
+    "name": "铁壁金钟甲",
+    "slot": 2,
+    "set_id": 2,
+    "flat": {
+      "hp": 120,
+      "def": 25
+    },
+    "pct": {},
+    "affixes": [
+      {
+        "flat": {
+          "hp": 30
+        }
+      },
+      {
+        "pct": {
+          "def": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": 3023,
+    "name": "铁壁金钟护腕",
+    "slot": 3,
+    "set_id": 2,
+    "flat": {
+      "atk": 20,
+      "def": 15
+    },
+    "pct": {},
+    "affixes": [
+      {
+        "flat": {
+          "hp": 35
+        }
+      },
+      {
+        "pct": {
+          "def": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": 3024,
+    "name": "铁壁金钟护裆",
+    "slot": 4,
+    "set_id": 2,
+    "flat": {
+      "def": 12
+    },
+    "pct": {
+      "hp": 1200
+    },
+    "affixes": [
+      {
+        "flat": {
+          "hp": 40
+        }
+      },
+      {
+        "pct": {
+          "def": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": 3025,
+    "name": "铁壁金钟护腿",
+    "slot": 5,
+    "set_id": 2,
+    "flat": {
+      "hp": 110,
+      "spd": 6
+    },
+    "pct": {},
+    "affixes": [
+      {
+        "flat": {
+          "hp": 45
+        }
+      },
+      {
+        "pct": {
+          "def": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": 3026,
+    "name": "铁壁金钟靴",
+    "slot": 6,
+    "set_id": 2,
+    "flat": {
+      "spd": 14
+    },
+    "pct": {},
+    "affixes": [
+      {
+        "flat": {
+          "hp": 50
+        }
+      },
+      {
+        "pct": {
+          "def": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": 3037,
+    "name": "天罡神行戒",
+    "slot": 7,
+    "set_id": 3,
+    "flat": {
+      "spd": 9
+    },
+    "pct": {
+      "atk": 850
+    },
+    "affixes": [
+      {
+        "flat": {
+          "hp": 55
+        }
+      },
+      {
+        "pct": {
+          "atk": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": 3038,
+    "name": "天罡神行项链",
+    "slot": 8,
+    "set_id": 3,
+    "flat": {
+      "atk": 25
+    },
+    "pct": {
+      "hp": 650
+    },
+    "affixes": [
+      {
+        "flat": {
+          "hp": 60
+        }
+      },
+      {
+        "pct": {
+          "atk": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": 3039,
+    "name": "天罡神行手镯",
+    "slot": 9,
+    "set_id": 3,
+    "flat": {
+      "atk": 20
+    },
+    "pct": {
+      "def": 850
+    },
+    "affixes": [
+      {
+        "flat": {
+          "hp": 65
+        }
+      },
+      {
+        "pct": {
+          "atk": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": 3047,
+    "name": "玄冥噬魂戒",
+    "slot": 7,
+    "set_id": 4,
+    "flat": {
+      "spd": 9
+    },
+    "pct": {
+      "atk": 850
+    },
+    "affixes": [
+      {
+        "flat": {
+          "hp": 55
+        }
+      },
+      {
+        "pct": {
+          "def": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": 3048,
+    "name": "玄冥噬魂项链",
+    "slot": 8,
+    "set_id": 4,
+    "flat": {
+      "atk": 25
+    },
+    "pct": {
+      "hp": 650
+    },
+    "affixes": [
+      {
+        "flat": {
+          "hp": 60
+        }
+      },
+      {
+        "pct": {
+          "def": 100
+        }
+      }
+    ]
+  },
+  {
+    "id": 3049,
+    "name": "玄冥噬魂手镯",
+    "slot": 9,
+    "set_id": 4,
+    "flat": {
+      "atk": 20
+    },
+    "pct": {
+      "def": 850
+    },
+    "affixes": [
+      {
+        "flat": {
+          "hp": 65
+        }
+      },
+      {
+        "pct": {
+          "def": 100
+        }
+      }
+    ]
+  }
+]

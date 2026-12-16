@@ -1,0 +1,9 @@
+{
+  "campaign": true,
+  "arena": true,
+  "gacha": true,
+  "battlepass": true,
+  "monthlycard": true,
+  "shop": true,
+  "cross_boss": true
+}

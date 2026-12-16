@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "currency": "gold",
+    "price": 500,
+    "limit_type": "daily",
+    "limit": 3,
+    "reward": {
+      "kind": "fragment",
+      "count": 5,
+      "id": 201001
+    }
+  },
+  {
+    "id": 2,
+    "currency": "diamond",
+    "price": 200,
+    "limit_type": "lifetime",
+    "limit": 1,
+    "reward": {
+      "kind": "equip",
+      "count": 1,
+      "id": 3011
+    }
+  },
+  {
+    "id": 3,
+    "currency": "gold",
+    "price": 100,
+    "limit_type": "none",
+    "limit": 0,
+    "reward": {
+      "kind": "item",
+      "count": 1,
+      "id": 501001
+    }
+  },
+  {
+    "id": 4,
+    "currency": "diamond",
+    "price": 120,
+    "limit_type": "daily",
+    "limit": 2,
+    "reward": {
+      "kind": "fragment",
+      "count": 5,
+      "id": 301007
+    }
+  }
+]

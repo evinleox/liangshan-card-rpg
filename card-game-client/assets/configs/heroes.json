@@ -1,0 +1,232 @@
+[
+  {
+    "id": 1001,
+    "name": "宋江",
+    "title": "及时雨",
+    "role": "辅助",
+    "rarity": "R",
+    "starter": false,
+    "fragment_id": 201001,
+    "need_fragments": 30,
+    "base": {
+      "hp": 1800,
+      "atk": 220,
+      "def": 140,
+      "spd": 132
+    },
+    "normal_skill_ids": [
+      10011,
+      10012,
+      10013
+    ],
+    "ultimate_skill_id": 10014,
+    "guide_pos": 3
+  },
+  {
+    "id": 1002,
+    "name": "鲁智深",
+    "title": "花和尚",
+    "role": "护卫",
+    "rarity": "R",
+    "starter": true,
+    "fragment_id": 201002,
+    "need_fragments": 30,
+    "base": {
+      "hp": 2350,
+      "atk": 225,
+      "def": 190,
+      "spd": 92
+    },
+    "normal_skill_ids": [
+      10021,
+      10022,
+      10023
+    ],
+    "ultimate_skill_id": 10024,
+    "guide_pos": 1
+  },
+  {
+    "id": 1003,
+    "name": "卢俊义",
+    "title": "玉麒麟",
+    "role": "战士",
+    "rarity": "R",
+    "starter": false,
+    "fragment_id": 201003,
+    "need_fragments": 30,
+    "base": {
+      "hp": 2000,
+      "atk": 310,
+      "def": 155,
+      "spd": 112
+    },
+    "normal_skill_ids": [
+      10031,
+      10032,
+      10033
+    ],
+    "ultimate_skill_id": 10034,
+    "guide_pos": 0
+  },
+  {
+    "id": 1004,
+    "name": "吴用",
+    "title": "智多星",
+    "role": "辅助",
+    "rarity": "R",
+    "starter": false,
+    "fragment_id": 201004,
+    "need_fragments": 30,
+    "base": {
+      "hp": 1720,
+      "atk": 230,
+      "def": 130,
+      "spd": 138
+    },
+    "normal_skill_ids": [
+      10041,
+      10042,
+      10043
+    ],
+    "ultimate_skill_id": 10044,
+    "guide_pos": 0
+  },
+  {
+    "id": 1005,
+    "name": "公孙胜",
+    "title": "入云龙",
+    "role": "法师",
+    "rarity": "R",
+    "starter": false,
+    "fragment_id": 201005,
+    "need_fragments": 30,
+    "base": {
+      "hp": 1620,
+      "atk": 330,
+      "def": 120,
+      "spd": 116
+    },
+    "normal_skill_ids": [
+      10051,
+      10052,
+      10053
+    ],
+    "ultimate_skill_id": 10054,
+    "guide_pos": 4
+  },
+  {
+    "id": 1006,
+    "name": "关胜",
+    "title": "大刀",
+    "role": "护卫",
+    "rarity": "R",
+    "starter": false,
+    "fragment_id": 201006,
+    "need_fragments": 30,
+    "base": {
+      "hp": 2400,
+      "atk": 240,
+      "def": 195,
+      "spd": 96
+    },
+    "normal_skill_ids": [
+      10061,
+      10062,
+      10063
+    ],
+    "ultimate_skill_id": 10064,
+    "guide_pos": 0
+  },
+  {
+    "id": 1007,
+    "name": "林冲",
+    "title": "豹子头",
+    "role": "战士",
+    "rarity": "R",
+    "starter": false,
+    "fragment_id": 201007,
+    "need_fragments": 30,
+    "base": {
+      "hp": 1920,
+      "atk": 305,
+      "def": 150,
+      "spd": 118
+    },
+    "normal_skill_ids": [
+      10071,
+      10072,
+      10073
+    ],
+    "ultimate_skill_id": 10074,
+    "guide_pos": 2
+  },
+  {
+    "id": 1008,
+    "name": "花荣",
+    "title": "小李广",
+    "role": "游侠",
+    "rarity": "R",
+    "starter": false,
+    "fragment_id": 201008,
+    "need_fragments": 30,
+    "base": {
+      "hp": 1550,
+      "atk": 325,
+      "def": 115,
+      "spd": 128
+    },
+    "normal_skill_ids": [
+      10081,
+      10082,
+      10083
+    ],
+    "ultimate_skill_id": 10084,
+    "guide_pos": 5
+  },
+  {
+    "id": 1009,
+    "name": "武松",
+    "title": "行者",
+    "role": "刺客",
+    "rarity": "R",
+    "starter": false,
+    "fragment_id": 201009,
+    "need_fragments": 30,
+    "base": {
+      "hp": 1750,
+      "atk": 335,
+      "def": 130,
+      "spd": 126
+    },
+    "normal_skill_ids": [
+      10091,
+      10092,
+      10093
+    ],
+    "ultimate_skill_id": 10094,
+    "guide_pos": 0
+  },
+  {
+    "id": 1010,
+    "name": "李逵",
+    "title": "黑旋风",
+    "role": "狂战",
+    "rarity": "R",
+    "starter": false,
+    "fragment_id": 201010,
+    "need_fragments": 30,
+    "base": {
+      "hp": 1900,
+      "atk": 320,
+      "def": 125,
+      "spd": 108
+    },
+    "normal_skill_ids": [
+      10101,
+      10102,
+      10103
+    ],
+    "ultimate_skill_id": 10104,
+    "guide_pos": 0
+  }
+]

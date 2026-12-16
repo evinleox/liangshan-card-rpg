@@ -1,0 +1,386 @@
+[
+  {
+    "id": 10011,
+    "name": "仁义挥令",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 9500,
+    "style": "ranged_proj"
+  },
+  {
+    "id": 10012,
+    "name": "疏财济困",
+    "target": "TARGET_ALLY_ALL",
+    "ratio": 0,
+    "style": "ally_aura",
+    "buff": {
+      "type": "ATK_UP",
+      "prob": 10000,
+      "duration": 1,
+      "value": 1200
+    }
+  },
+  {
+    "id": 10013,
+    "name": "聚义点兵",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 11500,
+    "style": "ranged_proj"
+  },
+  {
+    "id": 10014,
+    "name": "替天行道",
+    "style": "ally_aura",
+    "effects": [
+      {"kind": "BUFF", "target": "TARGET_ALLY_ALL", "buff": {"type": "ATK_UP", "prob": 10000, "duration": 2, "value": 2500}},
+      {"kind": "HEAL", "target": "TARGET_ALLY_ALL", "ratio": 6000}
+    ]
+  },
+  {
+    "id": 10021,
+    "name": "水磨禅杖",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 10000,
+    "style": "melee_dash"
+  },
+  {
+    "id": 10022,
+    "name": "拳打镇关",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 11500,
+    "style": "melee_dash",
+    "buff": {
+      "type": "STUN",
+      "prob": 2000,
+      "duration": 1,
+      "value": 0
+    }
+  },
+  {
+    "id": 10023,
+    "name": "疯魔杖法",
+    "target": "TARGET_ENEMY_ALL",
+    "ratio": 7500,
+    "style": "aoe_sky"
+  },
+  {
+    "id": 10024,
+    "name": "倒拔垂杨",
+    "style": "melee_dash",
+    "effects": [
+      {"kind": "DAMAGE", "target": "TARGET_FRONT_SINGLE", "ratio": 15500},
+      {"kind": "BUFF", "target": "TARGET_FRONT_SINGLE", "buff": {"type": "STUN", "prob": 4500, "duration": 1, "value": 0}},
+      {"kind": "SHIELD", "target": "TARGET_SELF", "ratio": 8000, "duration": 2}
+    ]
+  },
+  {
+    "id": 10031,
+    "name": "麒麟棍影",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 10500,
+    "style": "melee_dash"
+  },
+  {
+    "id": 10032,
+    "name": "枪棒双绝",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 12500,
+    "style": "melee_dash"
+  },
+  {
+    "id": 10033,
+    "name": "破军挑刺",
+    "target": "TARGET_LOWEST_HP",
+    "ratio": 13000,
+    "style": "melee_dash"
+  },
+  {
+    "id": 10034,
+    "name": "麒麟破阵",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 21000,
+    "style": "melee_dash"
+  },
+  {
+    "id": 10041,
+    "name": "羽扇轻挥",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 9500,
+    "style": "ranged_proj"
+  },
+  {
+    "id": 10042,
+    "name": "铜链锁敌",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 10000,
+    "style": "ranged_proj",
+    "buff": {
+      "type": "STUN",
+      "prob": 2000,
+      "duration": 1,
+      "value": 0
+    }
+  },
+  {
+    "id": 10043,
+    "name": "运筹帷幄",
+    "target": "TARGET_ALLY_ALL",
+    "ratio": 0,
+    "style": "ally_aura",
+    "buff": {
+      "type": "ATK_UP",
+      "prob": 10000,
+      "duration": 1,
+      "value": 1400
+    }
+  },
+  {
+    "id": 10044,
+    "name": "奇谋定策",
+    "target": "TARGET_ALLY_ALL",
+    "ratio": 0,
+    "style": "ally_aura",
+    "buff": {
+      "type": "ATK_UP",
+      "prob": 10000,
+      "duration": 2,
+      "value": 2800
+    }
+  },
+  {
+    "id": 10051,
+    "name": "松纹剑诀",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 10000,
+    "style": "ranged_proj"
+  },
+  {
+    "id": 10052,
+    "name": "呼风唤雨",
+    "target": "TARGET_ENEMY_ALL",
+    "ratio": 8000,
+    "style": "aoe_sky"
+  },
+  {
+    "id": 10053,
+    "name": "掌心雷符",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 11000,
+    "style": "ranged_proj",
+    "buff": {
+      "type": "POISON",
+      "prob": 4000,
+      "duration": 2,
+      "value": 2500
+    }
+  },
+  {
+    "id": 10054,
+    "name": "五雷天心法",
+    "target": "TARGET_ENEMY_ALL",
+    "ratio": 12500,
+    "style": "aoe_sky",
+    "buff": {
+      "type": "POISON",
+      "prob": 5500,
+      "duration": 2,
+      "value": 4000
+    }
+  },
+  {
+    "id": 10061,
+    "name": "青龙横劈",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 10000,
+    "style": "melee_dash"
+  },
+  {
+    "id": 10062,
+    "name": "刀背震敌",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 11000,
+    "style": "melee_dash",
+    "buff": {
+      "type": "STUN",
+      "prob": 2500,
+      "duration": 1,
+      "value": 0
+    }
+  },
+  {
+    "id": 10063,
+    "name": "义勇斩浪",
+    "target": "TARGET_ENEMY_ALL",
+    "ratio": 8000,
+    "style": "aoe_sky"
+  },
+  {
+    "id": 10064,
+    "name": "青龙偃月斩",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 16500,
+    "style": "melee_dash",
+    "buff": {
+      "type": "STUN",
+      "prob": 4500,
+      "duration": 1,
+      "value": 0
+    }
+  },
+  {
+    "id": 10071,
+    "name": "丈八蛇矛",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 10500,
+    "style": "melee_dash"
+  },
+  {
+    "id": 10072,
+    "name": "回马挑枪",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 12000,
+    "style": "melee_dash",
+    "buff": {
+      "type": "STUN",
+      "prob": 2000,
+      "duration": 1,
+      "value": 0
+    }
+  },
+  {
+    "id": 10073,
+    "name": "寒芒连刺",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 13500,
+    "style": "melee_dash"
+  },
+  {
+    "id": 10074,
+    "name": "风雪山神破",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 19500,
+    "style": "melee_dash",
+    "buff": {
+      "type": "STUN",
+      "prob": 3500,
+      "duration": 1,
+      "value": 0
+    }
+  },
+  {
+    "id": 10081,
+    "name": "银弓点射",
+    "target": "TARGET_LOWEST_HP",
+    "ratio": 10000,
+    "style": "ranged_proj"
+  },
+  {
+    "id": 10082,
+    "name": "落雁连珠",
+    "target": "TARGET_LOWEST_HP",
+    "ratio": 12000,
+    "style": "ranged_proj"
+  },
+  {
+    "id": 10083,
+    "name": "箭雨封阵",
+    "target": "TARGET_ENEMY_ALL",
+    "ratio": 8500,
+    "style": "aoe_sky"
+  },
+  {
+    "id": 10084,
+    "name": "百步穿杨",
+    "target": "TARGET_LOWEST_HP",
+    "ratio": 21500,
+    "style": "ranged_proj"
+  },
+  {
+    "id": 10091,
+    "name": "戒刀连斩",
+    "target": "TARGET_LOWEST_HP",
+    "ratio": 10500,
+    "style": "melee_dash"
+  },
+  {
+    "id": 10092,
+    "name": "玉环步法",
+    "target": "TARGET_LOWEST_HP",
+    "ratio": 12000,
+    "style": "melee_dash",
+    "buff": {
+      "type": "STUN",
+      "prob": 2000,
+      "duration": 1,
+      "value": 0
+    }
+  },
+  {
+    "id": 10093,
+    "name": "血溅鸳鸯",
+    "target": "TARGET_LOWEST_HP",
+    "ratio": 13500,
+    "style": "melee_dash",
+    "buff": {
+      "type": "POISON",
+      "prob": 3500,
+      "duration": 2,
+      "value": 2000
+    }
+  },
+  {
+    "id": 10094,
+    "name": "景阳伏虎",
+    "target": "TARGET_LOWEST_HP",
+    "ratio": 22000,
+    "style": "melee_dash",
+    "buff": {
+      "type": "STUN",
+      "prob": 4000,
+      "duration": 1,
+      "value": 0
+    }
+  },
+  {
+    "id": 10101,
+    "name": "板斧猛劈",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 10500,
+    "style": "melee_dash"
+  },
+  {
+    "id": 10102,
+    "name": "排头砍去",
+    "target": "TARGET_ENEMY_ALL",
+    "ratio": 8000,
+    "style": "aoe_sky",
+    "buff": {
+      "type": "POISON",
+      "prob": 3000,
+      "duration": 2,
+      "value": 2000
+    }
+  },
+  {
+    "id": 10103,
+    "name": "蛮牛冲撞",
+    "target": "TARGET_FRONT_SINGLE",
+    "ratio": 12500,
+    "style": "melee_dash",
+    "buff": {
+      "type": "STUN",
+      "prob": 2000,
+      "duration": 1,
+      "value": 0
+    }
+  },
+  {
+    "id": 10104,
+    "name": "黑旋风乱舞",
+    "style": "aoe_sky",
+    "effects": [
+      {"kind": "DAMAGE", "target": "TARGET_ENEMY_ALL", "ratio": 13000},
+      {"kind": "BUFF", "target": "TARGET_ENEMY_ALL", "buff": {"type": "POISON", "prob": 5000, "duration": 2, "value": 3500}},
+      {"kind": "LIFESTEAL", "target": "TARGET_SELF", "ratio": 3000}
+    ]
+  }
+]

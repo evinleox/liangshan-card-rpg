@@ -1,0 +1,11 @@
+.godot/
+*.import
+build/
+export_credentials.cfg
+android/build/
+android/.build_version
+*.keystore
+*.jks
+*.p12
+*.pfx
+__pycache__/

@@ -1,0 +1,400 @@
+syntax = "proto3";
+package card;
+option go_package = "card-game-server/pkg/pb";
+
+import "common.proto";
+
+enum CmdID {
+  CMD_UNSPECIFIED = 0;
+  CMD_AUTH_REQ = 1001;
+  CMD_AUTH_RESP = 1002;
+  CMD_HEARTBEAT_REQ = 1003;
+  CMD_HEARTBEAT_RESP = 1004;
+  CMD_PLAYER_INFO_REQ = 1005;
+  CMD_PLAYER_INFO_RESP = 1006;
+  CMD_GACHA_DRAW_REQ = 2001;
+  CMD_GACHA_DRAW_RESP = 2002;
+  CMD_SYNTHESIZE_HERO_REQ = 2003;
+  CMD_SYNTHESIZE_HERO_RESP = 2004;
+  CMD_BAG_LIST_REQ = 2005;
+  CMD_BAG_LIST_RESP = 2006;
+  CMD_HERO_LIST_REQ = 3001;
+  CMD_HERO_LIST_RESP = 3002;
+  CMD_EQUIP_ITEM_REQ = 3003;
+  CMD_EQUIP_ITEM_RESP = 3004;
+  CMD_UNEQUIP_ITEM_REQ = 3005;
+  CMD_UNEQUIP_ITEM_RESP = 3006;
+  CMD_SET_FORMATION_REQ = 3007;
+  CMD_SET_FORMATION_RESP = 3008;
+  CMD_UPGRADE_HERO_RARITY_REQ = 3009;
+  CMD_UPGRADE_HERO_RARITY_RESP = 3010;
+  CMD_UPGRADE_HERO_STAR_REQ = 3011;
+  CMD_UPGRADE_HERO_STAR_RESP = 3012;
+  CMD_PVE_CHALLENGE_REQ = 4001;
+  CMD_PVE_CHALLENGE_RESP = 4002;
+  CMD_PVP_LIST_OPPONENTS_REQ = 5001;
+  CMD_PVP_LIST_OPPONENTS_RESP = 5002;
+  CMD_PVP_CHALLENGE_REQ = 5003;
+  CMD_PVP_CHALLENGE_RESP = 5004;
+  CMD_PVP_RANK_REQ = 5005;
+  CMD_PVP_RANK_RESP = 5006;
+  CMD_KICK_NOTIFY = 1007;
+  CMD_SYNTHESIZE_WEAPON_REQ = 3013;
+  CMD_SYNTHESIZE_WEAPON_RESP = 3014;
+  CMD_ARENA_LIST_OPPONENTS_REQ = 5101;
+  CMD_ARENA_LIST_OPPONENTS_RESP = 5102;
+  CMD_ARENA_CHALLENGE_REQ = 5103;
+  CMD_ARENA_CHALLENGE_RESP = 5104;
+  CMD_ARENA_RANK_REQ = 5105;
+  CMD_ARENA_RANK_RESP = 5106;
+  CMD_SHOP_LIST_REQ = 6001;
+  CMD_SHOP_LIST_RESP = 6002;
+  CMD_SHOP_BUY_REQ = 6003;
+  CMD_SHOP_BUY_RESP = 6004;
+  CMD_MONTHLY_CARD_INFO_REQ = 6101;
+  CMD_MONTHLY_CARD_INFO_RESP = 6102;
+  CMD_MONTHLY_CARD_ACTIVATE_REQ = 6103;
+  CMD_MONTHLY_CARD_ACTIVATE_RESP = 6104;
+  CMD_MONTHLY_CARD_CLAIM_REQ = 6105;
+  CMD_MONTHLY_CARD_CLAIM_RESP = 6106;
+  CMD_BATTLE_PASS_INFO_REQ = 6201;
+  CMD_BATTLE_PASS_INFO_RESP = 6202;
+  CMD_BATTLE_PASS_UNLOCK_PREMIUM_REQ = 6203;
+  CMD_BATTLE_PASS_UNLOCK_PREMIUM_RESP = 6204;
+  CMD_BATTLE_PASS_CLAIM_REQ = 6205;
+  CMD_BATTLE_PASS_CLAIM_RESP = 6206;
+  CMD_EQUIP_TITLE_REQ = 3015;
+  CMD_EQUIP_TITLE_RESP = 3016;
+  CMD_CROSS_BOSS_INFO_REQ = 7001;
+  CMD_CROSS_BOSS_INFO_RESP = 7002;
+  CMD_CROSS_BOSS_CHALLENGE_REQ = 7003;
+  CMD_CROSS_BOSS_CHALLENGE_RESP = 7004;
+  CMD_CROSS_BOSS_RANK_REQ = 7005;
+  CMD_CROSS_BOSS_RANK_RESP = 7006;
+  CMD_CROSS_BOSS_CLAIM_WEEKLY_REWARD_REQ = 7007;
+  CMD_CROSS_BOSS_CLAIM_WEEKLY_REWARD_RESP = 7008;
+}
+enum KickReason { REASON_UNSPECIFIED = 0; REASON_DUPLICATE_LOGIN = 1; REASON_SHUTDOWN = 2; REASON_HEARTBEAT_TIMEOUT = 3; }
+message KickNotify { KickReason reason = 1; }
+
+message AuthReq {
+  int64 uid = 1;
+  string token = 2;
+}
+
+message AuthResp {
+  ErrorCode code = 1;
+}
+
+message HeartbeatReq {
+}
+
+message HeartbeatResp {
+  ErrorCode code = 1;
+  int64 server_time = 2;
+}
+
+message PlayerInfoReq {
+}
+
+message PlayerInfoResp {
+  ErrorCode code = 1;
+  int64 uid = 2;
+  string nickname = 3;
+  int64 diamond = 4;
+  int64 gold = 5;
+  int32 max_stage_id = 6;
+  int64 pvp_score = 7;
+  repeated Formation formations = 8;
+  repeated PlayerTitle titles = 9;
+  int32 equipped_title_id = 10;
+}
+
+message GachaDrawReq {
+  int32 pool_id = 1;
+  int32 count = 2;
+}
+
+message GachaDrawResp {
+  ErrorCode code = 1;
+  repeated Item drops = 2;
+  int32 pity_count = 3;
+  int64 balance = 4;
+}
+
+message SynthesizeHeroReq {
+  int32 hero_id = 1;
+}
+
+message SynthesizeHeroResp {
+  ErrorCode code = 1;
+  Hero hero = 2;
+  Item remaining = 3;
+}
+
+message BagListReq {
+}
+
+message BagListResp {
+  ErrorCode code = 1;
+  repeated Item items = 2;
+  repeated Equip equips = 3;
+}
+
+message HeroListReq {
+}
+
+message HeroListResp {
+  ErrorCode code = 1;
+  repeated Hero heroes = 2;
+}
+
+message EquipItemReq {
+  int32 hero_id = 1;
+  int64 equip_uid = 2;
+}
+
+message EquipItemResp {
+  ErrorCode code = 1;
+  repeated Hero heroes = 2;
+  repeated Equip equips = 3;
+}
+
+message UnequipItemReq {
+  int32 hero_id = 1;
+  int32 slot = 2;
+}
+
+message UnequipItemResp {
+  ErrorCode code = 1;
+  Hero hero = 2;
+  Equip equip = 3;
+}
+
+message SetFormationReq {
+  Formation formation = 1;
+}
+
+message SetFormationResp {
+  ErrorCode code = 1;
+  Formation formation = 2;
+}
+
+message PveChallengeReq {
+  int32 stage_id = 1;
+}
+
+message PveChallengeResp {
+  ErrorCode code = 1;
+  BattleReport report = 2;
+  repeated Reward rewards = 3;
+  int32 max_stage_id = 4;
+}
+
+message PvpListOpponentsReq {
+}
+
+message PvpListOpponentsResp {
+  ErrorCode code = 1;
+  repeated RankEntry opponents = 2;
+}
+
+message PvpChallengeReq {
+  int64 target_uid = 1;
+}
+
+message PvpChallengeResp {
+  ErrorCode code = 1;
+  BattleReport report = 2;
+  int64 score = 3;
+  int32 rank = 4;
+}
+
+message PvpRankReq {
+  int32 limit = 1;
+}
+
+message PvpRankResp {
+  ErrorCode code = 1;
+  repeated RankEntry entries = 2;
+}
+message UpgradeHeroRarityReq { int32 hero_id = 1; }
+message UpgradeHeroRarityResp {
+  ErrorCode code = 1;
+  Hero hero = 2;
+  Item remaining = 3;
+  int64 gold = 4;
+}
+message UpgradeHeroStarReq { int32 hero_id = 1; }
+message UpgradeHeroStarResp {
+  ErrorCode code = 1;
+  Hero hero = 2;
+  Item remaining = 3;
+  int64 gold = 4;
+}
+message ShopGoods {
+  int32 goods_id = 1;
+  Reward reward = 2;
+  string currency = 3;
+  int64 price = 4;
+  string limit_type = 5;
+  int64 limit = 6;
+  int64 purchased = 7;
+}
+message MonthlyCard {
+  int32 card_id = 1;
+  int64 expire_at = 2;
+  bool claimed_today = 3;
+}
+message PassState {
+  int32 season_id = 1;
+  int64 exp = 2;
+  int32 level = 3;
+  bool premium = 4;
+  repeated int32 free_claimed = 5;
+  repeated int32 premium_claimed = 6;
+}
+message SynthesizeWeaponReq {
+  int32 equip_cfg_id = 1;
+}
+message SynthesizeWeaponResp {
+  ErrorCode code = 1;
+  Equip equip = 2;
+  Item remaining = 3;
+}
+message ArenaListOpponentsReq {
+
+}
+message ArenaListOpponentsResp {
+  ErrorCode code = 1;
+  repeated RankEntry opponents = 2;
+}
+message ArenaChallengeReq {
+  int64 target_uid = 1;
+}
+message ArenaChallengeResp {
+  ErrorCode code = 1;
+  BattleReport report = 2;
+  int64 score = 3;
+  int32 rank = 4;
+}
+message ArenaRankReq {
+  int32 limit = 1;
+}
+message ArenaRankResp {
+  ErrorCode code = 1;
+  repeated RankEntry entries = 2;
+}
+message ShopListReq {
+
+}
+message ShopListResp {
+  ErrorCode code = 1;
+  repeated ShopGoods goods = 2;
+}
+message ShopBuyReq {
+  int32 goods_id = 1;
+  int32 count = 2;
+}
+message ShopBuyResp {
+  ErrorCode code = 1;
+  repeated Reward rewards = 2;
+  int64 balance = 3;
+  int64 purchased = 4;
+}
+message MonthlyCardInfoReq {
+
+}
+message MonthlyCardInfoResp {
+  ErrorCode code = 1;
+  repeated MonthlyCard cards = 2;
+}
+message MonthlyCardActivateReq {
+  int32 card_id = 1;
+}
+message MonthlyCardActivateResp {
+  ErrorCode code = 1;
+  MonthlyCard card = 2;
+  int64 diamond = 3;
+}
+message MonthlyCardClaimReq {
+  int32 card_id = 1;
+}
+message MonthlyCardClaimResp {
+  ErrorCode code = 1;
+  MonthlyCard card = 2;
+  int64 diamond = 3;
+}
+message BattlePassInfoReq {
+
+}
+message BattlePassInfoResp {
+  ErrorCode code = 1;
+  PassState state = 2;
+}
+message BattlePassUnlockPremiumReq {
+
+}
+message BattlePassUnlockPremiumResp {
+  ErrorCode code = 1;
+  PassState state = 2;
+}
+message BattlePassClaimReq {
+  int32 level = 1;
+  bool premium = 2;
+}
+message BattlePassClaimResp {
+  ErrorCode code = 1;
+  PassState state = 2;
+  repeated Reward rewards = 3;
+}
+
+message EquipTitleReq { int32 title_id = 1; } // Zero unequips.
+message EquipTitleResp {
+  ErrorCode code = 1;
+  int32 equipped_title_id = 2;
+}
+
+message CrossBossInfoReq {}
+message CrossBossInfoResp {
+  ErrorCode code = 1;
+  int32 boss_id = 2;
+  string name = 3;
+  int64 hp = 4;
+  int64 week_id = 5; // Unix seconds at Monday 00:00 UTC+8.
+  int32 remaining = 6;
+  int64 weekly_damage = 7;
+  int32 rank = 8;
+  int64 claimable_week_id = 9;
+}
+
+message CrossBossChallengeReq {}
+message CrossBossChallengeResp {
+  ErrorCode code = 1;
+  BattleReport report = 2;
+  int64 damage = 3;
+  int64 weekly_damage = 4;
+  int32 rank = 5;
+  repeated Reward rewards = 6;
+  int32 remaining = 7;
+  int64 week_id = 8;
+}
+
+message CrossBossRankReq { int32 limit = 1; }
+message CrossBossRankResp {
+  ErrorCode code = 1;
+  int64 week_id = 2;
+  repeated BossRankEntry entries = 3;
+}
+
+message CrossBossClaimWeeklyRewardReq {
+  int64 week_id = 1; // Zero selects the previous week.
+}
+message CrossBossClaimWeeklyRewardResp {
+  ErrorCode code = 1;
+  int64 week_id = 2;
+  int32 rank = 3;
+  repeated Reward rewards = 4;
+  PlayerTitle title = 5;
+  int64 settle_time = 6;
+}

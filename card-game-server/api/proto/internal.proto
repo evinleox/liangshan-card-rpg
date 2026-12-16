@@ -1,0 +1,40 @@
+syntax = "proto3";
+package card;
+option go_package = "card-game-server/pkg/pb";
+
+import "common.proto";
+import "client.proto";
+
+message Envelope { int64 uid = 1; uint32 cmd_id = 2; uint32 seq = 3; bytes payload = 4; }
+message PlayerKey { int64 uid = 1; }
+message SnapshotResp { ErrorCode code = 1; PvpSnapshot snapshot = 2; }
+message MatchReq { int64 uid = 1; int64 score = 2; int32 count = 3; }
+message ResultReq { int64 attacker_uid = 1; int64 defender_uid = 2; bool attacker_won = 3; }
+message ResultResp { ErrorCode code = 1; RankEntry attacker = 2; RankEntry defender = 3; }
+service Game {
+  rpc Forward(Envelope) returns (Envelope);
+  rpc Disconnect(PlayerKey) returns (Error);
+}
+message BossStatusResp {
+  CrossBossInfoResp info = 1;
+  int64 day_id = 2;
+}
+message BossDamageReq {
+  int64 uid = 1;
+  int64 week_id = 2;
+  int64 day_id = 3;
+  int64 damage = 4;
+  int32 attempt = 5;
+}
+message BossClaimReq { int64 uid = 1; int64 week_id = 2; }
+service Cross {
+  rpc BossInfo(PlayerKey) returns (BossStatusResp);
+  rpc ReportBossDamage(BossDamageReq) returns (CrossBossChallengeResp);
+  rpc BossRank(CrossBossRankReq) returns (CrossBossRankResp);
+  rpc ClaimBossReward(BossClaimReq) returns (CrossBossClaimWeeklyRewardResp);
+  rpc SaveSnapshot(PvpSnapshot) returns (Error);
+  rpc GetSnapshot(PlayerKey) returns (SnapshotResp);
+  rpc MatchOpponents(MatchReq) returns (PvpListOpponentsResp);
+  rpc ReportResult(ResultReq) returns (ResultResp);
+  rpc TopRank(PvpRankReq) returns (PvpRankResp);
+}

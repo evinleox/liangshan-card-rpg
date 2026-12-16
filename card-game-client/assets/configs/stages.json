@@ -1,0 +1,252 @@
+[
+  {
+    "name": "景阳初遇",
+    "id": 1,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1003,
+        "scale": 5000
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "hero",
+        "id": 1001,
+        "count": 1
+      },
+      {
+        "kind": "equip",
+        "id": 4001,
+        "count": 1
+      }
+    ],
+    "normal_rewards": [
+      {
+        "kind": "gold",
+        "id": 0,
+        "count": 500
+      },
+      {
+        "kind": "fragment",
+        "id": 201002,
+        "count": 3
+      }
+    ]
+  },
+  {
+    "name": "十字坡夜战",
+    "id": 2,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1006,
+        "scale": 5600
+      },
+      {
+        "pos": 2,
+        "hero_id": 1009,
+        "scale": 5600
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "hero",
+        "id": 1007,
+        "count": 1
+      },
+      {
+        "kind": "equip",
+        "id": 4007,
+        "count": 1
+      }
+    ],
+    "normal_rewards": [
+      {
+        "kind": "gold",
+        "id": 0,
+        "count": 1000
+      },
+      {
+        "kind": "fragment",
+        "id": 201003,
+        "count": 3
+      }
+    ]
+  },
+  {
+    "name": "清风寨突围",
+    "id": 3,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 6500
+      },
+      {
+        "pos": 2,
+        "hero_id": 1001,
+        "scale": 6500
+      },
+      {
+        "pos": 3,
+        "hero_id": 1008,
+        "scale": 6500
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "hero",
+        "id": 1008,
+        "count": 1
+      },
+      {
+        "kind": "equip",
+        "id": 4008,
+        "count": 1
+      }
+    ],
+    "normal_rewards": [
+      {
+        "kind": "gold",
+        "id": 0,
+        "count": 1500
+      },
+      {
+        "kind": "fragment",
+        "id": 201004,
+        "count": 3
+      }
+    ]
+  },
+  {
+    "name": "祝家庄前哨",
+    "id": 4,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1006,
+        "scale": 7300
+      },
+      {
+        "pos": 2,
+        "hero_id": 1002,
+        "scale": 7300
+      },
+      {
+        "pos": 3,
+        "hero_id": 1004,
+        "scale": 7300
+      },
+      {
+        "pos": 4,
+        "hero_id": 1005,
+        "scale": 7300
+      },
+      {
+        "pos": 5,
+        "hero_id": 1007,
+        "scale": 7300
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "hero",
+        "id": 1005,
+        "count": 1
+      },
+      {
+        "kind": "equip",
+        "id": 4005,
+        "count": 1
+      }
+    ],
+    "normal_rewards": [
+      {
+        "kind": "gold",
+        "id": 0,
+        "count": 2000
+      },
+      {
+        "kind": "fragment",
+        "id": 201005,
+        "count": 3
+      }
+    ]
+  },
+  {
+    "name": "曾头市决战",
+    "id": 5,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1006,
+        "scale": 9600
+      },
+      {
+        "pos": 2,
+        "hero_id": 1002,
+        "scale": 7600
+      },
+      {
+        "pos": 3,
+        "hero_id": 1007,
+        "scale": 7600
+      },
+      {
+        "pos": 4,
+        "hero_id": 1003,
+        "scale": 7600
+      },
+      {
+        "pos": 5,
+        "hero_id": 1009,
+        "scale": 7600
+      },
+      {
+        "pos": 6,
+        "hero_id": 1008,
+        "scale": 7600
+      },
+      {
+        "pos": 7,
+        "hero_id": 1004,
+        "scale": 7600
+      },
+      {
+        "pos": 8,
+        "hero_id": 1005,
+        "scale": 7600
+      },
+      {
+        "pos": 9,
+        "hero_id": 1010,
+        "scale": 7600
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "diamond",
+        "id": 0,
+        "count": 2700
+      },
+      {
+        "kind": "equip",
+        "id": 3012,
+        "count": 1
+      }
+    ],
+    "normal_rewards": [
+      {
+        "kind": "gold",
+        "id": 0,
+        "count": 2500
+      },
+      {
+        "kind": "fragment",
+        "id": 201006,
+        "count": 3
+      }
+    ]
+  }
+]
