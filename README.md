@@ -31,3 +31,8 @@ go run ./cmd/release-panel -addr :9091
 ## 开源与合规说明
 - 全部代码均为原创实现，遵循 **MIT License**。
 - 《水浒传》人物为公版古典文学题材；`card-game-client/assets/art/` 中的示例武将立绘为 AI 辅助生成的占位/演示资源。
+
+## 后续路线图
+- 中 / 日 / 英 三语国际化（客户端、GitHub 三语 README、GM 多语言表）：详见 [docs/I18N_PLAN.md](docs/I18N_PLAN.md)
+- 美术补齐：剩余 3 位好汉透明立绘 + 墨玉鎏金 UI 与技能特效贴图
+
