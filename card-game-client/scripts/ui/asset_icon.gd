@@ -2,13 +2,15 @@ extends TextureRect
 
 const Assets = preload("res://scripts/autoload/asset_manager.gd")
 var key: String
-var path: String
+const Data = preload("res://scripts/hero_data.gd")
+const ACCESSORIES: Dictionary = {7:"slot_7_ring",8:"slot_8_necklace",9:"slot_9_bracelet"}
+var choices: Dictionary = {}
 var caption: Label
 var manager: Assets
 
 func bind(asset_key: String, local_path: String, fallback: String, source: Assets = null) -> void:
 	key = asset_key
-	path = local_path
+	choices[key] = local_path
 	manager = source if source else get_node("/root/AssetManager")
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -25,7 +27,25 @@ func bind(asset_key: String, local_path: String, fallback: String, source: Asset
 	manager.asset_updated.connect(_refresh)
 	_refresh(key)
 
+func bind_gear(spec: Dictionary, preferred: Array[String]) -> void:
+	for custom: String in preferred:
+		var category: String = "shop" if custom.begins_with("shop_goods_") else "items"
+		choices[custom] = "res://assets/art/%s/%s.png" % [category,custom]
+	var slot: int = int(spec.slot)
+	var custom_key: String = "equip_%d" % spec.id
+	choices[custom_key] = "res://assets/art/equips/%s.png" % custom_key
+	var name_key: String = ACCESSORIES.get(slot,"slot_%d" % slot)
+	var folder: String = "equips"
+	if slot == 0:
+		name_key = "weapon_%d" % spec.exclusive_hero_id
+		folder = "weapons"
+	bind(name_key,"res://assets/art/%s/%s.png" % [folder,name_key],Data.SLOTS[slot])
+
 func _refresh(updated: String) -> void:
-	if key == updated:
-		texture = manager.get_texture(key,path)
-		caption.visible = texture.has_meta("placeholder")
+	if not choices.has(updated):
+		return
+	for candidate: String in choices:
+		texture = manager.get_texture(candidate,choices[candidate])
+		if not texture.has_meta("placeholder"):
+			break
+	caption.visible = texture.has_meta("placeholder")

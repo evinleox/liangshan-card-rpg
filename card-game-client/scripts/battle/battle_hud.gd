@@ -19,6 +19,7 @@ var gold: Color = Color("ffdb92")
 var ink: Color = Color("101522ed")
 
 func setup(playback: Director, face: Font) -> void:
+	theme = get_node("/root/UIManager").shared
 	director = playback
 	font = face
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -41,15 +42,7 @@ func _button(caption: String, width: int) -> Button:
 	b.size = Vector2(width,54)
 	b.add_theme_font_override("font", font)
 	b.add_theme_font_size_override("font_size",21)
-	for state: String in ["normal","hover","pressed"]:
-		var style: StyleBoxFlat = StyleBoxFlat.new()
-		style.bg_color = ink if state == "normal" else Color("543427")
-		style.set_border_width_all(2)
-		style.border_color = gold if state != "normal" else Color("ba9257")
-		style.set_corner_radius_all(6)
-		b.add_theme_stylebox_override(state,style)
-		b.add_theme_color_override("font_"+state+"_color",gold)
-	b.add_theme_color_override("font_color",gold)
+	b.theme_type_variation = "GoldButton"
 	add_child(b)
 	return b
 
@@ -131,8 +124,7 @@ func _draw() -> void:
 				_text("绝技  ·  " + skill,cx,119,28,accent)
 		return
 	draw_rect(Rect2(Vector2.ZERO,size),Color(0.025,0.035,0.08,0.66))
-	draw_rect(Rect2(cx-253,cy-178,506,356),ink)
-	draw_rect(Rect2(cx-245,cy-170,490,340),gold,false,2)
+	draw_style_box(theme.get_stylebox("panel","Panel"),Rect2(cx-253,cy-178,506,356))
 	var result: Dictionary = director.result
 	var outcome: String = "胜  利" if result.won else "战  败"
 	if boss_mode:

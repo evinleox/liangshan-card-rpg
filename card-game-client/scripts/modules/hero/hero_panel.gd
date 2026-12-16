@@ -74,14 +74,24 @@ func _select(id: int) -> void:
 
 func _slot(parent: Panel,slot: int,owned: bool) -> void:
 	var e: Dictionary = equipped.get(slot,{})
-	var caption: String = "＋"
-	if not e.is_empty():
-		caption = Data.find(Data.EQUIPS.data,e.cfg_id).get("name","装备")
-	var b: Button = button(parent,Data.SLOTS[slot]+"\n"+caption,14 if slot < 5 else 477,93+slot%5*74,127,66,_gear.bind(slot),false,15)
+	var b: Button = button(parent,"",14 if slot < 5 else 477,93+slot%5*74,127,66,_gear.bind(slot),false,15)
 	b.disabled = not owned and slot != 0
 	slots.append(b)
-	if not e.is_empty():
-		icon(b,"equip_%d" % e.cfg_id,"equips",Data.SLOTS[slot].left(1),3,3,23,23)
+	if e.is_empty():
+		var frame: Panel = Panel.new()
+		frame.theme_type_variation = "SlotFrame"
+		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(frame)
+		frame.position = Vector2(3,3)
+		frame.size = Vector2(60,60)
+		label(frame,"＋",0,0,60,60,23,GOLD)
+	else:
+		var spec: Dictionary = Data.find(Data.EQUIPS.data,e.cfg_id)
+		var art: Icon = gear_icon(b,spec,3,3,60)
+		art.caption.text = "已穿戴"
+		art.caption.add_theme_font_size_override("font_size",12)
+		b.tooltip_text = spec.name
+	label(b,Data.SLOTS[slot],62,3,61,60,17,PAPER)
 	if counts.get(e.get("set_id",0),0) >= 3:
 		var style: StyleBoxFlat = box(Color("27322c"),GOLD)
 		style.set_border_width_all(2)
@@ -126,7 +136,7 @@ func _set_details() -> void:
 
 func _skills(h: Dictionary,owned: bool) -> void:
 	var side: Panel = panel(page,885,158,379,547)
-	label(page,"武 将 技 能",886,95,193,52,22,PAPER)
+	button(page,"装备背包",886,95,193,52,_bag)
 	for i: int in 4:
 		var skill: Dictionary = Data.find(Data.SKILLS.data,state.selected*10+i+1)
 		var card: Panel = panel(side,12,12+i*100,355,94,Color("1c3031"),GOLD if i==3 else Color("405450"))
@@ -157,6 +167,30 @@ func _upgrade(star: bool) -> void:
 func _synthesize() -> void:
 	send(Cmd.CMD_SYNTHESIZE_HERO_REQ,{"hero_id":state.selected})
 
+func _bag() -> void:
+	var p: Panel = dialog("装备背包",790,590)
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.position = Vector2(30,77)
+	scroll.size = Vector2(735,480)
+	p.add_child(scroll)
+	var grid: GridContainer = GridContainer.new()
+	grid.columns = 5
+	scroll.add_child(grid)
+	for e: Dictionary in state.equips:
+		var spec: Dictionary = Data.find(Data.EQUIPS.data,e.cfg_id)
+		var item: Button = button(grid,"",0,0,138,154,_inspect.bind(e))
+		item.custom_minimum_size = Vector2(138,154)
+		gear_icon(item,spec,24,5,90)
+		label(item,spec.name,2,94,134,28,16,PAPER)
+		label(item,Data.hero(e.owner_hero_id).get("name","未穿戴"),2,119,134,28,14,MINT)
+	if state.equips.is_empty():
+		label(p,"暂无装备",0,240,790,80,22,MUTED)
+
+func _inspect(e: Dictionary) -> void:
+	if e.exclusive_hero_id and e.exclusive_hero_id != state.selected:
+		_select(e.exclusive_hero_id)
+	_gear(e.slot)
+
 func _gear(slot: int) -> void:
 	var p: Panel = dialog(Data.SLOTS[slot]+"  ·  装备详情",720,590)
 	var candidates: Array[Dictionary] = []
@@ -177,13 +211,13 @@ func _gear(slot: int) -> void:
 		var row: Panel = panel(rows,0,0,650,149,JADE)
 		row.custom_minimum_size = Vector2(650,149)
 		var owner: String = Data.hero(e.owner_hero_id).get("name","背包")
-		icon(row,"equip_%d" % e.cfg_id,"equips",Data.SLOTS[slot],10,4,40,40)
-		label(row,"%s   ·   %s    #%d" % [spec.name,owner,e.equip_uid],60,6,420,36,20,PAPER,true)
-		label(row,"主属性    "+Data.attributes(e),18,45,460,32,17,MINT,true)
+		gear_icon(row,spec,10,27,94)
+		label(row,"%s   ·   %s    #%d" % [spec.name,owner,e.equip_uid],113,6,372,36,20,PAPER,true)
+		label(row,"主属性    "+Data.attributes(e),113,45,372,32,17,MINT,true)
 		var affixes: PackedStringArray = []
 		for a: Dictionary in e.affixes:
 			affixes.append(Data.attributes(a))
-		label(row,"词条    "+("    ".join(affixes) if not affixes.is_empty() else "无"),18,81,460,46,16,Color.WHITE,true)
+		label(row,"词条    "+("    ".join(affixes) if not affixes.is_empty() else "无"),113,81,372,46,16,Color.WHITE,true)
 		if e.owner_hero_id == state.selected:
 			button(row,"卸下",492,44,134,57,send.bind(Cmd.CMD_UNEQUIP_ITEM_REQ,{"hero_id":state.selected,"slot":slot}))
 		elif not state.hero(state.selected).is_empty():
@@ -191,7 +225,8 @@ func _gear(slot: int) -> void:
 	if slot == 0:
 		var spec: Dictionary = Data.weapon(state.selected)
 		var count: int = state.fragments(int(spec.fragment_id))
-		label(p,"%s   碎片 %d/%d" % [spec.name,count,spec.need_fragments],24,490,410,59,19,PAPER)
+		gear_icon(p,spec,24,481,78)
+		label(p,"%s   碎片 %d/%d" % [spec.name,count,spec.need_fragments],106,490,350,59,19,PAPER)
 		button(p,"合成专武",467,490,211,59,send.bind(Cmd.CMD_SYNTHESIZE_WEAPON_REQ,{"equip_cfg_id":int(spec.id)}),true)
 
 func _formation() -> void:

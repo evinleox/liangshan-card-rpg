@@ -18,7 +18,7 @@ func build() -> void:
 		label(line,name_text,150,y,130,48,20,PAPER)
 		label(line,"%s   %d星" % [state.hero(id).rarity,state.hero(id).star] if id else "—",292,y,138,48,18,MINT)
 	button(line,"武将养成  ·  布阵",28,323,394,58,go.bind(HERO),true,22)
-	button(page,"观战  ·  梁山擂台",80,453,230,58,go.bind("res://scenes/battle/battle_25d.tscn"))
+	button(page,"观战  ·  梁山擂台",80,453,230,58,go.bind("res://scenes/battle/battle_25d.tscn"),true,18,true)
 	var i: int = 0
 	for key: String in ENTRIES:
 		var b: Button = button(page,ENTRIES[key],31+i*175,596,165,86,_entry.bind(key),false,21)

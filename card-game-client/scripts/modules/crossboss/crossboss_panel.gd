@@ -25,7 +25,7 @@ func draw_panel() -> void:
 	label(p,"我的排名   %s" % (str(detail.rank) if detail.rank else "未上榜"),320,210,345,42,19,MINT)
 	label(p,"今日剩余   %d 次" % detail.remaining,320,261,345,47,20,GOLD)
 	var ready: bool = state.formation(1).size()==5
-	var fight: Button = button(p,"发起挑战" if ready else "前往布满五将",354,328,278,58,action.bind(C.CMD_CROSS_BOSS_CHALLENGE_REQ) if ready else go.bind(HERO),true)
+	var fight: Button = button(p,"发起挑战" if ready else "前往布满五将",354,328,278,58,action.bind(C.CMD_CROSS_BOSS_CHALLENGE_REQ) if ready else go.bind(HERO),true,18,ready)
 	fight.disabled = detail.remaining<=0
 	var claim: Button = button(p,"领取上周奖励" if detail.claimable_week_id else "暂无周奖",23,435,300,61,action.bind(C.CMD_CROSS_BOSS_CLAIM_WEEKLY_REWARD_REQ,{"week_id":detail.claimable_week_id}))
 	claim.disabled = detail.claimable_week_id==0

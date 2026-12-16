@@ -29,10 +29,7 @@ var badge_label: Label
 var badge_icon: Icon
 
 func _ready() -> void:
-	var face: SystemFont = SystemFont.new()
-	face.font_names = PackedStringArray(["Microsoft YaHei","Noto Sans CJK SC","Droid Sans Fallback"])
-	theme = Theme.new()
-	theme.default_font = face
+	theme = get_node("/root/UIManager").shared
 	var ink: Ink = Ink.new()
 	ink.asset_key = "ui_"+scene_file_path.get_file().get_basename().trim_suffix("_scene").trim_suffix("_panel")
 	add_child(ink)
@@ -199,11 +196,28 @@ func icon(parent: Control, key: String, folder: String, fallback: String, x: flo
 	node.bind(key,"res://assets/art/%s/%s.png" % [folder,key],fallback)
 	return node
 
+func gear_icon(parent: Control, spec: Dictionary, x: int, y: int, side: int, preferred: Array[String] = []) -> Icon:
+	var frame: Panel = Panel.new()
+	frame.theme_type_variation = "SlotFrame"
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.position = Vector2(x,y)
+	frame.size = Vector2(side,side)
+	parent.add_child(frame)
+	var item: Icon = Icon.new()
+	item.name = "GearArt"
+	var pad: int = maxi(4,roundi(side*0.105))
+	item.position = Vector2(pad,pad)
+	item.size = Vector2.ONE*(side-2*pad)
+	frame.add_child(item)
+	item.bind_gear(spec,preferred)
+	return item
+
 func panel(parent: Control,x: float,y: float,w: float,h: float,fill: Color = Color("12161aef"),edge: Color = Color("86744b")) -> Panel:
 	var p: Panel = Panel.new()
 	p.position = Vector2(x,y)
 	p.size = Vector2(w,h)
-	p.add_theme_stylebox_override("panel",box(fill,edge))
+	if edge==Color.TRANSPARENT or h<140 or (parent!=page and parent!=modal):
+		p.add_theme_stylebox_override("panel",box(fill,edge))
 	parent.add_child(p)
 	return p
 
@@ -220,19 +234,14 @@ func label(parent: Control,caption: String,x: float,y: float,w: float,h: float,p
 	parent.add_child(l)
 	return l
 
-func button(parent: Control,caption: String,x: float,y: float,w: float,h: float,action: Callable,primary: bool = false,px: int = 18) -> Button:
+func button(parent: Control,caption: String,x: float,y: float,w: float,h: float,action: Callable,primary: bool = false,px: int = 18,battle: bool = false) -> Button:
 	var b: Button = Button.new()
 	b.text = caption
 	b.add_theme_font_size_override("font_size",px)
-	for key: String in ["normal","hover","pressed","disabled"]:
-		var color: Color = Color("dab65f") if primary else JADE
-		var edge: Color = GOLD if primary else Color("536a62")
-		if key in ["hover","pressed"]:
-			color = color.lightened(0.13)
-			edge = PAPER
-		b.add_theme_stylebox_override(key,box(color,edge))
-		b.add_theme_color_override("font_"+key+"_color",DARK if primary else PAPER)
-	b.add_theme_color_override("font_color",DARK if primary else PAPER)
+	if battle:
+		b.theme_type_variation = "BattleButton"
+	elif primary:
+		b.theme_type_variation = "GoldButton"
 	b.clip_text = true
 	b.position = Vector2(x,y)
 	b.size = Vector2(w,h)

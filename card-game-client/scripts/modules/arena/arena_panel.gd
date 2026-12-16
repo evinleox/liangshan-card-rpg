@@ -16,7 +16,7 @@ func draw_panel() -> void:
 		var row: Panel = row_panel(list,98)
 		label(row,opponent.nickname,21,6,405,39,21,PAPER,true)
 		label(row,"战力 %d    ·    积分 %d" % [opponent.power,opponent.score],21,47,385,37,17,MUTED,true)
-		button(row,"挑战",449,22,157,54,action.bind(C.CMD_ARENA_CHALLENGE_REQ,{"target_uid":opponent.uid}),true)
+		button(row,"挑战",449,22,157,54,action.bind(C.CMD_ARENA_CHALLENGE_REQ,{"target_uid":opponent.uid}),true,18,true)
 	var board: Panel = panel(page,718,164,537,523)
 	label(board,"积分榜   ·   前 50 名",0,8,537,49,21,GOLD)
 	ranking(board,entries,false)

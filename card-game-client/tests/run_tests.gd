@@ -23,6 +23,7 @@ func _run() -> void:
 	net = root.get_node("NetClient")
 	state = root.get_node("GameState")
 	preload("res://tests/f5.gd").verify(_check)
+	preload("res://tests/f6.gd").verify(_check)
 	_codec()
 	_protobuf()
 	await _mock()
@@ -31,7 +32,7 @@ func _run() -> void:
 	_battle()
 	await _f3()
 	await preload("res://tests/f4.gd").new().run(self,_check,_press)
-	print("F1 + F2 + F3 + F4 + F5: %d checks, %d failures" % [checks, failures])
+	print("F1 + F2 + F3 + F4 + F5 + F6: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
 func _codec() -> void:
@@ -312,6 +313,9 @@ func _f3() -> void:
 	_check(ui != null and ui.slots.size()==10 and ui.active_styles.size()==9,"10 slots and set glow")
 	if not ui:
 		return
+	ui._bag()
+	_check(ui.modal.find_children("GearArt","",true,false).size()==state.equips.size(),"bag icons %d / %d" % [ui.modal.find_children("GearArt","",true,false).size(),state.equips.size()])
+	ui.close_modal()
 	var art: Portrait = ui.portrait
 	art.set_process(false)
 	for i: int in 5:

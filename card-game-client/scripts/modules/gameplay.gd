@@ -137,10 +137,23 @@ func reward_name(r: Dictionary) -> String:
 func reward_text(r: Dictionary) -> String:
 	return "%s × %d" % [reward_name(r),r.count]
 
-func reward_icon(parent: Control,r: Dictionary,x: int,y: int,side: int) -> void:
+func reward_icon(parent: Control,r: Dictionary,x: int,y: int,side: int,goods_id: int = 0) -> void:
 	var id: int = int(r.get("id",0))
 	var key: String = r.kind if id==0 else "%s_%d" % [r.kind,id]
 	var folder: String = {"hero":"heroes","equip":"equips"}.get(r.kind,"items")
+	var preferred: Array[String] = []
+	if goods_id:
+		preferred.append("shop_goods_%d" % goods_id)
+	if id and r.kind in ["equip","fragment"]:
+		var spec: Dictionary = Data.find(Data.EQUIPS.data,id,"fragment_id" if r.kind=="fragment" else "id")
+		if not spec.is_empty():
+			if r.kind=="fragment":
+				preferred.append(key)
+			gear_icon(parent,spec,x,y,side,preferred)
+			return
+	if goods_id:
+		key = preferred[0]
+		folder = "shop"
 	icon(parent,key,folder,reward_name(r).left(3),x,y,side,side)
 
 func rewards_popup(caption: String, rows: Array) -> void:

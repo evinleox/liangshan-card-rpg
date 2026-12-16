@@ -97,3 +97,21 @@
 ```text
 请阅读 docs/TASKS.md 中 F5 的交付物，完成前端与 Go 后端 allinone 的全量协议对齐联调、PC/Android 导出预设模板 export_presets.cfg 与 README 打包文档。
 ```
+
+
+---
+
+## F6（视觉升级）：接入全部 33 张国风水墨成品美术资产
+
+### 目标交付物
+美术总监已完成首批 33 张国风水墨厚涂成品资产并归档至 `assets/art/`，本里程碑负责将其全部通过 `AssetManager` 接入 Godot 场景（严禁自绘替代图，仍保持 `user://asset_cache/` 热替换优先 + 缺图极简占位回退）：
+1. **10 位好汉透明立绘**（`assets/art/heroes/hero_1001.png` ~ `hero_1010.png`）：
+   - `BattleUnit3D`（2.5D 战场 `Sprite3D`）与 `HeroPanel`（武将主页待机立绘）全部加载透明底 `.png`，移除旧的去白底 Shader（因已是真透明 PNG，直接开启 `alpha_cut` / `transparent` 渲染即可，避免误伤林冲/卢俊义的白披风）。
+2. **2.5D 梁山擂台地面与 4 套透明特效**（`assets/art/env/arena_floor.jpg`、`assets/art/vfx/vfx_slash.png` / `vfx_lightning.png` / `vfx_whirlwind.png` / `vfx_pillar.png`）：
+   - `stage.gd` 将 `arena_floor.jpg` 作为 3D 擂台地面 `StandardMaterial3D.albedo_texture`（合理 UV 平铺 + 暖色火把光）。
+   - `skill_vfx_player.gd` 使用 `Sprite3D` 加载对应透明 VFX 贴图：近战/斩击用 `vfx_slash.png`、雷法用 `vfx_lightning.png`、群体旋风用 `vfx_whirlwind.png`、全队加攻光环用 `vfx_pillar.png`（配合缩放/淡出 Tween 动效）。
+3. **墨玉鎏金 UI 主题统一换装**（`assets/art/ui/ui_frame_gold.png`、`slot_frame_gold.png`、`btn_primary_gold.png`、`btn_battle_crimson.png`）：
+   - 构建共享 `Theme` / `StyleBoxTexture`（合理设置九宫格 `texture_margin`），统一应用到大厅、武将页、7 大玩法面板的弹窗框体、主按钮（鎏金）与出战/挑战按钮（朱红鎏金）。
+4. **10 把专属武器与饰品图标**（`assets/art/weapons/weapon_1001.png` ~ `weapon_1010.png`、`assets/art/equips/slot_7_ring.png` / `slot_8_necklace.png` / `slot_9_bracelet.png`）：
+   - 武将 10 槽位界面、装备背包、神兵卡池、商店统一通过 `AssetManager` 加载对应透明图标并叠放在 `slot_frame_gold.png` 上（尚未出图的 `slot_1~6` 防具槽保持极简文字占位，等明日补图后自动生效）。
+5. 补齐 `tests/run_tests.gd` 校验全部 33 张美术资产均可被 `AssetManager` 正常加载且无头运行零报错。

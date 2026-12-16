@@ -35,7 +35,7 @@ func _sprite(y: float, pixels: float) -> Sprite3D:
 	node.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	node.position.y = y
 	node.pixel_size = pixels
-	node.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+	node.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	add_child(node)
 	return node
 
@@ -92,7 +92,9 @@ func setup(id: int, data: Dictionary, font: Font, art: Texture2D) -> void:
 	body = _sprite(0.69, 0.0066)
 	update_art(art)
 	body.flip_h = not ally
+	body.transparent = true
 	body.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	body.alpha_scissor_threshold = 0.23
 	body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
 	nametag = _label(font, 1.78)
 	nametag.text = title

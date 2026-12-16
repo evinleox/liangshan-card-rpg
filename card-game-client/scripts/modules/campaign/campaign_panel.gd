@@ -21,7 +21,7 @@ func draw_panel() -> void:
 		for i: int in drops.size():
 			reward_icon(p,drops[i],12,210+i*55,46)
 			label(p,reward_text(drops[i]),67,210+i*55,168,46,15,PAPER,true)
-		var b: Button = button(p,"未解锁" if locked else ("再次挑战" if done else "挑战"),18,345,202,57,_challenge.bind(id),id==highest)
+		var b: Button = button(p,"未解锁" if locked else ("再次挑战" if done else "挑战"),18,345,202,57,_challenge.bind(id),id==highest,18,not locked)
 		b.disabled = locked
 		if locked:
 			p.modulate = Color("aaaaaa")

@@ -1,10 +1,14 @@
 extends CanvasLayer
 
 const PB = preload("res://scripts/net/pb_messages.gd")
+const InkTheme = preload("res://scripts/ui/ink_theme.gd")
+var shared: InkTheme = InkTheme.new()
 var _dialog: AcceptDialog = AcceptDialog.new()
 
 func _ready() -> void:
 	layer = 100
+	shared.setup(get_node("/root/AssetManager"))
+	_dialog.theme = shared
 	add_child(_dialog)
 	_dialog.get_ok_button().custom_minimum_size = Vector2(96, 48)
 

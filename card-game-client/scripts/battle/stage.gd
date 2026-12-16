@@ -1,6 +1,7 @@
 extends Node3D
 
 var flames: Array[MeshInstance3D] = []
+var floor_material: StandardMaterial3D
 var clock: float = 0.0
 
 func _mesh(shape: PrimitiveMesh, at: Vector3, color: String, glow: bool = false) -> MeshInstance3D:
@@ -22,11 +23,15 @@ func _box(at: Vector3, size: Vector3, paint: String) -> MeshInstance3D:
 
 func _ready() -> void:
 	_box(Vector3(0,-0.45,0.4), Vector3(16.8,0.65,11.4), "301e28")
-	var planks: Array[String] = ["46383b","503e3c","423438","4a383a","56413e"]
-	for row: int in 24:
-		var z: float = -5.05 + row * 0.47
-		for col: int in 4:
-			_box(Vector3(-6.3 + col * 4.2,-0.08,z), Vector3(4.183,0.16,0.458), planks[(row * 3 + col * 7) % 5])
+	var ground: PlaneMesh = PlaneMesh.new()
+	ground.size = Vector2(16.8,11.4)
+	var surface: MeshInstance3D = _mesh(ground,Vector3(0,0,0.4),"ffffff")
+	floor_material = surface.material_override
+	floor_material.uv1_scale = Vector3(3,2,1)
+	floor_material.texture_repeat = true
+	floor_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	get_node("/root/AssetManager").asset_updated.connect(_refresh_floor)
+	_refresh_floor("arena_floor")
 	for side: int in [-1,1]:
 		for x: float in [6.73,6.86]:
 			_box(Vector3(x * side,0.008,0),Vector3(0.04,0.015,10.3),"ce9557")
@@ -52,45 +57,10 @@ func _ready() -> void:
 	for x: int in range(-7,8):
 		for z: float in [-4.8,4.88]:
 			_box(Vector3(x,0.16,z),Vector3(0.085,0.04,0.085),"dfac62").rotation.y = PI/4
-	# Brass bagua inlay between the two formations.
-	for radius: float in [1.04,1.14,1.86]:
-		var ring: TorusMesh = TorusMesh.new()
-		ring.inner_radius = radius - 0.022
-		ring.outer_radius = radius + 0.022
-		_mesh(ring,Vector3(0,0.003,0),"c58b4b")
-	for i: int in 8:
-		var angle: float = i * TAU / 8
-		for j: int in 3:
-			var split: bool = (i & (1 << j)) != 0
-			for k: int in ([-1,1] if split else [0]):
-				var point: Vector3 = Vector3(k * 0.215,0.009,1.33 + j * 0.155).rotated(Vector3.UP,angle)
-				_box(point,Vector3(0.34 if split else 0.77,0.015,0.085),"be8849").rotation.y = angle
 
-	# Inset taiji motif. All surfaces sit below the moving skill rings.
-	_disc(0,0,0.017,0.96,"302333")
-	_disc(0,0,0.023,0.95,"c48c4b",true)
-	_disc(0,0.475,0.029,0.476,"c48c4b")
-	_disc(0,-0.475,0.035,0.476,"302333")
-	_disc(0,0.475,0.041,0.136,"302333")
-	_disc(0,-0.475,0.041,0.136,"c48c4b")
-
-func _disc(x: float,z: float,y: float,radius: float,paint: String,half: bool = false) -> void:
-	var face: ImmediateMesh = ImmediateMesh.new()
-	face.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i: int in (32 if half else 64):
-		face.surface_add_vertex(Vector3.ZERO)
-		for angle: float in [i * TAU/64, (i+1)*TAU/64]:
-			face.surface_add_vertex(Vector3(sin(angle),0,cos(angle)) * radius)
-	face.surface_end()
-	var disc: MeshInstance3D = MeshInstance3D.new()
-	disc.mesh = face
-	disc.position = Vector3(x,y,z)
-	var mat: StandardMaterial3D = StandardMaterial3D.new()
-	mat.albedo_color = Color(paint)
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	disc.material_override = mat
-	disc.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(disc)
+func _refresh_floor(key: String) -> void:
+	if key=="arena_floor":
+		floor_material.albedo_texture = get_node("/root/AssetManager").get_texture(key,"res://assets/art/env/arena_floor.jpg")
 
 func _torch(at: Vector3) -> void:
 	_box(at+Vector3.UP*0.52,Vector3(0.18,1.04,0.18),"371c1c")

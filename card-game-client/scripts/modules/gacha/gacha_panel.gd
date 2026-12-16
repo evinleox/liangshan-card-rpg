@@ -17,11 +17,19 @@ func draw_panel() -> void:
 	var cfg: Dictionary = Data.find(Pools.data,selected)
 	var p: Panel = panel(page,150,174,980,500)
 	label(p,cfg.name,0,15,980,56,27,PAPER)
-	for i: int in 5:
-		var id: int = [1002,1007,1001,1008,1005][i]
-		var r: Dictionary = {"kind":"hero" if selected==1 else "equip","id":id if selected==1 else int(Data.weapon(id).id)}
-		reward_icon(p,r,44+i*182,86,160)
-		label(p,reward_name(r),44+i*182,248,160,40,18,PAPER)
+	if selected == 2:
+		for i: int in Data.HEROES.data.size():
+			var spec: Dictionary = Data.weapon(int(Data.HEROES.data[i].id))
+			var x: int = 44+i%5*182
+			var y: int = 68+floori(i/5.0)*119
+			gear_icon(p,spec,x+36,y,88)
+			label(p,spec.name,x,y+87,160,30,16,PAPER)
+	else:
+		for i: int in 5:
+			var id: int = [1002,1007,1001,1008,1005][i]
+			var r: Dictionary = {"kind":"hero","id":id}
+			reward_icon(p,r,44+i*182,86,160)
+			label(p,reward_name(r),44+i*182,248,160,40,18,PAPER)
 	var known: bool = state.pity.has(selected) or net.mode==Network.Mode.MOCK
 	var count: int = state.pity.get(selected,0)
 	progress(p,92,318,796,count,int(cfg.pity))

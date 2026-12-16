@@ -128,7 +128,7 @@
   "10053": {
     "name": "掌心雷符",
     "anim_type": "ranged_proj",
-    "vfx_key": "arrow",
+    "vfx_key": "thunder",
     "color": "#50ecff",
     "camera_shake": 0.035
   },

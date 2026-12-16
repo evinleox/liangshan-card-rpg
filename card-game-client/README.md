@@ -87,21 +87,31 @@ F5 运行登录页。离线「新手启程」从鲁智深和水磨禅杖开始�
 
 在聚义厅进入七个玩法，或直接 F6 运行 `scenes/modules/<name>/<name>_panel.tscn`。目录名为 campaign、gacha、arena、shop、monthlycard、battlepass、crossboss。各面板共用 `scripts/modules/gameplay.gd` 的请求、刷新和战报返回流程。通行证进阶和月卡仅调用后端模拟激活接口。当前协议没有登录时读取各池保底计数的接口，真实模式首次抽取前显示「待抽取同步」，此后按服务器响应分池显示。
 
-### 美术资源接入
+### F6 美术资源接入
 
 业务图统一使用 `AssetManager.get_texture(asset_key, local_path)`。本地路径以 `res://assets/art/` 为根，按 PNG、JPG、JPEG、WebP 顺序查找。无图时使用色块与界面文字。美术文件由美术总监提供。
 
 | 用途 | 键示例 | 本地相对路径 |
 | --- | --- | --- |
 | 武将主页与战斗 | hero_1002 | heroes/hero_1002.png |
-| 专武与装备 | equip_4002 | equips/equip_4002.png |
+| 专武（所属武将 ID） | weapon_1002 | weapons/weapon_1002.png |
+| 饰品 | slot_7_ring、slot_8_necklace、slot_9_bracelet | equips/slot_7_ring.png 等 |
+| 防具（槽位 1～6） | slot_1 | equips/slot_1.png |
+| 装备单品覆盖 | equip_4002 | equips/equip_4002.png |
+| 擂台地面 | arena_floor | env/arena_floor.jpg |
+| 主题框体 | ui_frame_gold、slot_frame_gold | ui/ui_frame_gold.png、ui/slot_frame_gold.png |
+| 按钮 | btn_primary_gold、btn_battle_crimson | ui/btn_primary_gold.png、ui/btn_battle_crimson.png |
 | 商品（按 goods_id） | shop_goods_1 | shop/shop_goods_1.png |
 | 材料与货币 | fragment_201002、gold、diamond | items/fragment_201002.png、items/gold.png、items/diamond.png |
 | 月卡 | monthlycard_1 | monthlycard/monthlycard_1.png |
 | 首领 | boss_9001 | bosses/boss_9001.png |
 | 称号 | title_1 | titles/title_1.png |
 | 背景 | ui_login、ui_lobby、ui_hero、ui_battle、ui_shop | ui/ui_login.png 等，玩法使用 ui_ 加目录名 |
-| 技能贴图 | vfx_slash | vfx/vfx_slash.png，后缀取自 skill_vfx.json 的 vfx_key |
+| 技能贴图 | vfx_slash、vfx_lightning、vfx_whirlwind、vfx_pillar | vfx/vfx_slash.png 等 |
+
+首批目录共 33 张图片。32 张用于场景，另有一张 `vfx/vfx_sheet_2x2.jpg` 合集预览，仅参与加载测试。技能配置中 thunder、rain 使用雷光，cyclone 使用旋风，seal 使用光柱，斩击和箭矢使用刀光。立绘直接使用 PNG 的透明通道。
+
+武将页「装备背包」可查看装备和持有人。点击专武会定位到对应武将的装备详情。商店和奖励会优先使用商品或碎片专图，再查找装备单品图和专武或槽位图。补充防具时将 `slot_1.png` 至 `slot_6.png` 放进 `assets/art/equips/` 并导入，或用同名键发布热更。
 
 ### 发布与回退
 
