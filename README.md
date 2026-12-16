@@ -1,3 +1,7 @@
+<p align="center">
+  <b>简体中文</b> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a>
+</p>
+
 # 梁山聚义（Liangshan Card RPG）
 
 一套 **100% 原创开源（MIT）** 的《水浒传》题材 2.5D（HD-2D）自动回合制卡牌手游全栈工程，涵盖 **Golang 分布式游戏后端 + Godot 4.7.2 双端（Android/PC）客户端 + 独立策划 GM 平台 & 运维版本发布平台**。

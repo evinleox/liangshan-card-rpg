@@ -1,0 +1,64 @@
+keys,zh_CN,en_US,ja_JP
+HERO_1001_NAME,宋江,Song Jiang,宋江
+HERO_1001_TITLE,及时雨,Timely Rain,及時雨
+HERO_1002_NAME,鲁智深,Lu Zhishen,魯智深
+HERO_1002_TITLE,花和尚,Flowery Monk,花和尚
+HERO_1003_NAME,卢俊义,Lu Junyi,盧俊義
+HERO_1003_TITLE,玉麒麟,Jade Qilin,玉麒麟
+HERO_1004_NAME,吴用,Wu Yong,呉用
+HERO_1004_TITLE,智多星,Resourceful Star,智多星
+HERO_1005_NAME,公孙胜,Gongsun Sheng,公孫勝
+HERO_1005_TITLE,入云龙,Dragon in the Clouds,入雲龍
+HERO_1006_NAME,关胜,Guan Sheng,関勝
+HERO_1006_TITLE,大刀,Great Blade,大刀
+HERO_1007_NAME,林冲,Lin Chong,林冲
+HERO_1007_TITLE,豹子头,Panther Head,豹子頭
+HERO_1008_NAME,花荣,Hua Rong,花栄
+HERO_1008_TITLE,小李广,Little Li Guang,小李広
+HERO_1009_NAME,武松,Wu Song,武松
+HERO_1009_TITLE,行者,Pilgrim,行者
+HERO_1010_NAME,李逵,Li Kui,李逵
+HERO_1010_TITLE,黑旋风,Black Whirlwind,黒旋風
+WEAPON_1001,聚义令旗,Banner of Righteousness,聚義の令旗
+WEAPON_1002,水磨禅杖,Iron Monk Staff,水磨禅杖
+WEAPON_1003,麒麟黄金枪,Gilded Qilin Spear,麒麟黄金槍
+WEAPON_1004,天机羽扇,Heavenly Feather Fan,天機の羽扇
+WEAPON_1005,松纹古定剑,Ancient Pine Sword,松紋古定剣
+WEAPON_1006,青龙偃月刀,Green Dragon Crescent Blade,青龍偃月刀
+WEAPON_1007,丈八蛇矛,Serpent Spear,丈八蛇矛
+WEAPON_1008,李广雕弓,Carved Silver Bow,李広の雕弓
+WEAPON_1009,雪花镔铁双戒刀,Twin Snow-Iron Sabers,雪花鑌鉄双戒刀
+WEAPON_1010,宣花双板斧,Twin Iron Battle Axes,宣花双板斧
+SLOT_0,专属武器,Exclusive Weapon,専用武器
+SLOT_1,头盔,Helmet,兜
+SLOT_2,盔甲,Armor,鎧
+SLOT_3,护腕,Bracers,籠手
+SLOT_4,护裆,Waistguard,腰当て
+SLOT_5,护腿,Greaves,脛当て
+SLOT_6,战靴,Boots,戦靴
+SLOT_7,戒指,Ring,指輪
+SLOT_8,项链,Necklace,首飾り
+SLOT_9,手镯,Bracelet,腕輪
+SET_1_NAME,梁山聚义套,Liangshan Oath Set,梁山聚義セット
+SET_2_NAME,铁壁金钟套,Golden Bell Aegis Set,鉄壁金鐘セット
+SET_3_NAME,天罡神行套,Heavenly Stride Set,天罡神行セット
+SET_4_NAME,玄冥噬魂套,Abyssal Soul Set,玄冥噬魂セット
+STAGE_1_NAME,1-1 景阳初遇,1-1 Jingyang Encounter,1-1 景陽の出会い
+STAGE_2_NAME,1-2 十字坡夜战,1-2 Crossroads Night Raid,1-2 十字坡の夜戦
+STAGE_3_NAME,1-3 清风寨突围,1-3 Qingfeng Breakout,1-3 清風寨突破
+STAGE_4_NAME,1-4 祝家庄前哨,1-4 Zhu Manor Outpost,1-4 祝家荘前哨戦
+STAGE_5_NAME,1-5 曾头市决战,1-5 Zengtou Boss Battle,1-5 曾頭市決戦
+TITLE_1,梁山第一猛将,Supreme Champion of Liangshan,梁山泊一番槍
+TITLE_2,天罡战神,Heavenly Star Warlord,天罡戦神
+TITLE_3,聚义先锋,Vanguard of the Marsh,聚義の先鋒
+TITLE_4,梁山好汉,Hero of Mount Liang,梁山泊の好漢
+SKILL_10014,替天行道,Mandate of Heaven,替天行道
+SKILL_10024,倒拔垂杨,Uprooting Willow,倒抜垂楊
+SKILL_10034,麒麟破阵,Qilin Breaker,麒麟破陣
+SKILL_10044,奇谋定策,Grand Stratagem,奇謀定策
+SKILL_10054,五雷天心法,Five-Thunder Rite,五雷天心法
+SKILL_10064,青龙偃月斩,Azure Dragon Cleave,青龍偃月斬
+SKILL_10074,风雪山神破,Blizzard Temple Thrust,風雪山神破
+SKILL_10084,百步穿杨,Hundred-Pace Shot,百歩穿楊
+SKILL_10094,景阳伏虎,Tiger-Slaying Fist,景陽伏虎拳
+SKILL_10104,黑旋风乱舞,Black Whirlwind Rampage,黒旋風乱舞

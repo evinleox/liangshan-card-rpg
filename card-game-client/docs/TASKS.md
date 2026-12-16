@@ -115,3 +115,55 @@
 4. **10 把专属武器与饰品图标**（`assets/art/weapons/weapon_1001.png` ~ `weapon_1010.png`、`assets/art/equips/slot_7_ring.png` / `slot_8_necklace.png` / `slot_9_bracelet.png`）：
    - 武将 10 槽位界面、装备背包、神兵卡池、商店统一通过 `AssetManager` 加载对应透明图标并叠放在 `slot_frame_gold.png` 上（尚未出图的 `slot_1~6` 防具槽保持极简文字占位，等明日补图后自动生效）。
 5. 补齐 `tests/run_tests.gd` 校验全部 33 张美术资产均可被 `AssetManager` 正常加载且无头运行零报错。
+
+
+---
+
+## F7（主界面 3D 化）：2.5D 宋代梁山主城 + 交互 NPC + 实时 3D 竞技场排名板
+
+### 目标交付物
+美术/技术美术已使用 Blender 5.2 导出 `res://assets/models/song_town.glb`（内置 8 个精准定位锚点 `Anchor_Campaign`, `Anchor_Hero`, `Anchor_Shop`, `Anchor_Gacha`, `Anchor_ArenaNPC`, `Anchor_ArenaBoard`, `Anchor_CrossBoss`, `Anchor_Pass`），本里程碑将主大厅 `scenes/lobby/lobby_scene.tscn` 升级为 **3D 宋代主城 2.5D 交互场景**：
+1. **3D 宋代主城场景挂载（`scripts/lobby/town_3d.gd`）**：
+   - 将 `res://assets/models/song_town.glb` 实例化到主大厅背景 3D 视口（或直接将 `lobby_scene.tscn` 根改为 3D + CanvasLayer HUD）。
+   - 配置 **2.5D 斜俯视相机**（固定仰角约 48°~52°，默认纵览全城），支持 PC 鼠标左键拖拽 / 安卓单指滑动小范围平移浏览小城（限位在城墙范围内），以及滚轮/双指微调缩放；配置黄昏暖色 `DirectionalLight3D` + 阴影 + 广场灯笼暖光。
+2. **城内可交互 NPC（6 位功能 NPC）**：
+   - 读取 `.glb` 中对应 `Anchor_*` 节点的世界坐标，放置 2.5D 纸片立绘 NPC（优先复用 `AssetManager` 的透明好汉立绘如宋江/鲁智深/吴用/花荣/武松或简洁宋装 NPC 标牌，带持续呼吸律动 + 每 4 秒微动作）+ 头顶墨玉鎏金浮动名牌（`Label3D` 或 2D 投影标签）：
+     - `Anchor_Shop` → **珍宝阁掌柜**（点击打开 `shop` 商店）
+     - `Anchor_Gacha` → **招贤说书人**（点击打开 `gacha` 抽卡）
+     - `Anchor_Campaign` → **聚义出征官**（点击打开 `campaign` 主线）
+     - `Anchor_Hero` → **点将台教头**（点击打开 `hero` 武将 10 槽位）
+     - `Anchor_ArenaNPC` → **演武总教头**（点击打开 `arena` 竞技场）
+     - `Anchor_CrossBoss` → **战鼓传令官**（点击打开 `crossboss` 跨服 BOSS）
+     - `Anchor_Pass` → **梁山账房**（点击弹出月卡 / 通行证快捷选择或打开 `battlepass` / `monthlycard`）
+   - 每个 NPC 配 `Area3D` / `StaticBody3D` 碰撞盒，通过相机 Raycast 检测 PC 鼠标点击与安卓触屏点击（区分拖拽与点击，位移 < 10px 视为点击），点击时播放轻弹缩放反馈并打开对应模块（严格经过 `FeatureGate` 模块开关检查，关闭时弹出「该玩法暂未开放」）。
+3. **3D 立体竞技场排名板（`Anchor_ArenaBoard`）**：
+   - 在 `Anchor_ArenaBoard` 锚点正面挂载一块 `Sprite3D` / `MeshInstance3D`（尺寸贴合榜面约 `3.2m × 1.85m`），纹理绑定至 `SubViewport`！
+   - `SubViewport` 实时渲染墨玉鎏金样式的 **「梁山演武英雄榜」**：标题 + 当前本服竞技场 **Top 3 玩家名、积分与战力**（自动从 `GameState` / `arena` 排行数据刷新），点击榜面本身同样直接打开 `arena` 竞技场面板！
+4. **HUD 兼容保留**：
+   - 顶部常驻资源栏（昵称 + 7 天称号徽章 + 战力 + 金币 + 钻石）与底部折叠/精简快捷按钮保留，既能逛 3D 小城点 NPC，也能一键直达任意模块。
+5. **无头测试（`tests/f7.gd` 接入 `run_tests.gd`）**：
+   - 验证 `song_town.glb` 成功加载且 8 个 `Anchor_*` 节点全部存在；
+   - 验证所有 NPC 与 3D 排名板均正确绑定碰撞体与模块路由；
+   - 验证点击 `shop` NPC 在开启/关闭模块开关时的正确行为，以及竞技场积分变化后 3D 排名板文本实时更新。
+
+
+---
+
+## F8（国际化与美术终版接入）：中日英三语切换 + 第三批 15 张成品美术接入
+
+### 目标交付物
+1. **中日英三语国际化（`zh_CN` / `en_US` / `ja_JP`）**：
+   - 美术/策划已生成标准 Godot CSV 翻译表：`res://assets/i18n/ui.csv` 与 `res://assets/i18n/content.csv`（涵盖全部 UI、错误码、10 好汉、专属武器、10 槽位、4 套装、主线 5 关、招牌大招与 7 天称号）。
+   - 在 `project.godot` 注册这两份 CSV 编译后的 `.translation`（或在 `GameState`/`I18n` Autoload 中支持 CSV 直接加载与 `TranslationServer.set_locale()` 切换，确保无头模式也能 100% 生效）。
+   - 登录页与主城顶部设置提供 **三语切换按钮（简体中文 / English / 日本語）**，切换后即时刷新所有界面文案（含 3D 主城 NPC 浮标与 3D 竞技场英雄榜标题），并持久化保存到 `user://settings.cfg`。
+   - 复用 `AssetManager` 支持线上热更新替换 `ui.csv` / `content.csv`。
+2. **接入第三批 15 张成品美术资产**（均已归档至 `res://assets/art/`）：
+   - 登录页背景接入 `env/bg_login.jpg`
+   - 武将 10 槽位防具图标接入 `equips/slot_1_helmet.png` ~ `slot_6_boots.png`（10/10 装备槽图标全齐！）
+   - 跨服 BOSS 战界面与 2.5D 战场敌方 BOSS 接入 `enemies/boss_cross_1.png`
+   - 主线 PVE 战场敌方怪物接入 `enemies/enemy_shield.png`、`enemy_archer.png`、`enemy_captain.png`
+   - 顶部 HUD 与运营面板接入 `ui/icon_diamond.png`、`icon_gold.png`、`icon_pass_token.png`、`title_plaque_gold.png`
+3. **无头测试（`tests/f8.gd` 接入 `tests/run_tests.gd`）**：
+   - 校验 `ui.csv` 与 `content.csv` 所有 Key 在 `zh_CN` / `en_US` / `ja_JP` 三列均非空；
+   - 校验运行时切换三语后 `tr("APP_TITLE")`、`tr("ERR_MODULE_DISABLED")`、`tr("HERO_1007_NAME")` 返回正确译文；
+   - 校验新增 15 张成品美术资产全部可被 `AssetManager` 正常加载。

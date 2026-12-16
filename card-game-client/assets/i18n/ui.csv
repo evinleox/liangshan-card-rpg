@@ -1,0 +1,74 @@
+keys,zh_CN,en_US,ja_JP
+APP_TITLE,梁山聚义,Liangshan Legends,梁山聚義
+UI_LOGIN,登录,Login,ログイン
+UI_GUEST_LOGIN,游客试玩,Guest Play,ゲスト開始
+UI_OFFLINE_DEMO,离线演示模式,Offline Demo,オフライン試遊
+UI_ONLINE_SERVER,连接游戏服,Connect Server,サーバー接続
+UI_ACCOUNT,账号,Account,アカウント
+UI_PASSWORD,密码,Password,パスワード
+UI_SERVER_URL,服务器地址,Server URL,サーバーURL
+UI_LANGUAGE,语言,Language,言語
+UI_LANG_ZH,简体中文,简体中文,简体中文
+UI_LANG_EN,English,English,English
+UI_LANG_JA,日本語,日本語,日本語
+UI_BACK,返回,Back,戻る
+UI_CLOSE,关闭,Close,閉じる
+UI_CONFIRM,确认,Confirm,決定
+UI_CANCEL,取消,Cancel,キャンセル
+UI_POWER,战力,Power,戦力
+UI_GOLD,金币,Gold,金貨
+UI_DIAMOND,钻石,Diamond,元宝
+UI_HP,生命,HP,体力
+UI_ATK,攻击,ATK,攻撃
+UI_DEF,防御,DEF,防御
+UI_SPD,速度,SPD,速度
+UI_ROUND,回合,Round,ターン
+UI_SPEED_1X,1倍速,1x,1倍速
+UI_SPEED_2X,2倍速,2x,2倍速
+UI_SKIP,跳过战斗,Skip,スキップ
+UI_VICTORY,大获全胜,Victory,勝利
+UI_DEFEAT,惜败撤退,Defeat,敗北
+UI_TOTAL_DAMAGE,总伤害,Total Damage,総ダメージ
+UI_SYNTHESIZE,合成,Synthesize,合成
+UI_UPGRADE_RARITY,升品,Ascend,昇格
+UI_UPGRADE_STAR,升星,Star Up,星上げ
+UI_EQUIP,穿戴,Equip,装備
+UI_UNEQUIP,卸下,Unequip,外す
+UI_FORMATION,5人布阵,Formation,5人編成
+UI_CHALLENGE,出战挑战,Challenge,出陣
+UI_DRAW_1,单抽,Draw x1,1回招集
+UI_DRAW_10,十连抽,Draw x10,10連招集
+UI_PITY_PROGRESS,保底进度,Pity,天井まで
+UI_BUY,购买,Buy,購入
+UI_CLAIM,领取,Claim,受取
+UI_CLAIMED,已领取,Claimed,受取済
+UI_ACTIVATE,激活,Activate,有効化
+UI_RANKING,排行榜,Ranking,ランキング
+UI_MY_RANK,我的排名,My Rank,自分の順位
+UI_TITLE_EQUIP,佩戴称号,Equip Title,称号装備
+MOD_HERO,武将点将,Heroes,武将
+MOD_CAMPAIGN,主线关卡,Campaign,本編戦役
+MOD_ARENA,演武竞技场,Arena,演武闘技場
+MOD_GACHA,聚义寻访,Summon,招賢ガチャ
+MOD_SHOP,珍宝商店,Shop,珍宝商店
+MOD_MONTHLYCARD,月卡特权,Monthly Card,月間パス
+MOD_BATTLEPASS,梁山通行证,Battle Pass,戦令パス
+MOD_CROSSBOSS,跨服BOSS战,Cross Boss,クロスBOSS戦
+NPC_CAMPAIGN,聚义出征官,Campaign Envoy,出陣軍師
+NPC_HERO,点将台教头,Drillmaster,点将教頭
+NPC_SHOP,珍宝阁掌柜,Shopkeeper,珍宝閣店主
+NPC_GACHA,招贤说书人,Tavern Bard,講談師
+NPC_ARENA,演武总教头,Arena Master,演武総教頭
+NPC_CROSSBOSS,战鼓传令官,War Herald,戦鼓伝令官
+NPC_PASS,梁山账房,Steward,梁山勘定方
+ARENA_BOARD_TITLE,梁山演武英雄榜,Arena Champions,梁山演武番付
+ERR_MODULE_DISABLED,该玩法暂未开放,This feature is currently unavailable,この機能は現在開放されていません
+ERR_CURRENCY_NOT_ENOUGH,货币不足,Not enough currency,通貨が不足しています
+ERR_FRAGMENT_NOT_ENOUGH,碎片不足,Not enough fragments,欠片が不足しています
+ERR_HERO_ALREADY_OWNED,已拥有该武将,Hero already owned,この武将は所持済です
+ERR_HERO_MAX_RARITY,已达最高品质 SSR,Already at max rarity (SSR),最高レアリティ(SSR)です
+ERR_HERO_MAX_STAR,已达最高星级,Already at max star level,最大星ランクです
+ERR_EQUIP_HERO_MISMATCH,仅限对应武将穿戴专属武器,Exclusive weapon belongs to another hero,専用武器は対象武将のみ装備可能です
+ERR_STAGE_LOCKED,请先通关前置关卡,Clear the previous stage first,前のステージをクリアしてください
+ERR_DAILY_LIMIT_REACHED,今日挑战次数已用尽,Daily challenge limit reached,本日の挑戦回数上限です
+ERR_ALREADY_CLAIMED,今日/该奖励已领取,Reward already claimed,この報酬は受取済です
