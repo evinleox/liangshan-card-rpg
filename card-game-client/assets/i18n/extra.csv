@@ -1,0 +1,281 @@
+keys,zh_CN,en_US,ja_JP
+TXT_STARS, 星, Stars, 星
+TXT_FRONT,前排,Front,前列
+TXT_LOW_HP,残血,Low HP,低HP
+TXT_ALL_ALLIES,全队,All allies,味方全体
+TXT_ALL_FOES,全敌,All foes,敵全体
+TXT_DMG,  伤害 ,  DMG ,  ダメージ 
+TXT_STUN,眩晕,Stun,気絶
+TXT_ATK_UP,加攻,ATK up,攻撃上昇
+TXT_POISON,中毒,Poison,毒
+TXT_N_S_S_S_D_TURNS,\n%s%s · %s · %d回合,\n%s%s · %s · %d turns,\n%s%s · %s · %dターン
+TXT_CAMPAIGN,主线征战,Campaign,本編
+TXT_HEROES_FORMATION,武将养成  ·  布阵,Heroes & Formation,武将・編成
+TXT_SHOP,集市,Shop,商店
+TXT_ARENA,竞技场,Arena,演武場
+TXT_CROSS_BOSS,跨服首领,Cross Boss,クロスボス
+TXT_MONTHLY_CARD,月卡,Monthly Card,月間パス
+TXT_BATTLE_PASS,通行证,Battle Pass,戦令パス
+TXT_LOG_OUT,退出登录,Log out,ログアウト
+TXT_RANKS,看榜,Ranks,番付
+TXT_WATCH,观战,Watch,観戦
+TXT_SERVER_RANKINGS,本服排名,Server rankings,サーバー順位
+TXT_ENTER_ARENA,进入竞技场,Enter arena,演武場へ
+TXT_SYNCING,正在同步,Syncing…,同期中
+TXT_UNAVAILABLE,暂时无法获取,Unavailable,取得失敗
+TXT_N,水\n浒,水\n滸,水\n滸
+TXT_HEROES_GATHER_ON_THE_WATERS_OF_LIANGSHAN,——    八 百 里 水 泊    ·    英 雄 聚 首    ——,Heroes gather on the waters of Liangshan,水泊梁山に英雄集う
+TXT_NEW_GAME,新手启程,New Game,新規開始
+TXT_SQUAD_DEMO,五将演示,Squad Demo,五人デモ
+TXT_ENTER_PASSWORD,输入密码,Enter password,パスワード入力
+TXT_NOT_REQUIRED_OFFLINE,离线无需密码,Not required offline,オフライン時は不要
+TXT_S_DD,%s · %d天,%s · %dd,%s · %d日
+TXT_NO_TITLE,未佩戴称号,No title,称号なし
+TXT_RETURN,返回玩法,Return,戻る
+TXT_INSPIRE,鼓舞,Inspire,鼓舞
+TXT_CRIT,暴击 ,Crit ,会心 
+TXT_ATK_BOOST,攻击提升,ATK boost,攻撃強化
+TXT_REPLAY,再看一次,Replay,再生
+TXT_TOWN,聚义厅,Town,主城
+TXT_ROUND_02D_OF_20,回合  %02d / 20,Round  %02d of 20,ターン %02d／20
+TXT_LIANGSHAN,梁山泊,Liangshan,梁山泊
+TXT_GUARDS,守寨军,Guards,守備隊
+TXT_ULTIMATE,绝技  ·  ,Ultimate · ,奥義 · 
+TXT_BOSS_RESULTS,讨伐结算,Boss results,討伐結果
+TXT_TIMEOUT, · 超时, · Timeout, · 時間切れ
+TXT_TOTAL_DAMAGE_D,总伤害    %d,Total damage    %d,総ダメージ    %d
+TXT_SHARDS,碎片, Shards,の欠片
+TXT_GEAR,装备,Gear,装備
+TXT_HERO,武将,Hero,武将
+TXT_ARENA_POINTS_D,竞技积分  %d,Arena points  %d,演武ポイント  %d
+TXT_NO_REWARDS,无奖励,No rewards,報酬なし
+TXT_STUN_ALT,晕,Stun,気絶
+TXT_POISON_ALT,毒,Poison,毒
+TXT_LORD_FANG_LA,方腊魔君,Lord Fang La,魔王方臘
+TXT_GUARD,寨兵,Guard,寨兵
+TXT_FOE,敌·,Foe · ,敵・
+TXT_RANK,名次,Rank,順位
+TXT_HERO_ALT,好汉,Hero,英雄
+TXT_SCORE,积分,Score,得点
+TXT_VACANT,虚位以待,Vacant,空席
+TXT_TOWN_ALT,‹  聚义厅,‹  Town,‹  主城
+TXT_REFRESH,刷新,Refresh,更新
+TXT_LOADING,正在获取数据…,Loading…,読込中…
+TXT_REWARDS,获得奖励,Rewards,獲得報酬
+TXT_UPDATED,已更新,Updated,更新済み
+TXT_BATTLE_REWARDS,本场奖励,Battle rewards,戦闘報酬
+TXT_CONNECTION_UNAVAILABLE_REFRESH_LATER,连接暂不可用，请稍后刷新,Connection unavailable. Refresh later.,接続できません。後ほど更新してください
+TXT_ITEM,道具,Item,道具
+TXT_ITEM_ALT,道具 ,Item ,道具 
+TXT_COLLECT,收下,Collect,受取
+TXT_NO_ENTRIES,暂无排名,No entries,順位なし
+TXT_PLAYER_D,玩家 %d,Player %d,プレイヤー%d
+TXT_ME,我 · ,Me · ,自分 · 
+TXT_SERVER_ARENA,本服竞技场,Server Arena,本サーバー演武場
+TXT_SCORE_D_RANK_S,我的积分  %d    排名  %s,Score %d    Rank %s,得点 %d    順位 %s
+TXT_UNRANKED,未上榜,Unranked,圏外
+TXT_OPPONENTS,匹配对手,Opponents,対戦相手
+TXT_POWER_D_SCORE_D,战力 %d    ·    积分 %d,Power %d    ·    Score %d,戦力 %d    ·    得点 %d
+TXT_TOP_50_BY_SCORE,积分榜   ·   前 50 名,Top 50 by score,得点上位50名
+TXT_SCORE_D_RANK_D,积分 %d    ·    排名 %d,Score %d    ·    Rank %d,得点 %d    ·    順位 %d
+TXT_BATTLE_PASS_ALT,聚义通行证,Battle Pass,戦令パス
+TXT_SEASON_UPDATE_REQUIRED,赛季配置需要更新,Season update required,シーズン更新が必要です
+TXT_SEASON_D_LV_D_OF_D,第 %d 期    等级 %d / %d,Season %d   Lv. %d of %d,第%d期   レベル %d／%d
+TXT_EXP_D_OF_D,经验   %d / %d,EXP  %d of %d,経験値 %d／%d
+TXT_PREMIUM_UNLOCKED,进阶已解锁,Premium unlocked,上級開放済み
+TXT_UNLOCK_PREMIUM,解锁进阶,Unlock premium,上級開放
+TXT_LV_02D,等级 %02d,Lv. %02d,レベル %02d
+TXT_PREMIUM,进阶    ,Premium  ,上級    
+TXT_FREE,免费    ,Free  ,無料    
+TXT_INCOMPLETE,未达成,Incomplete,未達成
+TXT_LOCKED,未解锁,Locked,未開放
+TXT_PREMIUM_PASS,进阶通行证,Premium Pass,上級パス
+TXT_SIMULATED_UNLOCK_FOR_THIS_SEASON_NO_CHARGE,本赛季模拟解锁，无实际扣款,Simulated unlock for this season. No charge.,今期の模擬開放です。課金はありません
+TXT_UNLOCK,确认解锁,Unlock,開放する
+TXT_CHAPTER_1_THE_GATHERING,第一章  ·  水泊聚义,Chapter 1 · The Gathering,第一章・水泊の集い
+TXT_CLEARED_D_OF_5,首通进度   %d / 5,Cleared %d of 5,初回クリア %d／5
+TXT_CLEARED,已通关,Cleared,クリア済み
+TXT_LOCKED_ALT,尚未解锁,Locked,未開放
+TXT_CURRENT_STAGE,当前关卡,Current stage,現在の関門
+TXT_REPEAT_DROPS,日常掉落,Repeat drops,通常報酬
+TXT_FIRST_CLEAR,首次通关,First clear,初回クリア
+TXT_RETRY,再次挑战,Retry,再挑戦
+TXT_FIRST_CLEAR_HEROES_WEAPONS,首通贺礼 · 好汉与神兵,First clear · Heroes & weapons,初回報酬・武将と神兵
+TXT_FIRST_CLEAR_BONUS,首通贺礼,First clear bonus,初回特典
+TXT_STAGE_REWARDS,通关奖励,Stage rewards,クリア報酬
+TXT_CROSS_SERVER_BOSS,跨服讨伐,Cross-Server Boss,クロスボス討伐
+TXT_WEEK_CHANGED_REFRESH,周次已变更，请刷新,Week changed. Refresh.,週が変わりました。更新してください
+TXT_HP_D,生命   %d,HP   %d,体力   %d
+TXT_WEEKLY_DAMAGE_D,本周伤害   %d,Weekly damage   %d,今週のダメージ   %d
+TXT_MY_RANK_S,我的排名   %s,My rank   %s,自分の順位   %s
+TXT_D_TRIES_LEFT_TODAY,今日剩余   %d 次,%d tries left today,本日残り%d回
+TXT_CHALLENGE,发起挑战,Challenge,挑戦
+TXT_DEPLOY_FIVE_HEROES,前往布满五将,Deploy five heroes,武将を5人編成
+TXT_CLAIM_WEEKLY_REWARD,领取上周奖励,Claim weekly reward,先週の報酬を受取
+TXT_NO_WEEKLY_REWARD,暂无周奖,No weekly reward,週間報酬なし
+TXT_TITLES,称号管理,Titles,称号管理
+TXT_WEEKLY_DAMAGE_TOP_50,本周跨服伤害榜   ·   前 50 名,Weekly damage · Top 50,週間総ダメージ上位50名
+TXT_TIME_LEFT_DD_02D_02D_02D,本周剩余   %d 天  %02d : %02d : %02d,Time left  %dd  %02d:%02d:%02d,今週残り %d日  %02d:%02d:%02d
+TXT_TITLES_LAST_7_DAYS_FROM_SETTLEMENT,限时称号  ·  结算起 7 天有效,Titles last 7 days from settlement,称号の有効期間は集計から7日間
+TXT_NO_TITLES,暂无称号,No titles,称号なし
+TXT_TITLE,称号,Title,称号
+TXT_D_DAYS_LEFT,剩余 %d 天,%d days left,残り%d日
+TXT_EXPIRED,已过期,Expired,期限切れ
+TXT_WEAR,佩戴,Wear,装着
+TXT_LAST_WEEK_D_S,上周第 %d 名   ·   %s,Last week #%d   ·   %s,先週第%d位   ·   %s
+TXT_DAMAGE_D_WEEK_D_RANK_D,本次伤害 %d   ·   周累计 %d   ·   第 %d 名,Damage %d   ·   Week %d   ·   Rank %d,今回 %d   ·   今週 %d   ·   第%d位
+TXT_WEAPON_SUMMON,神兵寻访,Weapon Summon,神兵招集
+TXT_SHARD_PACK_PITY_S_OF_D,大碎片包保底   %s / %d,Shard pack pity  %s of %d,大型欠片パック天井 %s／%d
+TXT_PENDING,待抽取同步,Pending,未同期
+TXT_DRAW_X1_D_DIAMONDS,寻访一次   ·   %d 钻,Draw x1   ·   %d diamonds,1回招集   ·   %d元宝
+TXT_DRAW_X10_D_DIAMONDS,寻访十次   ·   %d 钻,Draw x10   ·   %d diamonds,10連招集   ·   %d元宝
+TXT_SUMMON_RESULTS,寻访所得,Summon results,招集結果
+TXT_POWER_D,战力   %d,Power   %d,戦力   %d
+TXT_NOT_OWNED_PREVIEW,未拥有  ·  基础预览,Not owned · Preview,未所持・プレビュー
+TXT_RECRUIT_D_OF_D,合成武将   %d / %d,Recruit   %d of %d,武将合成   %d／%d
+TXT_HEROES_D_OF_D,武将录   %d / %d,Heroes   %d of %d,武将録   %d／%d
+TXT_S_D,%s  %d星,%s  %d★,%s  %d星
+TXT_WORN,已穿戴,Worn,装備中
+TXT_D_PC_S_S,%d件 %s %s,%d pc %s %s,%d点 %s %s
+TXT_EQUIP_3_OR_6_PIECES_OF_A_SET_FOR_BONUSES,穿戴同套装备，激活 3 件与 6 件加成,Equip 3 or 6 pieces of a set for bonuses,同じセットを3点・6点装備すると効果発動
+TXT_GEAR_SETS,套装图鉴,Gear sets,装備図鑑
+TXT_S_D_EQUIPPED,%s · 已穿戴 %d 件,%s · %d equipped,%s · 装備中%d点
+TXT_D_PC_S_S_ALT,%d件   %s   %s,%d pc   %s   %s,%d点   %s   %s
+TXT_INITIAL_RAGE_D,  初始怒气 +%d,  Initial rage +%d,  初期怒気 +%d
+TXT_OPENING_ATK_S_D_TURNS,  开场加攻 %s · %d回合,  Opening ATK %s · %d turns,  開始時攻撃 %s · %dターン
+TXT_INVENTORY,装备背包,Inventory,装備一覧
+TXT_ULTIMATE_ALT,绝技,Ultimate,奥義
+TXT_SKILL,普技 ,Skill ,技 
+TXT_HERO_SHARDS_D,同名碎片   %d,Hero shards   %d,同名欠片   %d
+TXT_MAX, · 已满, · Max, · 最大
+TXT_HERO_SHARDS_D_OF_D,同名碎片  %d / %d,Hero shards  %d of %d,同名欠片 %d／%d
+TXT_GOLD_D_OF_D,金币  %d / %d,Gold  %d of %d,金貨  %d／%d
+TXT_CONFIRM_STAR_UP,确认升星,Confirm star up,星上げ確定
+TXT_CONFIRM_ASCENT,确认升品,Confirm ascent,昇格確定
+TXT_UNUSED,未穿戴,Unused,未装備
+TXT_NO_GEAR,暂无装备,No gear,装備なし
+TXT_GEAR_DETAILS,  ·  装备详情,  ·  Gear details,  ·  装備詳細
+TXT_NO_ELIGIBLE_GEAR,背包中暂无可用装备,No eligible gear,使用可能な装備がありません
+TXT_BAG,背包,Bag,バッグ
+TXT_STATS,主属性    ,Stats    ,主属性    
+TXT_BONUSES,词条    ,Bonuses    ,追加効果    
+TXT_NONE,无,None,なし
+TXT_TRANSFER,转移穿戴,Transfer,付け替え
+TXT_S_SHARDS_D_OF_D,%s   碎片 %d/%d,%s   Shards %d of %d,%s   欠片 %d／%d
+TXT_FORGE_WEAPON,合成专武,Forge weapon,専用武器合成
+TXT_CAMPAIGN_ALT,推图出战,Campaign,出陣
+TXT_ARENA_DEFENSE,竞技防守,Arena defense,防衛
+TXT_SELECT_A_SLOT_TO_SWAP_POSITIONS_OR_CHOOSE_A_RESERVE_BELOW,选择阵位后，点击另一阵位交换，或从下方选择替补,Select a slot to swap positions or choose a reserve below,陣位を選び、入れ替える陣位か控え武将を選択
+TXT_BACK,后排,Back,後列
+TXT_EMPTY,空位,Empty,空き
+TXT_REMOVE,下阵,Remove,外す
+TXT_RESET,还原,Reset,リセット
+TXT_SAVE_FORMATION,保存阵容,Save formation,編成保存
+TXT_SELECT_A_SLOT_FIRST,请先选择阵位,Select a slot first,陣位を選択してください
+TXT_TAP_FOR_ACTION,点击立绘 · 亮兵,Tap for action,タップでアクション
+TXT_HERO_D,武将 %d,Hero %d,武将%d
+TXT_MONTHLY_BENEFITS,月卡权益,Monthly benefits,月間特典
+TXT_STANDARD,普通,Standard,通常
+TXT_DELUXE,至尊,Deluxe,特別
+TXT_ACTIVATE_D_DAYS_GET_D_DIAMONDS,激活 %d 天   ·   立得 %d 钻石,Activate %d days · Get %d diamonds,有効期間 %d日 · 即時%d元宝
+TXT_CLAIM_D_DIAMONDS_DAILY,每日领取 %d 钻石,Claim %d diamonds daily,毎日%d元宝
+TXT_INACTIVE,未激活,Inactive,未有効
+TXT_RENEW,续期,Renew,更新
+TXT_CLAIMED_TODAY,今日已领,Claimed today,本日受取済み
+TXT_DAILY_CLAIM,每日领取,Daily claim,毎日受取
+TXT_SIMULATE_ACTIVATION,模拟激活,Simulate activation,模擬有効化
+TXT_S_D_DAYS_NO_CHARGE,%s   +%d 天，无实际扣款,%s   +%d days. No charge.,%s   +%d日。課金はありません
+TXT_ACTIVATE,确认激活,Activate,有効化
+TXT_DIAMOND_BALANCE_D,已到账    ·    钻石余额 %d,Diamond balance · %d,元宝残高 · %d
+TXT_LIANGSHAN_MARKET,梁山集市,Liangshan Market,梁山商店
+TXT_DAILY,每日,Daily,毎日
+TXT_LIFETIME,终身,Lifetime,累計
+TXT_UNLIMITED,不限购,Unlimited,無制限
+TXT_LIMIT_D_OF_D,限购  %d/%d, limit %d of %d,上限 %d／%d
+TXT_SOLD_OUT,售罄,Sold out,売切れ
+TXT_CONFIRM_PURCHASE,确认购买,Confirm purchase,購入確認
+TXT_COST,消耗  ,Cost  ,消費  
+TXT_ENTER_ACCOUNT,请输入账号,Enter account,アカウントを入力
+TXT_CONNECTING,正在连接…,Connecting…,接続中…
+TXT_RECONNECTING_TRY_D,正在重新连接  ·  第 %d 次,Reconnecting · Try %d,再接続中 · %d回目
+TXT_NOT_CONNECTED,尚未连接,Not connected,未接続
+TXT_SAVED,已保存,Saved,保存済み
+TXT_CHECK_INPUT_AND_SERVER_URL,请检查输入和服务器地址,Check input and server URL,入力と接続先を確認してください
+TXT_INVALID_ACCOUNT,账号无效,Invalid account,無効なアカウント
+TXT_INCORRECT_PASSWORD,密码错误,Incorrect password,パスワードが違います
+TXT_INVALID_TOKEN,登录凭证无效,Invalid token,認証情報が無効です
+TXT_TOKEN_EXPIRED,凭证已过期,Token expired,認証期限切れ
+TXT_DISCONNECTED,连接已断开,Disconnected,切断されました
+TXT_TIMED_OUT_SIGN_IN_AGAIN,请求超时，请重新登录,Timed out. Sign in again.,タイムアウト。再ログインしてください
+TXT_INVALID_RESPONSE,服务器响应无效,Invalid response,応答が無効です
+TXT_CANNOT_CONNECT,无法连接服务器,Cannot connect,接続できません
+TXT_OPPONENT_UNAVAILABLE,对手不可用,Opponent unavailable,対戦相手が見つかりません
+TXT_PURCHASE_LIMIT_REACHED,已达限购次数,Purchase limit reached,購入上限です
+TXT_CARD_INACTIVE,月卡未生效,Card inactive,パスが無効です
+TXT_LEVEL_TOO_LOW,等级不足,Level too low,レベル不足
+TXT_UNLOCK_PREMIUM_FIRST,请先解锁进阶,Unlock premium first,上級を開放してください
+TXT_ALREADY_UNLOCKED,已经解锁,Already unlocked,開放済み
+TXT_TITLE_NOT_OWNED,未获得称号,Title not owned,称号未所持
+TXT_TITLE_EXPIRED,称号已过期,Title expired,称号期限切れ
+TXT_NO_REWARD_LAST_WEEK,上周暂无可领取奖励,No reward last week,先週の報酬はありません
+TXT_NEW_WEEK_REFRESH,周次已更新，请刷新,New week. Refresh.,週が変わりました。更新してください
+TXT_SELECT_AT_LEAST_ONE_HERO,请至少选择一位武将,Select at least one hero,武将を1人以上選択
+TXT_DUPLICATE_HERO,武将不能重复,Duplicate hero,武将が重複しています
+TXT_ACTION_FAILED_D,操作失败  ·  %d,Action failed · %d,操作失敗 · %d
+TXT_T,称,T,称
+TXT_GOLD_D,金币   %d,Gold   %d,金貨   %d
+TXT_DIAMONDS_D,钻石   %d,Diamonds   %d,元宝   %d
+TXT_SUPPORT,辅助,Support,補助
+TXT_GUARD_ALT,护卫,Guard,護衛
+TXT_WARRIOR,战士,Warrior,戦士
+TXT_MAGE,法师,Mage,術師
+TXT_RANGER,游侠,Ranger,遊侠
+TXT_ASSASSIN,刺客,Assassin,刺客
+TXT_BERSERKER,狂战,Berserker,狂戦士
+TXT_RALLYING_CRY,聚义先声,Rallying Cry,集結の声
+TXT_BELL_WARD,金钟护体,Bell Ward,金鐘の守り
+TXT_SWIFT_STEPS,神行太保,Swift Steps,神速
+TXT_DARK_AURA,玄冥煞气,Dark Aura,玄冥の気
+TXT_OATH_CARD,聚义月卡,Oath Card,聚義パス
+TXT_CELESTIAL_CARD,天罡月卡,Celestial Card,天罡パス
+TXT_HERO_SUMMON,聚义厅寻访,Hero Summon,武将招集
+TXT_SHIELD_GUARD,盾兵,Shield Guard,盾兵
+TXT_ARCHER,弓手,Archer,弓兵
+TXT_CAPTAIN,统领,Captain,隊長
+TXT_STONE_FORT,青石寨,Stone Fort,青石寨
+TXT_REED_MARSH,芦花荡,Reed Marsh,芦花の沢
+SKILL_10011,仁义挥令,Righteous Order,仁義の令
+SKILL_10012,疏财济困,Generous Aid,救済
+SKILL_10013,聚义点兵,Muster,集結
+SKILL_10021,水磨禅杖,Monk Staff,禅杖
+SKILL_10022,拳打镇关,Justice Fist,鉄拳
+SKILL_10023,疯魔杖法,Frenzy,狂杖
+SKILL_10031,麒麟棍影,Qilin Shadow,麒麟の影
+SKILL_10032,枪棒双绝,Twin Arts,槍棒双絶
+SKILL_10033,破军挑刺,Piercing Charge,破陣の突き
+SKILL_10041,羽扇轻挥,Feather Fan,羽扇
+SKILL_10042,铜链锁敌,Chain Bind,鎖縛
+SKILL_10043,运筹帷幄,Strategy,軍略
+SKILL_10051,松纹剑诀,Pine Blade,松紋剣
+SKILL_10052,呼风唤雨,Rain Call,雨乞い
+SKILL_10053,掌心雷符,Palm Thunder,掌中雷
+SKILL_10061,青龙横劈,Azure Sweep,青龍薙ぎ
+SKILL_10062,刀背震敌,Blunt Strike,峰打ち
+SKILL_10063,义勇斩浪,Wave Break,波斬り
+SKILL_10071,丈八蛇矛,Serpent Spear,蛇矛
+SKILL_10072,回马挑枪,Returning Thrust,反転突き
+SKILL_10073,寒芒连刺,Flurry,連突
+SKILL_10081,银弓点射,Silver Bow,銀弓
+SKILL_10082,落雁连珠,Falling Geese,落雁
+SKILL_10083,箭雨封阵,Arrow Rain,矢の雨
+SKILL_10091,戒刀连斩,Twin Cuts,連斬
+SKILL_10092,玉环步法,Jade Step,玉環歩
+SKILL_10093,血溅鸳鸯,Blood Oath,血の誓い
+SKILL_10101,板斧猛劈,Axe Blow,大斧
+SKILL_10102,排头砍去,Headlong Chop,猛斬
+SKILL_10103,蛮牛冲撞,Bull Rush,猛牛突進
+BOT_FERRY,水泊渡,Marsh Ferry,水泊の渡し
+BOT_PAVILION,聚义亭,Oath Pavilion,聚義亭
+ERR_SETTINGS_SAVE,语言设置保存失败,Could not save language,言語設定を保存できません
+TITLE_99,梁山豪杰,Liangshan Hero,梁山の豪傑
+TXT_ONE_TURN,\n%s%s · %s · %d回合,\n%s%s · %s · %d turn,\n%s%s · %s · %dターン

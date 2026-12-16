@@ -22,6 +22,7 @@ func _check(condition: bool, label: String) -> void:
 func _run() -> void:
 	net = root.get_node("NetClient")
 	state = root.get_node("GameState")
+	await preload("res://tests/f8.gd").new().run(self,_check)
 	preload("res://tests/f5.gd").verify(_check)
 	preload("res://tests/f6.gd").verify(_check)
 	_codec()
@@ -31,8 +32,9 @@ func _run() -> void:
 	net.logout()
 	_battle()
 	await _f3()
+	await preload("res://tests/f7.gd").new().run(self,_check)
 	await preload("res://tests/f4.gd").new().run(self,_check,_press)
-	print("F1 + F2 + F3 + F4 + F5 + F6: %d checks, %d failures" % [checks, failures])
+	print("F1 + F2 + F3 + F4 + F5 + F6 + F7 + F8: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
 func _codec() -> void:
@@ -380,7 +382,7 @@ func _f3() -> void:
 	_check(s.ratio==24025 and s.prob==6300,"stun scaling")
 	_check(Data.scaled(Data.find(Data.SKILLS.data,10014),"SSR",5)=={"ratio":0,"value":3875,"prob":10000},"guaranteed buff")
 	_check(Data.scaled({"ratio":10000,"buff":{"type":"POISON","value":2500,"prob":7900}},"SSR",5).prob==8000,"80 percent cap")
-	_press(ui.page,"五 人 布 阵")
+	_press(ui.page,tr("UI_FORMATION"))
 	ui._pick(0)
 	ui._pick(1)
 	ui._pick(2)

@@ -3,7 +3,8 @@ extends TextureRect
 const Assets = preload("res://scripts/autoload/asset_manager.gd")
 var key: String
 const Data = preload("res://scripts/hero_data.gd")
-const ACCESSORIES: Dictionary = {7:"slot_7_ring",8:"slot_8_necklace",9:"slot_9_bracelet"}
+const SLOT_KEYS: Dictionary = {1:"slot_1_helmet",2:"slot_2_armor",3:"slot_3_bracer",
+	4:"slot_4_waist",5:"slot_5_greaves",6:"slot_6_boots",7:"slot_7_ring",8:"slot_8_necklace",9:"slot_9_bracelet"}
 var choices: Dictionary = {}
 var caption: Label
 var manager: Assets
@@ -34,12 +35,12 @@ func bind_gear(spec: Dictionary, preferred: Array[String]) -> void:
 	var slot: int = int(spec.slot)
 	var custom_key: String = "equip_%d" % spec.id
 	choices[custom_key] = "res://assets/art/equips/%s.png" % custom_key
-	var name_key: String = ACCESSORIES.get(slot,"slot_%d" % slot)
+	var name_key: String = SLOT_KEYS.get(slot,"slot_%d" % slot)
 	var folder: String = "equips"
 	if slot == 0:
 		name_key = "weapon_%d" % spec.exclusive_hero_id
 		folder = "weapons"
-	bind(name_key,"res://assets/art/%s/%s.png" % [folder,name_key],Data.SLOTS[slot])
+	bind(name_key,"res://assets/art/%s/%s.png" % [folder,name_key],tr(Data.SLOTS[slot]))
 
 func _refresh(updated: String) -> void:
 	if not choices.has(updated):

@@ -81,6 +81,22 @@ adb reverse tcp:9002 tcp:9002
 
 仅验证资源收集时，可在导入后用 `--export-pack "Windows Desktop" build/windows.zip` 和 `--export-pack "Android" build/android.zip`。这些 ZIP 只包含项目数据，不能直接运行或安装。
 
+## F8 语言与资源
+
+登录页和主城右上角可切换简体中文、English、日本語。首次运行默认为简体中文。设置保存在 `user://settings.cfg` 的 `[i18n]` 下，键名为 `locale`。语言切换保留登录输入、玩家昵称和战报进度。
+
+`assets/i18n/ui.csv` 与 `content.csv` 使用 `keys,zh_CN,en_US,ja_JP` 列。界面补充语句和普通技能在 `extra.csv` 中。请保持导出插件 `addons/i18n_export` 启用，确保导出包包含运行时需要的 CSV 原文。
+
+使用下方清单工具发布 `ui.csv` 或 `content.csv`，清单键分别是 `ui` 和 `content`。每份覆盖表必须与对应内置表的键集合相同，三语均不可为空，大小不超过 1 MiB。客户端先验证 SHA256 和表结构，再切换整版缓存并刷新当前语言。清单包含所有需要保留的图片和表格，删除条目后恢复内置版本。补充表随客户端发布。
+
+主线敌军按战报中的武将 ID 分配盾兵、弓手和统领外观，竞技场保留双方原武将立绘。此映射仅影响演出。
+
+## F7 宋代主城
+
+在 Godot 4.7.2 中打开 `res://scenes/lobby/lobby_scene.tscn`，按 F6 可直接进入离线演示。PC 按住鼠标左键拖动，滚轮缩放。触屏单指拖动，双指捏合缩放。移动达到 10 像素即视为拖动。点人物或头顶名牌进入玩法，梁山账房提供月卡和通行证两个入口。底栏保留全部模块快捷键。
+
+点演武榜面可进入竞技场，点底栏「看榜」可放大同一块榜面。主城进入时及每 10 秒请求一次本服前三名，收到排名响应后立即刷新。空位显示「虚位以待」。模型需保留 `assets/models/song_town.glb` 中的 8 个 Anchor 节点。NPC 复用可热更的武将立绘，模型和内置材质由 Godot 导入。
+
 ## F4 玩法入口与资源发布
 
 F5 运行登录页。离线「新手启程」从鲁智深和水磨禅杖开始，按顺序打通第一章。「五将演示」预置养成材料、钻石和两级通行证进度。客户端不计算战斗结果。离线战报是 Go 战斗引擎预先生成的固定样本，换装或调整阵容不会改变样本。在线挑战使用服务器实时返回的战报。离线周奖预置了上周第一名，领取称号的有效期从周一零时（UTC+8）开始计算。
@@ -96,7 +112,7 @@ F5 运行登录页。离线「新手启程」从鲁智深和水磨禅杖开始�
 | 武将主页与战斗 | hero_1002 | heroes/hero_1002.png |
 | 专武（所属武将 ID） | weapon_1002 | weapons/weapon_1002.png |
 | 饰品 | slot_7_ring、slot_8_necklace、slot_9_bracelet | equips/slot_7_ring.png 等 |
-| 防具（槽位 1～6） | slot_1 | equips/slot_1.png |
+| 防具（槽位 1～6） | slot_1_helmet 至 slot_6_boots | equips/slot_1_helmet.png 等 |
 | 装备单品覆盖 | equip_4002 | equips/equip_4002.png |
 | 擂台地面 | arena_floor | env/arena_floor.jpg |
 | 主题框体 | ui_frame_gold、slot_frame_gold | ui/ui_frame_gold.png、ui/slot_frame_gold.png |
@@ -104,14 +120,16 @@ F5 运行登录页。离线「新手启程」从鲁智深和水磨禅杖开始�
 | 商品（按 goods_id） | shop_goods_1 | shop/shop_goods_1.png |
 | 材料与货币 | fragment_201002、gold、diamond | items/fragment_201002.png、items/gold.png、items/diamond.png |
 | 月卡 | monthlycard_1 | monthlycard/monthlycard_1.png |
-| 首领 | boss_9001 | bosses/boss_9001.png |
-| 称号 | title_1 | titles/title_1.png |
-| 背景 | ui_login、ui_lobby、ui_hero、ui_battle、ui_shop | ui/ui_login.png 等，玩法使用 ui_ 加目录名 |
+| 首领 | boss_cross_1 | enemies/boss_cross_1.png |
+| 主线敌军 | enemy_shield、enemy_archer、enemy_captain | enemies/ 同名 PNG |
+| 货币与通行证 | icon_gold、icon_diamond、icon_pass_token | ui/ 同名 PNG |
+| 称号 | title_plaque_gold | ui/title_plaque_gold.png |
+| 登录背景 | bg_login | env/bg_login.jpg |
 | 技能贴图 | vfx_slash、vfx_lightning、vfx_whirlwind、vfx_pillar | vfx/vfx_slash.png 等 |
 
 首批目录共 33 张图片。32 张用于场景，另有一张 `vfx/vfx_sheet_2x2.jpg` 合集预览，仅参与加载测试。技能配置中 thunder、rain 使用雷光，cyclone 使用旋风，seal 使用光柱，斩击和箭矢使用刀光。立绘直接使用 PNG 的透明通道。
 
-武将页「装备背包」可查看装备和持有人。点击专武会定位到对应武将的装备详情。商店和奖励会优先使用商品或碎片专图，再查找装备单品图和专武或槽位图。补充防具时将 `slot_1.png` 至 `slot_6.png` 放进 `assets/art/equips/` 并导入，或用同名键发布热更。
+武将页「装备背包」可查看装备和持有人。点击专武会定位到对应武将的装备详情。商店和奖励会优先使用商品或碎片专图，再查找装备单品图和专武或槽位图。
 
 ### 发布与回退
 
@@ -119,7 +137,7 @@ F5 运行登录页。离线「新手启程」从鲁智深和水磨禅杖开始�
 2. 使用 Python 3.9+ 在客户端根目录执行 `python tools/build_asset_manifest.py ./overrides`。工具在该目录写入 `manifest.json`，默认版本为毫秒时间戳，URL 相对于清单。可用 `--version 42` 指定递增版本，或用 `--base-url https://cdn.example.com/assets/` 指定图片前缀。
 3. 先发布图片，最后发布清单。为客户端配置项目设置 `assets/manifest_url`，或在启动前设置环境变量 `CARD_ASSET_MANIFEST`。未设置时只使用已有缓存和本地资源。线上使用直连 HTTPS URL，本机测试也支持 HTTP localhost 或 127.0.0.1。清单不超过 1 MiB。
 4. 启动异步拉取，默认每 300 秒检查一次。修改 `assets/refresh_seconds` 可调整周期，设为 0 关闭轮询。运行时可调用 `await AssetManager.refresh()`，也可传入清单地址立即更新。刷新结果由 `refresh_finished(success)` 返回。
-5. 缓存为 `user://asset_cache/<sha256>.img`。整份清单校验和图片解码通过后才切换索引，并向在场控件发送 `asset_updated(key)`。失败保留原索引。每版清单描述全部覆盖项，撤销时从清单移除对应条目并发布更高版本。旧摘要文件可复用。
+5. 图片和表格缓存分别为 `user://asset_cache/<sha256>.img` 和 `<sha256>.csv`。整份清单校验和图片解码通过后才切换索引，并向在场控件发送 `asset_updated(key)`。失败保留原索引。每版清单描述全部覆盖项，撤销时从清单移除对应条目并发布更高版本。旧摘要文件可复用。
 
 ## F3 登录与武将
 
@@ -133,7 +151,7 @@ F5 运行登录页。离线「新手启程」从鲁智深和水磨禅杖开始�
 
 ## F2 离线战场
 
-在聚义厅点击「观战 · 梁山擂台」，或打开 `res://scenes/battle/battle_25d.tscn` 按 F6。默认播放梁山五将迎战九名守寨军的四回合战报。右下角可切换 1× / 2× 或跳过战斗。结算后可重播。无需网络、插件或 Go 服务。
+在聚义厅点击「观战」，或打开 `res://scenes/battle/battle_25d.tscn` 按 F6。默认播放梁山五将迎战九名守寨军的四回合战报。右下角可切换 1× / 2× 或跳过战斗。结算后可重播。无需网络、插件或 Go 服务。
 
 - `scripts/battle/demo_report.gd` 内置由 Go 的 `pkg/battle.Run` 生成的战报（种子 2），连同示例奖励封装为 Protobuf `PveChallengeResp`。回合分母 20 为后端上限。
 - `Battle25D` 场景入树后可调用 `play_response(data)`，传入解码后的响应，含 `report` 以及可选的 `rewards`。正数槽位表示我方，负数表示敌方。播放和跳过都顺序应用日志，直接读取 hp_after、rage_after 和战报结算字段。

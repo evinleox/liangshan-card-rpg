@@ -23,7 +23,7 @@ func setup(id: int, source: Assets = null) -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	automatic = rng.randf_range(3.5,5.5)
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	tooltip_text = "点击立绘 · 亮兵"
+	tooltip_text = tr("TXT_TAP_FOR_ACTION")
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
@@ -80,7 +80,7 @@ func _draw() -> void:
 	draw_set_transform(anchor,tilt,Vector2(1.0-0.008*breath,1.0+0.018*breath))
 	draw_texture_rect(art,Rect2(Vector2(-dim.x/2,-dim.y),dim),false)
 	if art.has_meta("placeholder"):
-		draw_string(get_theme_default_font(),Vector2(-dim.x/2,-dim.y*0.47),"武将 %d" % hero_id,HORIZONTAL_ALIGNMENT_CENTER,dim.x,22,Color.WHITE)
+		draw_string(get_theme_default_font(),Vector2(-dim.x/2,-dim.y*0.47),tr("TXT_HERO_D") % hero_id,HORIZONTAL_ALIGNMENT_CENTER,dim.x,22,Color.WHITE)
 	draw_set_transform(Vector2.ZERO,0)
 	if action < 1.0:
 		var glint: Vector2 = mid+Vector2(dim.x*0.29,dim.y*(0.15-0.64*action))

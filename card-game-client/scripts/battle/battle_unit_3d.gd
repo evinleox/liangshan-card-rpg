@@ -2,18 +2,18 @@ extends Node3D
 
 # Name, role colour, weapon, headgear, beard. Art faces right before mirroring.
 const HEROES: Dictionary = {
-	1001: ["宋江", "2fada0", "flag", "cap", true],
-	1002: ["鲁智深", "f19b34", "staff", "monk", true],
-	1003: ["卢俊义", "6ba7ed", "rod", "helm", true],
-	1004: ["吴用", "31c6a3", "fan", "cap", true],
-	1005: ["公孙胜", "ac8df4", "sword", "tao", true],
-	1006: ["关胜", "eda434", "blade", "wrap", true],
-	1007: ["林冲", "75bafa", "spear", "helm", false],
-	1008: ["花荣", "98cc54", "bow", "wrap", false],
-	1009: ["武松", "ed6b50", "knives", "wrap", false],
-	1010: ["李逵", "e8663c", "axes", "monk", true]
+	1001: ["HERO_1001_NAME", "2fada0", "flag", "cap", true],
+	1002: ["HERO_1002_NAME", "f19b34", "staff", "monk", true],
+	1003: ["HERO_1003_NAME", "6ba7ed", "rod", "helm", true],
+	1004: ["HERO_1004_NAME", "31c6a3", "fan", "cap", true],
+	1005: ["HERO_1005_NAME", "ac8df4", "sword", "tao", true],
+	1006: ["HERO_1006_NAME", "eda434", "blade", "wrap", true],
+	1007: ["HERO_1007_NAME", "75bafa", "spear", "helm", false],
+	1008: ["HERO_1008_NAME", "98cc54", "bow", "wrap", false],
+	1009: ["HERO_1009_NAME", "ed6b50", "knives", "wrap", false],
+	1010: ["HERO_1010_NAME", "e8663c", "axes", "monk", true]
 }
-const ICONS: Dictionary = {"STUN":"晕", "POISON":"毒", "ATK_UP":"↑"}
+const ICONS: Dictionary = {"STUN":"TXT_STUN_ALT", "POISON":"TXT_POISON_ALT", "ATK_UP":"↑"}
 var home: Vector3
 var title: String
 var body: Sprite3D
@@ -60,8 +60,8 @@ func setup(id: int, data: Dictionary, font: Font, art: Texture2D) -> void:
 	else:
 		home = Vector3(2.2 + 1.6 * floori((pos - 1) / 3.0), 0, [-3.35, -0.09, 3.02][(pos - 1) % 3])
 	position = home
-	var spec: Array = HEROES.get(data.hero, ["方腊魔君" if data.hero == 9001 else "寨兵", "d96c4c"])
-	title = spec[0] if ally else "敌·" + str(spec[0])
+	var spec: Array = HEROES.get(data.hero, [tr("TXT_LORD_FANG_LA") if data.hero == 9001 else tr("TXT_GUARD"), "d96c4c"])
+	title = tr(spec[0]) if ally else tr("TXT_FOE")+tr(spec[0])
 	role = Color(spec[1])
 	team = Color("5dd9fe") if ally else Color("ff6651")
 	halo = MeshInstance3D.new()
@@ -117,7 +117,7 @@ func sync(data: Dictionary) -> void:
 	bars.texture = ImageTexture.create_from_image(img)
 	status.text = ""
 	for buff: String in data.buffs:
-		status.text += ICONS.get(buff, "")
+		status.text += tr(ICONS.get(buff, ""))
 	if data.dead and fall < 0.0:
 		fall = 0.0
 		body.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED

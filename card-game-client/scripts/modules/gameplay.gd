@@ -10,17 +10,23 @@ var first_clear: bool = false
 var title: String
 var blocked: bool = false
 
+func _language_changed() -> void:
+	# A partial response may lack data needed for draw_panel. The final reply rebuilds the page.
+	if not busy:
+		super._language_changed()
+
 func build() -> void:
 	clear_page()
-	header("‹  聚义厅",go.bind(LOBBY))
-	label(page,title,34,92,520,56,29,PAPER,true)
-	button(page,"刷新",1114,96,140,49,refresh_panel)
+	header(tr("TXT_TOWN_ALT"),go.bind(LOBBY))
+	label(page,tr(title),34,92,520,56,29,PAPER,true)
+	button(page,tr("TXT_REFRESH"),1114,96,140,49,refresh_panel)
 	if blocked:
-		label(page,"该玩法暂未开放",240,300,800,80,30,PAPER)
+		label(page,tr("ERR_MODULE_DISABLED"),240,300,800,80,30,PAPER)
 		return
 	if not queries.is_empty() and info.is_empty():
-		label(page,"正在获取数据…",240,300,800,80,22,PAPER)
-		_query(queries)
+		label(page,tr("TXT_LOADING"),240,300,800,80,22,PAPER)
+		if not busy:
+			_query(queries)
 		return
 	draw_panel()
 	if not last_action.is_empty():
@@ -38,13 +44,13 @@ func draw_panel() -> void:
 
 func after_action(data: Dictionary) -> void:
 	if data.has("rewards"):
-		rewards_popup("获得奖励",data.rewards)
+		rewards_popup(tr("TXT_REWARDS"),data.rewards)
 	else:
-		notice("已更新")
+		notice(tr("TXT_UPDATED"))
 
 func after_battle(data: Dictionary) -> void:
 	if not data.get("rewards",[]).is_empty():
-		rewards_popup("本场奖励",data.rewards)
+		rewards_popup(tr("TXT_BATTLE_REWARDS"),data.rewards)
 
 func refresh_panel() -> void:
 	if not busy:
@@ -74,7 +80,7 @@ func _query(requests: Dictionary, mutation: bool = false) -> void:
 			pending.clear()
 			busy = false
 			timer.stop()
-			notice("连接暂不可用，请稍后刷新")
+			notice(tr("TXT_CONNECTION_UNAVAILABLE_REFRESH_LATER"))
 			return
 		pending[seq] = mutation
 
@@ -123,16 +129,16 @@ func _response(cmd: int, seq: int, data: Dictionary) -> void:
 func reward_name(r: Dictionary) -> String:
 	var id: int = int(r.get("id",0))
 	match r.kind:
-		"diamond": return "钻石"
-		"gold": return "金币"
-		"hero": return Data.hero(id).get("name","武将")
-		"equip": return Data.find(Data.EQUIPS.data,id).get("name","装备")
+		"diamond": return tr("UI_DIAMOND")
+		"gold": return tr("UI_GOLD")
+		"hero": return lang.content(Data.hero(id).get("name",tr("TXT_HERO")))
+		"equip": return gear_name(Data.find(Data.EQUIPS.data,id))
 		"fragment":
 			var spec: Dictionary = Data.find(Data.HEROES.data,id,"fragment_id")
 			if spec.is_empty():
 				spec = Data.find(Data.EQUIPS.data,id,"fragment_id")
-			return spec.get("name","道具")+"碎片"
-	return "道具 "+str(id)
+			return lang.content(spec.get("name",tr("TXT_ITEM")))+tr("TXT_SHARDS")
+	return tr("TXT_ITEM_ALT")+str(id)
 
 func reward_text(r: Dictionary) -> String:
 	return "%s × %d" % [reward_name(r),r.count]
@@ -141,6 +147,9 @@ func reward_icon(parent: Control,r: Dictionary,x: int,y: int,side: int,goods_id:
 	var id: int = int(r.get("id",0))
 	var key: String = r.kind if id==0 else "%s_%d" % [r.kind,id]
 	var folder: String = {"hero":"heroes","equip":"equips"}.get(r.kind,"items")
+	if r.kind in ["gold","diamond"]:
+		key = "icon_"+str(r.kind)
+		folder = "ui"
 	var preferred: Array[String] = []
 	if goods_id:
 		preferred.append("shop_goods_%d" % goods_id)
@@ -166,7 +175,7 @@ func rewards_popup(caption: String, rows: Array) -> void:
 		reward_icon(p,rows[i],x+width/2-40,y,80)
 		label(p,reward_name(rows[i]),x,y+80,width,32,15,PAPER)
 		label(p,"× %d" % rows[i].count,x,y+109,width,24,16,MINT)
-	button(p,"收下",275,382,230,52,close_modal,true)
+	button(p,tr("TXT_COLLECT"),275,382,230,52,close_modal,true)
 
 func progress(parent: Control,x: int,y: int,w: int,value: int,maximum: int) -> void:
 	var bar: ProgressBar = ProgressBar.new()
@@ -199,13 +208,13 @@ func row_panel(parent: VBoxContainer,h: int) -> Panel:
 func ranking(parent: Control,rows: Array,boss: bool) -> void:
 	var list: VBoxContainer = list_area(parent,14,65,int(parent.size.x)-28,int(parent.size.y)-82)
 	if rows.is_empty():
-		var empty: Label = label(list,"暂无排名",0,0,250,50,18,MUTED)
+		var empty: Label = label(list,tr("TXT_NO_ENTRIES"),0,0,250,50,18,MUTED)
 		empty.custom_minimum_size.y = 50
 	for item: Dictionary in rows:
 		var row: Panel = row_panel(list,52)
-		var who: String = "玩家 %d" % item.uid if boss else item.nickname
+		var who: String = tr("TXT_PLAYER_D") % item.uid if boss else (lang.content(item.nickname) if item.uid<0 else item.nickname)
 		if item.uid == state.player.uid:
-			who = "我 · "+state.player.nickname
+			who = tr("TXT_ME")+state.player.nickname
 		label(row,"%02d" % item.rank,4,0,52,52,18,GOLD)
 		label(row,who,60,0,parent.size.x-255,52,17,PAPER,true)
 		label(row,str(item.damage if boss else item.score),parent.size.x-180,0,120,52,17,MINT)

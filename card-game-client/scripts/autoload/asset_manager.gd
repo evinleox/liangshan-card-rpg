@@ -1,5 +1,6 @@
 extends Node
 
+const Catalog = preload("res://scripts/i18n/catalog.gd")
 signal asset_updated(asset_key: String)
 signal refresh_finished(success: bool)
 
@@ -64,13 +65,27 @@ func _image(raw: PackedByteArray) -> Image:
 	img.generate_mipmaps()
 	return img
 
-func _verified(raw: PackedByteArray, digest: String) -> Image:
+func _matches(raw: PackedByteArray,digest: String) -> bool:
 	if raw.is_empty():
-		return null
+		return false
 	var ctx: HashingContext = HashingContext.new()
 	ctx.start(HashingContext.HASH_SHA256)
 	ctx.update(raw)
-	return _image(raw) if ctx.finish().hex_encode()==digest else null
+	return ctx.finish().hex_encode()==digest
+
+func _verified(raw: PackedByteArray, digest: String) -> Image:
+	return _image(raw) if _matches(raw,digest) else null
+
+func catalog(key: String) -> Dictionary:
+	var base: Dictionary = Catalog.read("res://assets/i18n/"+key+".csv")
+	if key in Catalog.REMOTE and _active.has(key):
+		var digest: String = _active[key]
+		var path: String = cache_dir.path_join(digest+".csv")
+		if FileAccess.file_exists(path) and FileAccess.get_sha256(path)==digest:
+			var custom: Dictionary = Catalog.read(path)
+			if Catalog.compatible(base,custom):
+				return custom
+	return base
 
 func _cached(digest: String) -> Image:
 	var path: String = cache_dir.path_join(digest+".img")
@@ -164,17 +179,21 @@ func _install(doc: Dictionary, source: String) -> bool:
 			return false
 		var digest: String = row.sha256.to_lower()
 		next[key] = digest
-		var path: String = cache_dir.path_join(digest+".img")
+		var csv: bool = key in Catalog.REMOTE
+		var filename: String = digest+(".csv" if csv else ".img")
+		var path: String = cache_dir.path_join(filename)
 		var downloaded: bool = false
 		if not FileAccess.file_exists(path) or FileAccess.get_sha256(path)!=digest:
 			var url: String = row.url
 			if not "://" in url:
 				url = source.get_slice("?",0).get_base_dir().path_join(url)
 			var bytes: PackedByteArray = await _fetch(url,LIMIT)
-			if _verified(bytes,digest)==null or not _write(digest+".img",bytes):
+			if not _matches(bytes,digest) or (not csv and _image(bytes)==null) or not _write(filename,bytes):
 				return false
 			downloaded = true
-		elif _active.get(key)!=digest and _cached(digest)==null:
+		elif not csv and _active.get(key)!=digest and _cached(digest)==null:
+			return false
+		if csv and not Catalog.compatible(Catalog.read("res://assets/i18n/"+key+".csv"),Catalog.read(path)):
 			return false
 		if downloaded or _active.get(key)!=digest:
 			changed.append(key)

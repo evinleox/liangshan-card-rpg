@@ -11,11 +11,13 @@ from urllib.parse import quote
 def build(root: Path, base_url: str, version: int) -> dict:
     overrides = {}
     for path in sorted(root.rglob("*")):
-        if not path.is_file() or path.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp"}:
+        if not path.is_file() or path.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp", ".csv"}:
             continue
         if not path.resolve().is_relative_to(root):
             raise ValueError(f"Outside override directory: {path}")
         key = path.stem
+        if (path.suffix.lower() == ".csv") != (key in {"ui", "content"}):
+            raise ValueError(f"CSV overrides must be ui.csv or content.csv: {path}")
         if not re.fullmatch(r"[A-Za-z0-9_-]+", key) or key in overrides:
             raise ValueError(f"Invalid or duplicate asset key: {key}")
         if not 0 < path.stat().st_size <= 16 * 1024 * 1024:

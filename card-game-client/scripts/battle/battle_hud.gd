@@ -25,12 +25,12 @@ func setup(playback: Director, face: Font) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	speed_button = _button("1×", 86)
-	skip_button = _button("跳过战斗", 142)
-	replay_button = _button("再看一次", 184)
+	skip_button = _button(tr("UI_SKIP"), 142)
+	replay_button = _button(tr("TXT_REPLAY"), 184)
 	speed_button.pressed.connect(_toggle)
 	skip_button.pressed.connect(director.skip)
 	replay_button.pressed.connect(replay.emit)
-	return_button = _button("聚义厅", 184)
+	return_button = _button(tr("TXT_TOWN"), 184)
 	return_button.pressed.connect(_return_to_lobby)
 	resized.connect(_layout)
 	_layout()
@@ -80,7 +80,9 @@ func settle() -> void:
 	return_button.show()
 	queue_redraw()
 
-func _text(text: String, x: float, baseline: float, pixels: int, tint: Color) -> void:
+func _text(text: String, x: float, baseline: float, pixels: int, tint: Color, width: float = 450.0) -> void:
+	var measured: float = font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,pixels).x
+	pixels = mini(pixels,floori(pixels*width/maxf(1.0,measured)))
 	var p: Vector2 = Vector2(x - font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,pixels).x/2,baseline)
 	draw_string_outline(font,p,text,HORIZONTAL_ALIGNMENT_LEFT,-1,pixels,4,Color("10121c"))
 	draw_string(font,p,text,HORIZONTAL_ALIGNMENT_LEFT,-1,pixels,tint)
@@ -101,7 +103,7 @@ func _draw() -> void:
 	var cold: Color = Color("83e5ff")
 	var hot: Color = Color("ff9580")
 	_plate(cx,14,218,57,gold)
-	_text("回合  %02d / 20" % director.current_round,cx,52,25,gold)
+	_text(tr("TXT_ROUND_02D_OF_20") % director.current_round,cx,52,25,gold,195)
 	for side: int in [-1,1]:
 		var x: float = 127 if side < 0 else size.x-127
 		var tint: Color = cold if side < 0 else hot
@@ -113,30 +115,30 @@ func _draw() -> void:
 				if not director.units[id].dead:
 					alive += 1
 		_plate(x,22,206,46,tint)
-		_text(("梁山泊" if side < 0 else "守寨军") + "   %d / %d" % [alive,count],x,53,21,tint)
+		_text((tr("TXT_LIANGSHAN") if side < 0 else tr("TXT_GUARDS")) + "   %d / %d" % [alive,count],x,53,21,tint,180)
 	if not director.done:
 		if skill != "":
-			_plate(195,size.y-87,350,63,accent)
-			_text(caster,100,size.y-48,19,Color.WHITE)
-			_text(skill,259,size.y-46,26,accent)
+			_plate(274,size.y-87,512,63,accent)
+			_text(caster,111,size.y-48,19,Color.WHITE,148)
+			_text(skill,352,size.y-46,26,accent,301)
 			if ultimate:
-				_plate(cx,80,322,57,accent)
-				_text("绝技  ·  " + skill,cx,119,28,accent)
+				_plate(cx,80,500,57,accent)
+				_text(tr("TXT_ULTIMATE") + skill,cx,119,28,accent,468)
 		return
 	draw_rect(Rect2(Vector2.ZERO,size),Color(0.025,0.035,0.08,0.66))
 	draw_style_box(theme.get_stylebox("panel","Panel"),Rect2(cx-253,cy-178,506,356))
 	var result: Dictionary = director.result
-	var outcome: String = "胜  利" if result.won else "战  败"
+	var outcome: String = tr("UI_VICTORY") if result.won else tr("UI_DEFEAT")
 	if boss_mode:
-		outcome = "讨伐结算"
+		outcome = tr("TXT_BOSS_RESULTS")
 	elif result.timeout:
-		outcome += " · 超时"
+		outcome += tr("TXT_TIMEOUT")
 	_text(outcome,cx,cy-86,48,gold if result.won else hot)
-	_text("总伤害    %d" % result.damage,cx,cy-26,26,Color.WHITE)
+	_text(tr("TXT_TOTAL_DAMAGE_D") % result.damage,cx,cy-26,26,Color.WHITE)
 	var loot: PackedStringArray = PackedStringArray()
 	for reward: Dictionary in result.rewards:
-		var kind: String = {"gold":"金币","diamond":"钻石","fragment":"碎片","equip":"装备","hero":"武将"}.get(reward.kind,reward.kind)
+		var kind: String = {"gold":tr("UI_GOLD"),"diamond":tr("UI_DIAMOND"),"fragment":tr("TXT_SHARDS"),"equip":tr("TXT_GEAR"),"hero":tr("TXT_HERO")}.get(reward.kind,reward.kind)
 		loot.append("%s × %d" % [kind,reward.count])
 	if score >= 0:
-		loot.append("竞技积分  %d" % score)
-	_text("    ".join(loot) if not loot.is_empty() else "无奖励",cx,cy+38,22,gold)
+		loot.append(tr("TXT_ARENA_POINTS_D") % score)
+	_text("    ".join(loot) if not loot.is_empty() else tr("TXT_NO_REWARDS"),cx,cy+38,22,gold)

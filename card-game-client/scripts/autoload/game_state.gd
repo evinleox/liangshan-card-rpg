@@ -12,12 +12,14 @@ var selected: int = 1002
 var formation_type: int = 1
 
 const Cmd = preload("res://scripts/net/pb_messages.gd").CmdID
+var arena_top: Array = []
 var player: Dictionary = {}
 var heroes: Array = []
 var equips: Array = []
 var items: Array = []
 
 func reset() -> void:
+	arena_top.clear()
 	settlement = {}
 	pending_battle = {}
 	battle_return = ""
@@ -32,6 +34,11 @@ func reset() -> void:
 
 func apply_response(cmd: int, data: Dictionary) -> void:
 	match cmd:
+		Cmd.CMD_ARENA_RANK_RESP:
+			arena_top = data.entries.slice(0,3,1,true)
+		Cmd.CMD_ARENA_CHALLENGE_RESP:
+			player.pvp_score = data.score
+			arena_top.clear()
 		Cmd.CMD_PLAYER_INFO_RESP:
 			player = data.duplicate(true)
 		Cmd.CMD_HERO_LIST_RESP:
@@ -87,5 +94,5 @@ func badge() -> String:
 	for title: Dictionary in player.get("titles",[]):
 		var left: int = title.expire_at-int(Time.get_unix_time_from_system())
 		if title.title_id == player.equipped_title_id and left > 0:
-			return "%s · %d天" % [title.name,ceili(left/86400.0)]
-	return "未佩戴称号"
+			return tr("TXT_S_DD") % [tr("TITLE_%d" % title.title_id),ceili(left/86400.0)]
+	return tr("TXT_NO_TITLE")

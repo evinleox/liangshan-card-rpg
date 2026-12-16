@@ -225,7 +225,10 @@ func _arena(cmd: int,q: Dictionary) -> Dictionary:
 		report = _report("arena"+str(q.target_uid))
 		score = maxi(0,score+(int(Arena.data[0].win) if report.attacker_won else -int(Arena.data[0].loss)))
 		pass_state.exp += int(Pass.data[0].arena)
-	var mine: Dictionary = {"uid":10001,"nickname":player.nickname,"score":score}
+	var power: int = 0
+	for member: Dictionary in player.formations[2].members:
+		power += player.heroes[member.hero_id].power
+	var mine: Dictionary = {"uid":10001,"nickname":player.nickname,"score":score,"power":power}
 	rows.append(mine)
 	rows.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return a.score>b.score)
 	for i: int in rows.size():

@@ -11,7 +11,7 @@ func _ready() -> void:
 
 func _update(key: String) -> void:
 	if key == asset_key:
-		background = get_node("/root/AssetManager").get_texture(key,"res://assets/art/ui/%s.png" % key)
+		background = get_node("/root/AssetManager").get_texture(key,"res://assets/art/env/bg_login.jpg" if key=="bg_login" else "res://assets/art/ui/%s.png" % key)
 		queue_redraw()
 
 func _draw() -> void:

@@ -6,9 +6,12 @@ const EQUIPS = preload("res://assets/configs/equips.json")
 const SETS = preload("res://assets/configs/sets.json")
 const GROWTH = preload("res://assets/configs/growth.json")
 const TIERS = preload("res://assets/configs/rarities.json")
-const SLOTS: Array[String] = ["专武","头盔","盔甲","护腕","护裆","护腿","鞋","戒指","项链","手镯"]
-const STATS: Dictionary = {"hp":"生命","atk":"攻击","def":"防御","spd":"速度"}
+const SLOTS: Array[String] = ["SLOT_0","SLOT_1","SLOT_2","SLOT_3","SLOT_4","SLOT_5","SLOT_6","SLOT_7","SLOT_8","SLOT_9"]
+const STATS: Dictionary = {"hp":"UI_HP","atk":"UI_ATK","def":"UI_DEF","spd":"UI_SPD"}
 const GRADES: Array[String] = ["R","SR","SSR"]
+
+static func translate_key(key: String) -> String:
+	return TranslationServer.translate(key)
 
 static func find(rows: Array, id: int, field: String = "id") -> Dictionary:
 	for row: Dictionary in rows:
@@ -26,7 +29,7 @@ static func cost(h: Dictionary, star: bool) -> Dictionary:
 	if star:
 		if h.star >= 5:
 			return {}
-		return {"target":str(h.star+1)+" 星","gold":int(GROWTH.data.star_gold)*h.star,
+		return {"target":str(h.star+1)+translate_key("TXT_STARS"),"gold":int(GROWTH.data.star_gold)*h.star,
 			"fragments":int(GROWTH.data.star_fragments)*h.star}
 	var next: int = GRADES.find(h.rarity)+1
 	if next >= GRADES.size():
@@ -49,12 +52,12 @@ static func percent(value: int) -> String:
 
 static func skill_text(skill: Dictionary, h: Dictionary) -> String:
 	var s: Dictionary = scaled(skill,h.rarity,h.star)
-	var target: String = {"TARGET_FRONT_SINGLE":"前排","TARGET_LOWEST_HP":"残血","TARGET_ALLY_ALL":"全队","TARGET_ENEMY_ALL":"全敌"}.get(skill.target,"")
-	var text: String = target + ("  伤害 " + percent(s.ratio) if s.ratio else "")
+	var target: String = {"TARGET_FRONT_SINGLE":translate_key("TXT_FRONT"),"TARGET_LOWEST_HP":translate_key("TXT_LOW_HP"),"TARGET_ALLY_ALL":translate_key("TXT_ALL_ALLIES"),"TARGET_ENEMY_ALL":translate_key("TXT_ALL_FOES")}.get(skill.target,"")
+	var text: String = target + (translate_key("TXT_DMG") + percent(s.ratio) if s.ratio else "")
 	if skill.has("buff"):
 		var b: Dictionary = skill.buff
-		var kind: String = {"STUN":"眩晕","ATK_UP":"加攻","POISON":"中毒"}[b.type]
-		text += "\n%s%s · %s · %d回合" % [kind,percent(s.value) if s.value else "",percent(s.prob),b.duration]
+		var kind: String = {"STUN":translate_key("TXT_STUN"),"ATK_UP":translate_key("TXT_ATK_UP"),"POISON":translate_key("TXT_POISON")}[b.type]
+		text += translate_key("TXT_ONE_TURN" if b.duration==1 else "TXT_N_S_S_S_D_TURNS") % [kind,percent(s.value) if s.value else "",percent(s.prob),b.duration]
 	return text
 
 static func attributes(row: Dictionary) -> String:
@@ -63,7 +66,7 @@ static func attributes(row: Dictionary) -> String:
 		for stat: String in STATS:
 			var n: int = int(row.get(kind,{}).get(stat,0))
 			if n:
-				parts.append(STATS[stat]+" +"+(percent(n) if kind == "pct" else str(n)))
+				parts.append(str(translate_key(STATS[stat]))+" +"+(percent(n) if kind == "pct" else str(n)))
 	return "   ".join(parts)
 
 static func set_counts(gear: Array, id: int) -> Dictionary:

@@ -32,28 +32,61 @@ func _ready() -> void:
 	director.ended.connect(_end)
 	director.finished.connect(_finish)
 	assets.asset_updated.connect(_update_art)
+	get_node("/root/I18n").language_changed.connect(_translate)
 	var session: Node = get_node("/root/GameState")
 	var data: Dictionary = session.pending_battle
 	session.pending_battle = {}
 	if not data.is_empty():
 		hud.return_path = session.battle_return
-		hud.return_button.text = "返回玩法"
+		hud.return_button.text = tr("TXT_RETURN")
 		hud.boss_mode = data.has("weekly_damage")
 		hud.score = data.get("score",-1)
 	play_response(Demo.load_response() if data.is_empty() else data)
 
-func _art_key(id: int) -> String:
-	return ("boss_" if id == 9001 else "hero_")+str(id)
+const ENEMY_LABELS: Dictionary = {"enemy_shield":"TXT_SHIELD_GUARD","enemy_archer":"TXT_ARCHER","enemy_captain":"TXT_CAPTAIN","boss_cross_1":"TXT_LORD_FANG_LA"}
 
-func _texture(id: int) -> Texture2D:
-	var key: String = _art_key(id)
-	return assets.get_texture(key,"res://assets/art/"+("bosses/" if id==9001 else "heroes/")+key+".png")
+func _art_key(id: int,slot: int) -> String:
+	if slot<0:
+		if hud.boss_mode or id==9001:
+			return "boss_cross_1"
+		if hud.return_path.contains("/campaign/"):
+			if id in [1003,1010]:
+				return "enemy_captain"
+			return "enemy_archer" if id in [1001,1004,1005,1008] else "enemy_shield"
+	return "hero_%d" % id
+
+func _texture(key: String) -> Texture2D:
+	var folder: String = "enemies" if ENEMY_LABELS.has(key) else "heroes"
+	return assets.get_texture(key,"res://assets/art/%s/%s.png" % [folder,key])
 
 func _update_art(key: String) -> void:
 	for slot: int in units:
-		var id: int = director.units[slot].hero
-		if _art_key(id)==key:
-			units[slot].update_art(_texture(id))
+		if _art_key(director.units[slot].hero,slot)==key:
+			units[slot].update_art(_texture(key))
+
+func _name_unit(slot: int) -> void:
+	var unit: Unit = units[slot]
+	var id: int = director.units[slot].hero
+	var art: String = _art_key(id,slot)
+	unit.title = tr(ENEMY_LABELS[art]) if ENEMY_LABELS.has(art) else (tr("TXT_FOE") if slot<0 else "")+tr("HERO_%d_NAME" % id)
+	unit.nametag.text = unit.title
+
+func _translate() -> void:
+	hud.return_button.text = tr("TXT_TOWN") if hud.return_path.is_empty() else tr("TXT_RETURN")
+	hud.skip_button.text = tr("UI_SKIP")
+	hud.replay_button.text = tr("TXT_REPLAY")
+	for slot: int in units:
+		_name_unit(slot)
+		units[slot].sync(director.units[slot])
+	if active in units and not director.done:
+		hud.caster = units[active].title
+		hud.skill = _skill(director.events[director.index])
+	hud.queue_redraw()
+
+func _skill(event: Dictionary) -> String:
+	if CONFIG.data.has(str(event.skill_id)):
+		return tr("SKILL_%d" % event.skill_id)
+	return {"POISON":tr("TXT_POISON"),"SKIP_STUNNED":tr("TXT_STUN"),"START_BUFF":tr("TXT_INSPIRE")}.get(event.kind,"")
 
 func play_response(data: Dictionary) -> void:
 	response = data
@@ -70,8 +103,9 @@ func _replay() -> void:
 		var data: Dictionary = director.units[id]
 		var unit: Unit = Unit.new()
 		add_child(unit)
-		unit.setup(id,data,font,_texture(data.hero))
+		unit.setup(id,data,font,_texture(_art_key(data.hero,id)))
 		units[id] = unit
+		_name_unit(id)
 	hud.reset()
 	director.advance(0)
 
@@ -81,10 +115,10 @@ func _start(event: Dictionary) -> void:
 	hud.ultimate = event.kind == "ULTIMATE"
 	hud.caster = units[active].title
 	hud.accent = Color(cfg.get("color","#cfacff"))
-	hud.skill = cfg.get("name", {"POISON":"中毒","SKIP_STUNNED":"眩晕","START_BUFF":"鼓舞"}.get(event.kind,""))
+	hud.skill = _skill(event)
 	hud.queue_redraw()
 	if event.kind == "SKIP_STUNNED":
-		_float(units[active],"眩晕",Color("ffca63"),0)
+		_float(units[active],tr("TXT_STUN"),Color("ffca63"),0)
 	vfx.begin(event,units,cfg)
 
 func _apply(effect: Dictionary, instant: bool) -> void:
@@ -98,11 +132,11 @@ func _apply(effect: Dictionary, instant: bool) -> void:
 			unit.flash = 0.14
 			var crit: bool = effect.kind == "CRIT"
 			var shade: Color = Color("ffa06b") if id > 0 else Color("fff3d2")
-			_float(unit,("暴击 " if crit else "−") + str(effect.amount),Color("dba0ff") if effect.buff == "POISON" else shade,0)
+			_float(unit,(tr("TXT_CRIT") if crit else "−") + str(effect.amount),Color("dba0ff") if effect.buff == "POISON" else shade,0)
 		"HEAL":
 			_float(unit,"+" + str(effect.amount),Color("74ffc3"),0)
 		"BUFF_APPLY":
-			_float(unit,{"POISON":"中毒","ATK_UP":"攻击提升","STUN":"眩晕"}.get(effect.buff,effect.buff),Color("ffda68"),0.39)
+			_float(unit,{"POISON":tr("TXT_POISON"),"ATK_UP":tr("TXT_ATK_BOOST"),"STUN":tr("TXT_STUN")}.get(effect.buff,effect.buff),Color("ffda68"),0.39)
 	hud.queue_redraw()
 
 func _float(unit: Unit, text: String, tint: Color, offset: float) -> void:
