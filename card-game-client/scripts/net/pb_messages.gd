@@ -399,6 +399,8 @@ const SCHEMAS: Dictionary = {
 		8: ["formations", "Formation", true],
 		9: ["titles", "PlayerTitle", true],
 		10: ["equipped_title_id", "int32", false],
+		11: ["arena_coin", "int64", false],
+		12: ["boss_coin", "int64", false],
 	},
 	"GachaDrawReq": {
 		1: ["pool_id", "int32", false],
@@ -510,6 +512,8 @@ const SCHEMAS: Dictionary = {
 		5: ["limit_type", "string", false],
 		6: ["limit", "int64", false],
 		7: ["purchased", "int64", false],
+		8: ["tab", "string", false],
+		9: ["name", "string", false],
 	},
 	"MonthlyCard": {
 		1: ["card_id", "int32", false],
@@ -545,6 +549,7 @@ const SCHEMAS: Dictionary = {
 		2: ["report", "BattleReport", false],
 		3: ["score", "int64", false],
 		4: ["rank", "int32", false],
+		5: ["rewards", "Reward", true],
 	},
 	"ArenaRankReq": {
 		1: ["limit", "int32", false],
@@ -553,7 +558,9 @@ const SCHEMAS: Dictionary = {
 		1: ["code", "int32", false],
 		2: ["entries", "RankEntry", true],
 	},
-	"ShopListReq": {},
+	"ShopListReq": {
+		1: ["tab", "string", false],
+	},
 	"ShopListResp": {
 		1: ["code", "int32", false],
 		2: ["goods", "ShopGoods", true],

@@ -56,5 +56,8 @@ func (m *Module) claim(s *repo.PlayerState, q *pb.BattlePassClaimReq) (proto.Mes
 	}
 	claims[q.Level] = true
 	grant := reward.Grant(s, cfg, "battlepass", r, 1)
+	if grant == nil {
+		return nil, errcode.ERR_INTERNAL
+	}
 	return &pb.BattlePassClaimResp{State: state(s, p), Rewards: []*pb.Reward{grant}}, errcode.OK
 }

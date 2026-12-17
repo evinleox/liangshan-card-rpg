@@ -32,7 +32,7 @@ type claimResult struct {
 	Code  errcode.Code
 }
 
-func bindCross(m *http.ServeMux, a arena, b cross.Client) {
+func bindCross(m *http.ServeMux, a arena, b *cross.Service) {
 	bind(m, "save", func(ctx context.Context, p *pb.PvpSnapshot) (empty, error) { return empty{}, a.SaveSnapshot(ctx, p) })
 	bind(m, "commit", a.SaveRankedSnapshot)
 	bind(m, "snapshot", a.GetSnapshot)
@@ -49,6 +49,10 @@ func bindCross(m *http.ServeMux, a arena, b cross.Client) {
 	bind(m, "rank", func(_ context.Context, n int32) (ranking, error) {
 		week, rows := b.Rank(n)
 		return ranking{week, rows}, nil
+	})
+	bind(m, "preview-prize", func(_ context.Context, q claim) (claimResult, error) {
+		v, code := b.PreviewPrize(q.UID, q.Week)
+		return claimResult{v, code}, nil
 	})
 	bind(m, "claim", func(_ context.Context, q claim) (claimResult, error) {
 		v, code := b.Claim(q.UID, q.Week)
@@ -105,9 +109,15 @@ func (p peer) Rank(n int32) (int64, []cross.Entry) {
 	}
 	return v.Week, v.Rows
 }
+func (p peer) PreviewPrize(id, week int64) (cross.Prize, errcode.Code) {
+	return p.prize("preview-prize", id, week)
+}
 func (p peer) Claim(id, week int64) (cross.Prize, errcode.Code) {
+	return p.prize("claim", id, week)
+}
+func (p peer) prize(path string, id, week int64) (cross.Prize, errcode.Code) {
 	var v claimResult
-	if p.call(context.Background(), "claim", claim{id, week}, &v) != nil {
+	if p.call(context.Background(), path, claim{id, week}, &v) != nil {
 		return cross.Prize{}, errcode.ERR_SERVER_BUSY
 	}
 	return v.Prize, v.Code

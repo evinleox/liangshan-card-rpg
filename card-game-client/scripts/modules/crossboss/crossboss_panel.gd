@@ -16,22 +16,23 @@ func draw_panel() -> void:
 		return
 	end_at = detail.week_id+604800
 	last_second = -1
-	clock_label = label(page,"",440,95,610,49,20,PAPER)
-	var p: Panel = panel(page,24,163,681,528)
-	icon(p,"boss_cross_1","enemies",lang.content(detail.name),18,32,300,320)
-	label(p,lang.content(detail.name),320,32,345,61,29,PAPER)
-	label(p,tr("TXT_HP_D") % detail.hp,320,105,345,45,18,MUTED)
-	label(p,tr("TXT_WEEKLY_DAMAGE_D") % detail.weekly_damage,320,160,345,45,19,MINT)
-	label(p,tr("TXT_MY_RANK_S") % (str(detail.rank) if detail.rank else tr("TXT_UNRANKED")),320,210,345,42,19,MINT)
-	label(p,tr("TXT_D_TRIES_LEFT_TODAY") % detail.remaining,320,261,345,47,20,GOLD)
+	var p: Panel = card(page,28,116,683,579,true)
+	clock_label = strip(p,"",105,24,473,52,19)
+	_process(0)
+	pulse(haze(p,Rect2(-18,59,402,410),Color("ffae4dc7")),0.65,1,1.6)
+	icon(p,"boss_cross_1","enemies",lang.content(detail.name),20,80,327,380)
+	brush(p,tr("F17_BOSS") if detail.boss_id==9001 else lang.content(detail.name),329,90,329,58,35)
+	label(p,tr("TXT_HP_D") % detail.hp,337,150,314,36,19,PAPER)
+	label(p,tr("TXT_WEEKLY_DAMAGE_D") % detail.weekly_damage,337,198,314,38,19,MINT)
+	label(p,tr("TXT_MY_RANK_S") % (str(detail.rank) if detail.rank else tr("TXT_UNRANKED")),337,248,314,38,19,MINT)
+	label(p,tr("TXT_D_TRIES_LEFT_TODAY") % detail.remaining,337,298,314,40,20,GOLD)
 	var ready: bool = state.formation(1).size()==5
-	var fight: Button = button(p,tr("TXT_CHALLENGE") if ready else tr("TXT_DEPLOY_FIVE_HEROES"),354,328,278,58,action.bind(C.CMD_CROSS_BOSS_CHALLENGE_REQ) if ready else go.bind(HERO),true,18,ready)
+	var fight: Button = button(p,tr("F17_FIGHT") if ready else tr("TXT_DEPLOY_FIVE_HEROES"),352,389,282,66,action.bind(C.CMD_CROSS_BOSS_CHALLENGE_REQ) if ready else go.bind(HERO),true,25,ready)
 	fight.disabled = detail.remaining<=0
-	var claim: Button = button(p,tr("TXT_CLAIM_WEEKLY_REWARD") if detail.claimable_week_id else tr("TXT_NO_WEEKLY_REWARD"),23,435,300,61,action.bind(C.CMD_CROSS_BOSS_CLAIM_WEEKLY_REWARD_REQ,{"week_id":detail.claimable_week_id}))
+	var claim: Button = button(p,tr("F17_WEEK") if detail.claimable_week_id else tr("TXT_NO_WEEKLY_REWARD"),41,486,287,62,action.bind(C.CMD_CROSS_BOSS_CLAIM_WEEKLY_REWARD_REQ,{"week_id":detail.claimable_week_id}),true,23)
 	claim.disabled = detail.claimable_week_id==0
-	button(p,tr("TXT_TITLES"),347,435,310,61,_titles)
-	var right: Panel = panel(page,724,163,530,528)
-	label(right,tr("TXT_WEEKLY_DAMAGE_TOP_50"),0,8,530,49,21,GOLD)
+	button(p,tr("F17_TITLES"),352,486,287,62,_titles,true,23)
+	var right: Panel = card(page,733,116,519,579)
 	ranking(right,board.entries,true)
 
 func _process(_delta: float) -> void:
@@ -55,7 +56,7 @@ func _titles() -> void:
 		var left: int = t.expire_at-int(Time.get_unix_time_from_system())
 		var worn: bool = state.player.equipped_title_id==t.title_id
 		icon(row,"title_plaque_gold","ui",tr("TXT_TITLE"),11,10,64,64)
-		label(row,tr("TITLE_%d" % t.title_id),94,6,233,70,19,PAPER,true)
+		brush(row,tr("TITLE_%d" % t.title_id),84,6,230,70,21)
 		label(row,tr("TXT_D_DAYS_LEFT") % ceili(left/86400.0) if left>0 else tr("TXT_EXPIRED"),314,6,155,70,18,MINT)
 		var b: Button = button(row,tr("UI_UNEQUIP") if worn else tr("TXT_WEAR"),494,15,145,53,action.bind(C.CMD_EQUIP_TITLE_REQ,{"title_id":0 if worn else t.title_id}),not worn)
 		b.disabled = left<=0 and not worn

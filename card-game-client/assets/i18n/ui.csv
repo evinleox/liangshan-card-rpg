@@ -16,8 +16,8 @@ UI_CLOSE,关闭,Close,閉じる
 UI_CONFIRM,确认,Confirm,決定
 UI_CANCEL,取消,Cancel,キャンセル
 UI_POWER,战力,Power,戦力
-UI_GOLD,金币,Gold,金貨
-UI_DIAMOND,钻石,Diamond,元宝
+UI_GOLD,铜钱,Copper Cash,銅銭
+UI_DIAMOND,金锭,Gold Ingot,金錠
 UI_HP,生命,HP,体力
 UI_ATK,攻击,ATK,攻撃
 UI_DEF,防御,DEF,防御
@@ -72,3 +72,14 @@ ERR_EQUIP_HERO_MISMATCH,仅限对应武将穿戴专属武器,Exclusive weapon be
 ERR_STAGE_LOCKED,请先通关前置关卡,Clear the previous stage first,前のステージをクリアしてください
 ERR_DAILY_LIMIT_REACHED,今日挑战次数已用尽,Daily challenge limit reached,本日の挑戦回数上限です
 ERR_ALREADY_CLAIMED,今日/该奖励已领取,Reward already claimed,この報酬は受取済です
+UI_ARENA_COIN,演武令,Arena Token,演武令
+UI_BOSS_COIN,忠义勋,Loyalty Crest,忠義勲
+SHOP_GENERAL,综合商行,General Store,総合商店
+SHOP_ARENA,演武兑换,Arena Exchange,演武交換
+SHOP_CROSSBOSS,征剿兑换,Boss Exchange,討伐交換
+AUDIO_ON,开声,Unmute,音を出す
+AUDIO_MUTE,静音,Mute,消音
+AUDIO_BGM,音乐,Music,音楽
+AUDIO_SFX,音效,Effects,効果音
+AUDIO_OFF,关,Off,オフ
+AUDIO_ENABLED,开,On,オン

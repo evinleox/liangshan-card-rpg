@@ -43,7 +43,11 @@ func (m *Module) challenge(s *repo.PlayerState, q *pb.PveChallengeReq) (proto.Me
 	}
 	before := s.LastEquipUID
 	for _, r := range drops {
-		out.Rewards = append(out.Rewards, reward.Grant(s, cfg, "campaign", r, 1))
+		item := reward.Grant(s, cfg, "campaign", r, 1)
+		if item == nil {
+			return nil, errcode.ERR_INTERNAL
+		}
+		out.Rewards = append(out.Rewards, item)
 	}
 	if first {
 		for _, r := range drops {

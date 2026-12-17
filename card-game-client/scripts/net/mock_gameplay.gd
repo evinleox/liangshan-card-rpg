@@ -16,6 +16,8 @@ var owner_ref: WeakRef
 var player: RefCounted:
 	get: return owner_ref.get_ref()
 var diamond: int = 30000
+var arena_coin: int = 800
+var boss_coin: int = 600
 var stage: int = 1
 var score: int = 0
 var pity: Dictionary = {}
@@ -61,6 +63,7 @@ func _rollover() -> void:
 
 func player_info() -> Dictionary:
 	return {"uid":10001,"nickname":player.nickname,"gold":player.gold,"diamond":diamond,
+		"arena_coin":arena_coin,"boss_coin":boss_coin,
 		"max_stage_id":stage,"pvp_score":score,"titles":titles,"equipped_title_id":worn,
 		"formations":player.formations.values()}
 
@@ -68,11 +71,13 @@ func _grant(rewards: Array) -> Array:
 	var result: Array = []
 	for row: Dictionary in rewards:
 		var r: Dictionary = row.duplicate()
-		var id: int = int(r.id)
+		var id: int = int(r.get("id",0))
 		var count: int = int(r.count)
 		match r.kind:
 			"gold": player.gold += count
 			"diamond": diamond += count
+			"arena_coin": arena_coin += count
+			"boss_coin": boss_coin += count
 			"hero":
 				if player.heroes.has(id):
 					var h: Dictionary = Data.hero(id)
@@ -150,26 +155,31 @@ func _draw(pool_id: int,count: int) -> Dictionary:
 	return {"drops":drops,"pity_count":n,"balance":diamond}
 
 func _shop(q: Dictionary) -> Dictionary:
+	var tab: String = q.get("tab","")
+	if tab not in ["","general","arena","crossboss"]:
+		return {"code":E.ERR_INVALID_ARGUMENT}
 	var goods: Array = []
 	for row: Dictionary in Shop.data:
+		if not tab.is_empty() and row.get("tab","general")!=tab:
+			continue
 		var item: Dictionary = row.duplicate(true)
 		item.goods_id = int(row.id)
 		item.purchased = purchases.get(item.goods_id,0)
 		goods.append(item)
-	if q.is_empty():
+	if not q.has("goods_id"):
 		return {"goods":goods}
 	var g: Dictionary = Data.find(goods,q.goods_id)
 	if g.is_empty() or q.count<=0 or q.count>1000:
 		return {"code":E.ERR_INVALID_ARGUMENT}
 	if g.limit_type!="none" and g.purchased+q.count>g.limit:
 		return {"code":E.ERR_PURCHASE_LIMIT_REACHED}
-	var balance: int = (diamond if g.currency=="diamond" else player.gold)-q.count*int(g.price)
+	if g.currency not in ["gold","diamond","arena_coin","boss_coin"]:
+		return {"code":E.ERR_INVALID_ARGUMENT}
+	var wallet: RefCounted = player if g.currency=="gold" else self
+	var balance: int = int(wallet.get(g.currency))-q.count*int(g.price)
 	if balance<0:
 		return {"code":E.ERR_CURRENCY_NOT_ENOUGH}
-	if g.currency=="diamond":
-		diamond = balance
-	else:
-		player.gold = balance
+	wallet.set(g.currency,balance)
 	purchases[q.goods_id] = g.purchased+q.count
 	g.reward.count *= q.count
 	return {"balance":balance,"purchased":purchases[q.goods_id],"rewards":_grant([g.reward])}
@@ -234,7 +244,8 @@ func _arena(cmd: int,q: Dictionary) -> Dictionary:
 	for i: int in rows.size():
 		rows[i].rank = i+1
 	if not report.is_empty():
-		return {"report":report,"score":score,"rank":mine.rank}
+		var reward: Dictionary = Arena.data[0]["win_reward" if report.attacker_won else "loss_reward"]
+		return {"report":report,"score":score,"rank":mine.rank,"rewards":_grant([reward])}
 	return {"entries":rows.slice(0,q.limit)}
 
 func _boss(cmd: int,q: Dictionary) -> Dictionary:
@@ -249,8 +260,16 @@ func _boss(cmd: int,q: Dictionary) -> Dictionary:
 		attempts += 1
 		var report: Dictionary = _report("boss")
 		damage += report.total_damage
+		var rewards: Array = cfg.participation.duplicate(true)
+		var bonus: int = 0
+		for tier: Dictionary in cfg.damage_bonus:
+			if report.total_damage>=tier.min_damage:
+				bonus = maxi(bonus,int(tier.bonus))
+		for reward: Dictionary in rewards:
+			if reward.kind=="boss_coin":
+				reward.count += bonus
 		return {"week_id":week,"damage":report.total_damage,"weekly_damage":damage,"remaining":limit-attempts,
-			"report":report,"rank":_boss_rank(rows),"rewards":_grant(cfg.participation)}
+			"report":report,"rank":_boss_rank(rows),"rewards":_grant(rewards)}
 	var rank: int = _boss_rank(rows)
 	if cmd==C.CMD_CROSS_BOSS_RANK_REQ:
 		return {"week_id":week,"entries":rows.slice(0,q.limit)}

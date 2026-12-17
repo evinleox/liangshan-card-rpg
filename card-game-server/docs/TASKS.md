@@ -209,3 +209,41 @@ M7 验收已通过（23 个测试包 100% PASS）！现在进入 V1.1 升级里�
 同步更新 pkg/config 校验与 configs/skills.json（为宋江、鲁智深、李逵升级复合大招示范），补齐全部原子效果与复合技能单元测试。
 完成后运行 `go vet ./...` 与 `go test -race -count=1 ./...`（启用 CGO）汇报结果。
 ```
+
+
+---
+
+## M9（V1.2 经济扩展）：宋代 4 货币体系（铜钱 / 金锭 / 演武令 / 忠义勋）与三分类兑换商行
+
+### 目标交付物
+将游戏经济从 2 种通用货币扩展为 **4 种宋代水浒特色货币**：
+- `gold`：**铜钱**（免费通用货币，沿用字段名保持完全向后兼容）
+- `diamond`：**金锭**（付费高级货币，沿用字段名保持完全向后兼容）
+- `arena_coin`：**演武令**（竞技场专属货币，新增 `int64`）
+- `boss_coin`：**忠义勋**（跨服 BOSS 专属货币，新增 `int64`）
+
+具体改造清单：
+1. **数据模型、MySQL 表与 Protobuf（`proto/game.proto` + `internal/storage` + `internal/model`）**：
+   - `Player` / `PlayerInfo` 新增 `int64 arena_coin` 与 `int64 boss_coin`（向后兼容新增 proto tag，不得修改已有字段 tag 号！）；同步更新 `pkg/pb` 与 wire 编解码，确保所有 RPC 返回的 `PlayerInfo` 包含 4 种货币实时余额。
+   - MySQL `players` 表建表语句与自动迁移逻辑补充 `arena_coin BIGINT NOT NULL DEFAULT 0`、`boss_coin BIGINT NOT NULL DEFAULT 0`（内存存储与 MySQL 存储一致）。
+2. **统一发奖管线（`internal/game` / `internal/reward`）**：
+   - `Reward` 的 `kind` 新增支持 `"arena_coin"` 与 `"boss_coin"`，安全入账并持久化。
+3. **竞技场与跨服 BOSS 产出接入**：
+   - `internal/modules/arena`：每次竞技场挑战结算奖励增加 `arena_coin`（如胜场 `+120 演武令`，败场保底 `+50 演武令`），在战斗结算 `rewards` 中返回给前端。
+   - `internal/modules/crossboss`：每次跨服 BOSS 讨伐挑战奖励增加 `boss_coin`（如基础 `+80 忠义勋` + 按伤害档位额外加成），周一跨服周榜结算奖励同步附带丰厚 `boss_coin`。
+4. **商行支持 4 种货币与三分类货架（`configs/shop.json` + `pkg/config` + `internal/modules/shop`）**：
+   - `shop.json` 每条商品支持 `tab` 字段（`"general"` 综合商行 / `"arena"` 演武兑换 / `"crossboss"` 征剿兑换，缺省 `"general"`）与 `currency` 取值 `"gold" | "diamond" | "arena_coin" | "boss_coin"`；
+   - 为 `arena`（演武兑换）与 `crossboss`（征剿兑换）各补充 4~6 件高价值可兑换商品（如稀缺好汉碎片、专属神兵碎片、防具/饰品等），同时把旧的裸编号占位道具 `501001` 替换为清晰命名的商品；
+   - `shop` 模块扣款与余额不足校验完整支持 4 种货币，支持热更新校验。
+5. **单元测试与竞态检查**：
+   - 补齐 `arena_coin` / `boss_coin` 发放、竞技场/跨服 BOSS 产出、4 货币商店购买与余额不足拒绝、Protobuf 编解码往返单测；
+   - 运行 `go vet ./...` 与 `go test -race -count=1 ./...`（启用 CGO）100% PASS。
+
+### 可直接发给后端 Codex 的指令
+```text
+请阅读 docs/TASKS.md 中的「M9（V1.2 经济扩展）：宋代 4 货币体系与三分类兑换商行」，按要求完成全部改动：
+1. 在 proto/game.proto（新增 tag，不改动已有字段号）、pkg/pb、Player 模型与 MySQL/内存存储中新增 arena_coin（演武令）与 boss_coin（忠义勋）两个 int64 字段。
+2. 统一发奖管线支持 kind="arena_coin" 与 kind="boss_coin"；竞技场挑战结算产出 arena_coin，跨服 BOSS 讨伐与周榜奖励产出 boss_coin。
+3. configs/shop.json 与 pkg/config、shop 模块支持 tab（general / arena / crossboss）与 4 种 currency（gold / diamond / arena_coin / boss_coin）校验与扣款，并为演武兑换与征剿兑换各补充 4-6 件商品（同时清理掉裸编号道具 501001）。
+4. 补齐对应单元测试，运行 `go vet ./...` 与 `go test -race -count=1 ./...`（启用 CGO）确保全部通过后汇报结果。
+```

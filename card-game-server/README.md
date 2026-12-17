@@ -13,6 +13,12 @@ flowchart LR
     Cross --> CrossRepo
 ```
 
+## V1.2 四货币与兑换商行
+
+`PlayerInfoResp` 中的 `gold`、`diamond`、`arena_coin` 和 `boss_coin` 分别表示铜钱、金锭、演武令和忠义勋，均为 int64。竞技场胜负奖励见 `configs/arena.json`。讨伐按基础奖励加最高命中的单个伤害档计算，周榜沿用周一冻结的奖励，详见 `configs/cross_boss.json`。
+
+`ShopListReq.tab` 留空返回所有商品，也可指定 `general`、`arena` 或 `crossboss`。商品未配置 tab 时归入综合商行。客户端以 `ShopGoods.name` 展示名称，按 `currency` 识别扣款余额。购买只提交商品 ID 与数量，由服务器按当前配置计价。限购记录按商品 ID 保存。
+
 ## 四节点与生产存储
 
 [部署与验收说明](docs/DEPLOYMENT.md) 包含 MySQL 8、Redis 7、环境变量、四个独立进程入口和集成测试。设置数据库密码后运行 `docker compose up -d --wait` 初始化空卷。无需外部服务时可直接使用下方单进程入口。

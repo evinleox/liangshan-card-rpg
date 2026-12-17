@@ -78,15 +78,21 @@ func (m *Module) challenge(s *repo.PlayerState, q *pb.ArenaChallengeReq) (proto.
 	}
 	r := combat.Run(cfg, a, opp.Defense)
 	old := s.Score
+	drop := rules.LossReward
 	if r.AttackerWon {
+		drop = rules.WinReward
 		s.Score += rules.Win
 	} else {
 		s.Score = max(0, s.Score-rules.Loss)
 	}
 	s.Record("arena", "score", s.Score-old, s.Score)
+	item := reward.Grant(s, cfg, "arena", drop, 1)
+	if item == nil {
+		return nil, errcode.ERR_INTERNAL
+	}
 	pass := cfg.Pass()
 	reward.AddExp(s, pass, pass.Arena, "arena")
-	return &settlement{&pb.ArenaChallengeResp{Report: r, Score: s.Score}}, errcode.OK
+	return &settlement{&pb.ArenaChallengeResp{Report: r, Score: s.Score, Rewards: []*pb.Reward{item}}}, errcode.OK
 }
 func (m *Module) rank(_ *repo.PlayerState, q *pb.ArenaRankReq) (proto.Message, errcode.Code) {
 	cfg := m.cfg.Current()

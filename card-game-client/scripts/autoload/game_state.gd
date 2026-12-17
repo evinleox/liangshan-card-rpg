@@ -13,6 +13,7 @@ var formation_type: int = 1
 
 const Cmd = preload("res://scripts/net/pb_messages.gd").CmdID
 var arena_top: Array = []
+const CURRENCIES: Array[String] = ["gold","diamond","arena_coin","boss_coin"]
 var player: Dictionary = {}
 var heroes: Array = []
 var equips: Array = []
@@ -32,6 +33,9 @@ func reset() -> void:
 	equips = []
 	items = []
 
+func balance(kind: String) -> int:
+	return player.get(kind,0) if kind in CURRENCIES else 0
+
 func apply_response(cmd: int, data: Dictionary) -> void:
 	match cmd:
 		Cmd.CMD_ARENA_RANK_RESP:
@@ -41,6 +45,7 @@ func apply_response(cmd: int, data: Dictionary) -> void:
 			arena_top.clear()
 		Cmd.CMD_PLAYER_INFO_RESP:
 			player = data.duplicate(true)
+			player.merge({"arena_coin":0,"boss_coin":0})
 		Cmd.CMD_HERO_LIST_RESP:
 			heroes = data.heroes.duplicate(true)
 		Cmd.CMD_BAG_LIST_RESP:

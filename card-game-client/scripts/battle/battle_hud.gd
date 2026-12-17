@@ -77,6 +77,7 @@ var brush_font: Font
 func setup(playback: Director,face: Font) -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	theme = get_node("/root/UIManager").shared
+	preload("res://scripts/ui/sound_toggle.gd").mount(self,Vector2(22,24))
 	director = playback
 	font = face
 	brush_font = preload("res://scripts/ui/ink_theme.gd").brush_font()
@@ -269,7 +270,7 @@ func _reward(r: Dictionary) -> void:
 	var key: String = "%s_%d" % [r.kind,id]
 	var folder: String = "items"
 	var spec: Dictionary = {}
-	if r.kind in ["gold","diamond","pass_token"]:
+	if r.kind in ["gold","diamond","pass_token","arena_coin","boss_coin"]:
 		key = "icon_"+str(r.kind)
 		folder = "ui"
 	elif r.kind=="hero":
@@ -296,6 +297,7 @@ func _reward(r: Dictionary) -> void:
 	frame.add_child(count)
 
 func settle() -> void:
+	get_node("/root/AudioManager").play_sfx("sfx_victory" if director.result.won or boss_mode else "sfx_defeat")
 	allies.sync(director.units,true,true)
 	enemies.sync(director.units,false,true)
 	speed_button.hide()

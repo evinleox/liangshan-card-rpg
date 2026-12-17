@@ -268,7 +268,18 @@ func (s *Service) ReportDamage(r Report) (Status, errcode.Code) {
 	return s.status(r.UID, day), errcode.OK
 }
 
+// PrizeReader lets Game validate the frozen reward before consuming it.
+type PrizeReader interface {
+	PreviewPrize(uid, weekID int64) (Prize, errcode.Code)
+}
+
+func (s *Service) PreviewPrize(uid, weekID int64) (Prize, errcode.Code) {
+	return s.prize(uid, weekID, false)
+}
 func (s *Service) Claim(uid, weekID int64) (Prize, errcode.Code) {
+	return s.prize(uid, weekID, true)
+}
+func (s *Service) prize(uid, weekID int64, consume bool) (Prize, errcode.Code) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if s.advance() < 0 {
@@ -281,11 +292,13 @@ func (s *Service) Claim(uid, weekID int64) (Prize, errcode.Code) {
 	if a.Claimed {
 		return Prize{}, errcode.ERR_ALREADY_CLAIMED
 	}
-	a.Claimed = true
-	if !s.commit(Change{Week: s.week, UID: uid, Award: &a}) {
-		return Prize{}, errcode.ERR_INTERNAL
+	if consume {
+		a.Claimed = true
+		if !s.commit(Change{Week: s.week, UID: uid, Award: &a}) {
+			return Prize{}, errcode.ERR_INTERNAL
+		}
+		s.previous[uid] = a
 	}
-	s.previous[uid] = a
 	p := a.Prize
 	p.Tier.Rewards = slices.Clone(p.Tier.Rewards)
 	return p, errcode.OK

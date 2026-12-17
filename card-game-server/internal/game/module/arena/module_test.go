@@ -29,7 +29,7 @@ func TestArena(t *testing.T) {
 	h.Call(fight, &pb.ArenaChallengeReq{TargetUid: 1}, errcode.ERR_INVALID_TARGET)
 	h.Call(fight, &pb.ArenaChallengeReq{TargetUid: 99}, errcode.ERR_OPPONENT_NOT_FOUND)
 	v := h.Call(fight, &pb.ArenaChallengeReq{TargetUid: 2}, 0).(*pb.ArenaChallengeResp)
-	if v.Score != 20 || v.Rank != 1 || !v.Report.AttackerWon {
+	if len(v.Rewards) != 1 || v.Rewards[0].Kind != "arena_coin" || v.Rewards[0].Count != 120 || v.Score != 20 || v.Rank != 1 || !v.Report.AttackerWon {
 		t.Fatal(v.Score)
 	}
 	rows := h.Call(pb.CmdID_CMD_ARENA_RANK_REQ, &pb.ArenaRankReq{Limit: 1}, 0).(*pb.ArenaRankResp)
@@ -38,11 +38,11 @@ func TestArena(t *testing.T) {
 	}
 	for _, want := range []int64{10, 0, 0} {
 		v = h.Call(fight, &pb.ArenaChallengeReq{TargetUid: -4}, 0).(*pb.ArenaChallengeResp)
-		if v.Score != want || v.Report.AttackerWon || len(v.Report.Defender.Units) != 5 {
+		if len(v.Rewards) != 1 || v.Rewards[0].Kind != "arena_coin" || v.Rewards[0].Count != 50 || v.Score != want || v.Report.AttackerWon || len(v.Report.Defender.Units) != 5 {
 			t.Fatal(v.Score)
 		}
 	}
-	if h.State().Pass.Exp != 200 {
+	if s := h.State(); s.Pass.Exp != 200 || s.ArenaCoin != 270 || s.BossCoin != 0 {
 		t.Fatal("arena exp")
 	}
 }

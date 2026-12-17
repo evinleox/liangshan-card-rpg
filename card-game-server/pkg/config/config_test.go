@@ -85,6 +85,10 @@ func TestInvalidTables(t *testing.T) {
 	for _, tc := range []struct{ file, from, to string }{
 		{"shop", `"price": 500`, `"price": 0`},
 		{"arena", `"opponents": 4`, `"opponents": 2`},
+		{"arena", `"kind": "arena_coin"`, `"kind": "boss_coin"`},
+		{"cross_boss", `"min_damage": 15000`, `"min_damage": 5000`},
+		{"cross_boss", `"kind": "boss_coin"`, `"kind": "diamond"`},
+		{"cross_boss", `"bonus": 80`, `"bonus": 2147483647`},
 		{"cross_boss", `"daily_limit": 3`, `"daily_limit": 0`},
 		{"cross_boss", `"title_days": 7`, `"title_days": 8`},
 		{"cross_boss", `"from": 2`, `"from": 1`},

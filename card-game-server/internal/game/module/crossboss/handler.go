@@ -71,6 +71,10 @@ func (m *Module) challenge(s *repo.PlayerState, _ *pb.CrossBossChallengeReq) (pr
 		return nil, errcode.ERR_INVALID_FORMATION
 	}
 	report := combat.Run(cfg, team, m.defender())
+	drops := boss.ChallengeRewards(report.TotalDamage)
+	if !reward.Fits(s, drops) {
+		return nil, errcode.ERR_INTERNAL
+	}
 	// Both timeout and defeat are valid results. Cross rejects late or repeated attempts.
 	after, code := m.client.ReportDamage(cross.Report{
 		UID: s.UID, WeekID: before.WeekID, DayID: before.DayID,
@@ -83,15 +87,34 @@ func (m *Module) challenge(s *repo.PlayerState, _ *pb.CrossBossChallengeReq) (pr
 		Report: report, Damage: report.TotalDamage, WeeklyDamage: after.Damage,
 		Rank: after.Rank, Remaining: after.Remaining, WeekId: after.WeekID,
 	}
-	for _, r := range boss.Participation {
-		out.Rewards = append(out.Rewards, reward.Grant(s, cfg, "cross_boss", r, 1))
+	for _, r := range drops {
+		item := reward.Grant(s, cfg, "cross_boss", r, 1)
+		if item == nil {
+			return nil, errcode.ERR_INTERNAL
+		}
+		out.Rewards = append(out.Rewards, item)
 	}
 	return out, errcode.OK
 }
 
 func (m *Module) claim(s *repo.PlayerState, q *pb.CrossBossClaimWeeklyRewardReq) (proto.Message, errcode.Code) {
 	cfg := m.cfg.Current()
-	p, code := m.client.Claim(s.UID, q.WeekId)
+	week := q.WeekId
+	// Current tables may differ from the awards frozen on Monday.
+	if reader, ok := m.client.(cross.PrizeReader); ok {
+		preview, code := reader.PreviewPrize(s.UID, week)
+		if code != errcode.OK {
+			return nil, code
+		}
+		if preview.WeekID <= s.LastBossClaimWeek {
+			return nil, errcode.ERR_ALREADY_CLAIMED
+		}
+		if !reward.Fits(s, preview.Tier.Rewards) {
+			return nil, errcode.ERR_INTERNAL
+		}
+		week = preview.WeekID
+	}
+	p, code := m.client.Claim(s.UID, week)
 	if code != errcode.OK {
 		return nil, code
 	}
@@ -106,7 +129,11 @@ func (m *Module) claim(s *repo.PlayerState, q *pb.CrossBossClaimWeeklyRewardReq)
 	}
 	reason := fmt.Sprintf("cross_boss.week:%d", p.WeekID)
 	for _, r := range t.Rewards {
-		out.Rewards = append(out.Rewards, reward.Grant(s, cfg, reason, r, 1))
+		item := reward.Grant(s, cfg, reason, r, 1)
+		if item == nil {
+			return nil, errcode.ERR_INTERNAL
+		}
+		out.Rewards = append(out.Rewards, item)
 	}
 	if s.Titles == nil {
 		s.Titles = map[int32]repo.Title{}

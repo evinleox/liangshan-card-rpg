@@ -83,6 +83,7 @@ type PlayerState struct {
 	UID                  int64
 	Nickname             string
 	Diamond, Gold, Score int64
+	ArenaCoin, BossCoin  int64
 	MaxStageID           int32
 	Heroes               map[int32]*pb.Hero
 	Items                map[int32]int64

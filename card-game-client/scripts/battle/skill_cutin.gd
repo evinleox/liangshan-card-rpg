@@ -87,6 +87,8 @@ func clear() -> void:
 
 func begin(caption: String,art_key: String,art: Texture2D,ally: bool) -> void:
 	ultimate = art!=null
+	if ultimate:
+		get_node("/root/AudioManager").play_sfx("sfx_ult_cutin")
 	banner.visible = ultimate
 	seal.visible = ultimate
 	vignette.visible = ultimate

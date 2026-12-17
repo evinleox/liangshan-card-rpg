@@ -56,6 +56,7 @@ func build() -> void:
 	shine.material = add
 	shine.modulate.a = 0.08
 	pulse(shine,0.03,0.21,2.4)
+	preload("res://scripts/ui/sound_toggle.gd").mount(page,Vector2(31,18))
 	framed(button(page,tr("CHANGE_ACCOUNT"),946,18,146,50,_account))
 	language_picker(1107,18)
 	framed(selector)

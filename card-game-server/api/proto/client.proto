@@ -108,6 +108,8 @@ message PlayerInfoResp {
   repeated Formation formations = 8;
   repeated PlayerTitle titles = 9;
   int32 equipped_title_id = 10;
+  int64 arena_coin = 11;
+  int64 boss_coin = 12;
 }
 
 message GachaDrawReq {
@@ -240,6 +242,8 @@ message ShopGoods {
   string limit_type = 5;
   int64 limit = 6;
   int64 purchased = 7;
+  string tab = 8;
+  string name = 9;
 }
 message MonthlyCard {
   int32 card_id = 1;
@@ -277,6 +281,7 @@ message ArenaChallengeResp {
   BattleReport report = 2;
   int64 score = 3;
   int32 rank = 4;
+  repeated Reward rewards = 5;
 }
 message ArenaRankReq {
   int32 limit = 1;
@@ -286,7 +291,7 @@ message ArenaRankResp {
   repeated RankEntry entries = 2;
 }
 message ShopListReq {
-
+  string tab = 1; // Empty returns all tabs for legacy clients.
 }
 message ShopListResp {
   ErrorCode code = 1;

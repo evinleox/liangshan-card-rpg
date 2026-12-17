@@ -16,13 +16,19 @@ func purchased(s *repo.PlayerState, g config.Goods, day int64) int64 {
 	}
 	return v.Count
 }
-func (m *Module) list(s *repo.PlayerState, _ *pb.ShopListReq) (proto.Message, errcode.Code) {
+func (m *Module) list(s *repo.PlayerState, q *pb.ShopListReq) (proto.Message, errcode.Code) {
 	cfg := m.cfg.Current()
 	day := reward.Day(m.now())
+	if q.Tab != "" && !config.ValidShopTab(q.Tab) {
+		return nil, errcode.ERR_INVALID_ARGUMENT
+	}
 	out := &pb.ShopListResp{}
 	for _, id := range cfg.GoodsIDs() {
 		g, _ := cfg.Goods(id)
-		out.Goods = append(out.Goods, &pb.ShopGoods{GoodsId: id, Reward: reward.Item(g.Reward), Currency: g.Currency, Price: g.Price, LimitType: g.LimitType, Limit: g.Limit, Purchased: purchased(s, g, day)})
+		if q.Tab != "" && g.Tab != q.Tab {
+			continue
+		}
+		out.Goods = append(out.Goods, &pb.ShopGoods{GoodsId: id, Tab: g.Tab, Name: g.Name, Reward: reward.Item(g.Reward), Currency: g.Currency, Price: g.Price, LimitType: g.LimitType, Limit: g.Limit, Purchased: purchased(s, g, day)})
 	}
 	return out, errcode.OK
 }
@@ -41,9 +47,9 @@ func (m *Module) buy(s *repo.PlayerState, q *pb.ShopBuyReq) (proto.Message, errc
 	if g.LimitType != "none" && n > g.Limit-count {
 		return nil, errcode.ERR_PURCHASE_LIMIT_REACHED
 	}
-	balance := &s.Gold
-	if g.Currency == "diamond" {
-		balance = &s.Diamond
+	balance := reward.Balance(s, g.Currency)
+	if balance == nil {
+		return nil, errcode.ERR_CONFIG_NOT_FOUND
 	}
 	if n > *balance/g.Price {
 		return nil, errcode.ERR_CURRENCY_NOT_ENOUGH
@@ -52,6 +58,9 @@ func (m *Module) buy(s *repo.PlayerState, q *pb.ShopBuyReq) (proto.Message, errc
 	*balance -= cost
 	s.Record("shop", g.Currency, -cost, *balance)
 	item := reward.Grant(s, cfg, "shop", g.Reward, n)
+	if item == nil {
+		return nil, errcode.ERR_INTERNAL
+	}
 	s.Purchases[g.ID] = repo.Purchase{Count: count + n, Day: day}
 	return &pb.ShopBuyResp{Rewards: []*pb.Reward{item}, Balance: *balance, Purchased: count + n}, errcode.OK
 }

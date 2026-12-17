@@ -593,6 +593,8 @@ type PlayerInfoResp struct {
 	Formations      []*Formation           `protobuf:"bytes,8,rep,name=formations,proto3" json:"formations,omitempty"`
 	Titles          []*PlayerTitle         `protobuf:"bytes,9,rep,name=titles,proto3" json:"titles,omitempty"`
 	EquippedTitleId int32                  `protobuf:"varint,10,opt,name=equipped_title_id,json=equippedTitleId,proto3" json:"equipped_title_id,omitempty"`
+	ArenaCoin       int64                  `protobuf:"varint,11,opt,name=arena_coin,json=arenaCoin,proto3" json:"arena_coin,omitempty"`
+	BossCoin        int64                  `protobuf:"varint,12,opt,name=boss_coin,json=bossCoin,proto3" json:"boss_coin,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -693,6 +695,20 @@ func (x *PlayerInfoResp) GetTitles() []*PlayerTitle {
 func (x *PlayerInfoResp) GetEquippedTitleId() int32 {
 	if x != nil {
 		return x.EquippedTitleId
+	}
+	return 0
+}
+
+func (x *PlayerInfoResp) GetArenaCoin() int64 {
+	if x != nil {
+		return x.ArenaCoin
+	}
+	return 0
+}
+
+func (x *PlayerInfoResp) GetBossCoin() int64 {
+	if x != nil {
+		return x.BossCoin
 	}
 	return 0
 }
@@ -2066,6 +2082,8 @@ type ShopGoods struct {
 	LimitType     string                 `protobuf:"bytes,5,opt,name=limit_type,json=limitType,proto3" json:"limit_type,omitempty"`
 	Limit         int64                  `protobuf:"varint,6,opt,name=limit,proto3" json:"limit,omitempty"`
 	Purchased     int64                  `protobuf:"varint,7,opt,name=purchased,proto3" json:"purchased,omitempty"`
+	Tab           string                 `protobuf:"bytes,8,opt,name=tab,proto3" json:"tab,omitempty"`
+	Name          string                 `protobuf:"bytes,9,opt,name=name,proto3" json:"name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2147,6 +2165,20 @@ func (x *ShopGoods) GetPurchased() int64 {
 		return x.Purchased
 	}
 	return 0
+}
+
+func (x *ShopGoods) GetTab() string {
+	if x != nil {
+		return x.Tab
+	}
+	return ""
+}
+
+func (x *ShopGoods) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
 }
 
 type MonthlyCard struct {
@@ -2535,6 +2567,7 @@ type ArenaChallengeResp struct {
 	Report        *BattleReport          `protobuf:"bytes,2,opt,name=report,proto3" json:"report,omitempty"`
 	Score         int64                  `protobuf:"varint,3,opt,name=score,proto3" json:"score,omitempty"`
 	Rank          int32                  `protobuf:"varint,4,opt,name=rank,proto3" json:"rank,omitempty"`
+	Rewards       []*Reward              `protobuf:"bytes,5,rep,name=rewards,proto3" json:"rewards,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2595,6 +2628,13 @@ func (x *ArenaChallengeResp) GetRank() int32 {
 		return x.Rank
 	}
 	return 0
+}
+
+func (x *ArenaChallengeResp) GetRewards() []*Reward {
+	if x != nil {
+		return x.Rewards
+	}
+	return nil
 }
 
 type ArenaRankReq struct {
@@ -2695,6 +2735,7 @@ func (x *ArenaRankResp) GetEntries() []*RankEntry {
 
 type ShopListReq struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Tab           string                 `protobuf:"bytes,1,opt,name=tab,proto3" json:"tab,omitempty"` // Empty returns all tabs for legacy clients.
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2727,6 +2768,13 @@ func (x *ShopListReq) ProtoReflect() protoreflect.Message {
 // Deprecated: Use ShopListReq.ProtoReflect.Descriptor instead.
 func (*ShopListReq) Descriptor() ([]byte, []int) {
 	return file_client_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *ShopListReq) GetTab() string {
+	if x != nil {
+		return x.Tab
+	}
+	return ""
 }
 
 type ShopListResp struct {
@@ -4111,7 +4159,7 @@ const file_client_proto_rawDesc = "" +
 	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12\x1f\n" +
 	"\vserver_time\x18\x02 \x01(\x03R\n" +
 	"serverTime\"\x0f\n" +
-	"\rPlayerInfoReq\"\xd8\x02\n" +
+	"\rPlayerInfoReq\"\x94\x03\n" +
 	"\x0ePlayerInfoResp\x12#\n" +
 	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12\x10\n" +
 	"\x03uid\x18\x02 \x01(\x03R\x03uid\x12\x1a\n" +
@@ -4126,7 +4174,10 @@ const file_client_proto_rawDesc = "" +
 	"formations\x12)\n" +
 	"\x06titles\x18\t \x03(\v2\x11.card.PlayerTitleR\x06titles\x12*\n" +
 	"\x11equipped_title_id\x18\n" +
-	" \x01(\x05R\x0fequippedTitleId\"=\n" +
+	" \x01(\x05R\x0fequippedTitleId\x12\x1d\n" +
+	"\n" +
+	"arena_coin\x18\v \x01(\x03R\tarenaCoin\x12\x1b\n" +
+	"\tboss_coin\x18\f \x01(\x03R\bbossCoin\"=\n" +
 	"\fGachaDrawReq\x12\x17\n" +
 	"\apool_id\x18\x01 \x01(\x05R\x06poolId\x12\x14\n" +
 	"\x05count\x18\x02 \x01(\x05R\x05count\"\x8f\x01\n" +
@@ -4221,7 +4272,7 @@ const file_client_proto_rawDesc = "" +
 	".card.HeroR\x04hero\x12(\n" +
 	"\tremaining\x18\x03 \x01(\v2\n" +
 	".card.ItemR\tremaining\x12\x12\n" +
-	"\x04gold\x18\x04 \x01(\x03R\x04gold\"\xd1\x01\n" +
+	"\x04gold\x18\x04 \x01(\x03R\x04gold\"\xf7\x01\n" +
 	"\tShopGoods\x12\x19\n" +
 	"\bgoods_id\x18\x01 \x01(\x05R\agoodsId\x12$\n" +
 	"\x06reward\x18\x02 \x01(\v2\f.card.RewardR\x06reward\x12\x1a\n" +
@@ -4230,7 +4281,9 @@ const file_client_proto_rawDesc = "" +
 	"\n" +
 	"limit_type\x18\x05 \x01(\tR\tlimitType\x12\x14\n" +
 	"\x05limit\x18\x06 \x01(\x03R\x05limit\x12\x1c\n" +
-	"\tpurchased\x18\a \x01(\x03R\tpurchased\"h\n" +
+	"\tpurchased\x18\a \x01(\x03R\tpurchased\x12\x10\n" +
+	"\x03tab\x18\b \x01(\tR\x03tab\x12\x12\n" +
+	"\x04name\x18\t \x01(\tR\x04name\"h\n" +
 	"\vMonthlyCard\x12\x17\n" +
 	"\acard_id\x18\x01 \x01(\x05R\x06cardId\x12\x1b\n" +
 	"\texpire_at\x18\x02 \x01(\x03R\bexpireAt\x12#\n" +
@@ -4256,18 +4309,20 @@ const file_client_proto_rawDesc = "" +
 	"\topponents\x18\x02 \x03(\v2\x0f.card.RankEntryR\topponents\"2\n" +
 	"\x11ArenaChallengeReq\x12\x1d\n" +
 	"\n" +
-	"target_uid\x18\x01 \x01(\x03R\ttargetUid\"\x8f\x01\n" +
+	"target_uid\x18\x01 \x01(\x03R\ttargetUid\"\xb7\x01\n" +
 	"\x12ArenaChallengeResp\x12#\n" +
 	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12*\n" +
 	"\x06report\x18\x02 \x01(\v2\x12.card.BattleReportR\x06report\x12\x14\n" +
 	"\x05score\x18\x03 \x01(\x03R\x05score\x12\x12\n" +
-	"\x04rank\x18\x04 \x01(\x05R\x04rank\"$\n" +
+	"\x04rank\x18\x04 \x01(\x05R\x04rank\x12&\n" +
+	"\arewards\x18\x05 \x03(\v2\f.card.RewardR\arewards\"$\n" +
 	"\fArenaRankReq\x12\x14\n" +
 	"\x05limit\x18\x01 \x01(\x05R\x05limit\"_\n" +
 	"\rArenaRankResp\x12#\n" +
 	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12)\n" +
-	"\aentries\x18\x02 \x03(\v2\x0f.card.RankEntryR\aentries\"\r\n" +
-	"\vShopListReq\"Z\n" +
+	"\aentries\x18\x02 \x03(\v2\x0f.card.RankEntryR\aentries\"\x1f\n" +
+	"\vShopListReq\x12\x10\n" +
+	"\x03tab\x18\x01 \x01(\tR\x03tab\"Z\n" +
 	"\fShopListResp\x12#\n" +
 	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12%\n" +
 	"\x05goods\x18\x02 \x03(\v2\x0f.card.ShopGoodsR\x05goods\"=\n" +
@@ -4576,40 +4631,41 @@ var file_client_proto_depIdxs = []int32{
 	80, // 45: card.ArenaListOpponentsResp.opponents:type_name -> card.RankEntry
 	72, // 46: card.ArenaChallengeResp.code:type_name -> card.ErrorCode
 	78, // 47: card.ArenaChallengeResp.report:type_name -> card.BattleReport
-	72, // 48: card.ArenaRankResp.code:type_name -> card.ErrorCode
-	80, // 49: card.ArenaRankResp.entries:type_name -> card.RankEntry
-	72, // 50: card.ShopListResp.code:type_name -> card.ErrorCode
-	35, // 51: card.ShopListResp.goods:type_name -> card.ShopGoods
-	72, // 52: card.ShopBuyResp.code:type_name -> card.ErrorCode
-	79, // 53: card.ShopBuyResp.rewards:type_name -> card.Reward
-	72, // 54: card.MonthlyCardInfoResp.code:type_name -> card.ErrorCode
-	36, // 55: card.MonthlyCardInfoResp.cards:type_name -> card.MonthlyCard
-	72, // 56: card.MonthlyCardActivateResp.code:type_name -> card.ErrorCode
-	36, // 57: card.MonthlyCardActivateResp.card:type_name -> card.MonthlyCard
-	72, // 58: card.MonthlyCardClaimResp.code:type_name -> card.ErrorCode
-	36, // 59: card.MonthlyCardClaimResp.card:type_name -> card.MonthlyCard
-	72, // 60: card.BattlePassInfoResp.code:type_name -> card.ErrorCode
-	37, // 61: card.BattlePassInfoResp.state:type_name -> card.PassState
-	72, // 62: card.BattlePassUnlockPremiumResp.code:type_name -> card.ErrorCode
-	37, // 63: card.BattlePassUnlockPremiumResp.state:type_name -> card.PassState
-	72, // 64: card.BattlePassClaimResp.code:type_name -> card.ErrorCode
-	37, // 65: card.BattlePassClaimResp.state:type_name -> card.PassState
-	79, // 66: card.BattlePassClaimResp.rewards:type_name -> card.Reward
-	72, // 67: card.EquipTitleResp.code:type_name -> card.ErrorCode
-	72, // 68: card.CrossBossInfoResp.code:type_name -> card.ErrorCode
-	72, // 69: card.CrossBossChallengeResp.code:type_name -> card.ErrorCode
-	78, // 70: card.CrossBossChallengeResp.report:type_name -> card.BattleReport
-	79, // 71: card.CrossBossChallengeResp.rewards:type_name -> card.Reward
-	72, // 72: card.CrossBossRankResp.code:type_name -> card.ErrorCode
-	81, // 73: card.CrossBossRankResp.entries:type_name -> card.BossRankEntry
-	72, // 74: card.CrossBossClaimWeeklyRewardResp.code:type_name -> card.ErrorCode
-	79, // 75: card.CrossBossClaimWeeklyRewardResp.rewards:type_name -> card.Reward
-	74, // 76: card.CrossBossClaimWeeklyRewardResp.title:type_name -> card.PlayerTitle
-	77, // [77:77] is the sub-list for method output_type
-	77, // [77:77] is the sub-list for method input_type
-	77, // [77:77] is the sub-list for extension type_name
-	77, // [77:77] is the sub-list for extension extendee
-	0,  // [0:77] is the sub-list for field type_name
+	79, // 48: card.ArenaChallengeResp.rewards:type_name -> card.Reward
+	72, // 49: card.ArenaRankResp.code:type_name -> card.ErrorCode
+	80, // 50: card.ArenaRankResp.entries:type_name -> card.RankEntry
+	72, // 51: card.ShopListResp.code:type_name -> card.ErrorCode
+	35, // 52: card.ShopListResp.goods:type_name -> card.ShopGoods
+	72, // 53: card.ShopBuyResp.code:type_name -> card.ErrorCode
+	79, // 54: card.ShopBuyResp.rewards:type_name -> card.Reward
+	72, // 55: card.MonthlyCardInfoResp.code:type_name -> card.ErrorCode
+	36, // 56: card.MonthlyCardInfoResp.cards:type_name -> card.MonthlyCard
+	72, // 57: card.MonthlyCardActivateResp.code:type_name -> card.ErrorCode
+	36, // 58: card.MonthlyCardActivateResp.card:type_name -> card.MonthlyCard
+	72, // 59: card.MonthlyCardClaimResp.code:type_name -> card.ErrorCode
+	36, // 60: card.MonthlyCardClaimResp.card:type_name -> card.MonthlyCard
+	72, // 61: card.BattlePassInfoResp.code:type_name -> card.ErrorCode
+	37, // 62: card.BattlePassInfoResp.state:type_name -> card.PassState
+	72, // 63: card.BattlePassUnlockPremiumResp.code:type_name -> card.ErrorCode
+	37, // 64: card.BattlePassUnlockPremiumResp.state:type_name -> card.PassState
+	72, // 65: card.BattlePassClaimResp.code:type_name -> card.ErrorCode
+	37, // 66: card.BattlePassClaimResp.state:type_name -> card.PassState
+	79, // 67: card.BattlePassClaimResp.rewards:type_name -> card.Reward
+	72, // 68: card.EquipTitleResp.code:type_name -> card.ErrorCode
+	72, // 69: card.CrossBossInfoResp.code:type_name -> card.ErrorCode
+	72, // 70: card.CrossBossChallengeResp.code:type_name -> card.ErrorCode
+	78, // 71: card.CrossBossChallengeResp.report:type_name -> card.BattleReport
+	79, // 72: card.CrossBossChallengeResp.rewards:type_name -> card.Reward
+	72, // 73: card.CrossBossRankResp.code:type_name -> card.ErrorCode
+	81, // 74: card.CrossBossRankResp.entries:type_name -> card.BossRankEntry
+	72, // 75: card.CrossBossClaimWeeklyRewardResp.code:type_name -> card.ErrorCode
+	79, // 76: card.CrossBossClaimWeeklyRewardResp.rewards:type_name -> card.Reward
+	74, // 77: card.CrossBossClaimWeeklyRewardResp.title:type_name -> card.PlayerTitle
+	78, // [78:78] is the sub-list for method output_type
+	78, // [78:78] is the sub-list for method input_type
+	78, // [78:78] is the sub-list for extension type_name
+	78, // [78:78] is the sub-list for extension extendee
+	0,  // [0:78] is the sub-list for field type_name
 }
 
 func init() { file_client_proto_init() }

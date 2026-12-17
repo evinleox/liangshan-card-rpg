@@ -70,6 +70,7 @@ func _update_badge() -> void:
 		badge_label.visible = badge_plate.visible
 
 func _wallet() -> void:
+	_edge(preload("res://scripts/ui/sound_toggle.gd").mount(page,Vector2(-610,17)))
 	for i: int in 2:
 		var key: String = ["gold","diamond"][i]
 		var p: Panel = _capsule(-508+i*150,21,140,42)
@@ -84,10 +85,40 @@ func _wallet() -> void:
 	_edge(settings)
 
 func _settings() -> void:
-	var p: Panel = dialog(tr("CITY_SETTINGS"),480,354)
+	var p: Panel = dialog(tr("CITY_SETTINGS"),480,512)
 	button(p,tr("TXT_RANKS"),52,79,376,60,_magnify)
 	button(p,tr("TXT_WATCH"),52,154,376,60,go.bind("res://scenes/battle/battle_25d.tscn"))
-	button(p,tr("TXT_LOG_OUT"),52,229,376,60,leave,true,18,true)
+	button(p,tr("TXT_LOG_OUT"),52,391,376,60,leave,true,18,true)
+
+	var audio: Audio = get_node("/root/AudioManager")
+	for i: int in 2:
+		var y: int = 229+i*76
+		var music: bool = i==0
+		var control: Button = button(p,"",52,y,134,52,_mute.bind(music))
+		_sound_label(control,music)
+		control.pressed.connect(_sound_label.bind(control,music))
+		var slider: HSlider = HSlider.new()
+		slider.position = Vector2(205,y)
+		slider.size = Vector2(217,52)
+		slider.value = (audio.bgm_volume if music else audio.sfx_volume)*100
+		p.add_child(slider)
+		slider.value_changed.connect(_volume.bind(music))
+
+const Audio = preload("res://scripts/autoload/audio_manager.gd")
+
+func _sound_label(control: Button,music: bool) -> void:
+	var audio: Audio = get_node("/root/AudioManager")
+	var muted: bool = audio.bgm_muted if music else audio.sfx_muted
+	control.text = tr("AUDIO_BGM" if music else "AUDIO_SFX")+" · "+tr("AUDIO_OFF" if muted else "AUDIO_ENABLED")
+	control.add_theme_font_size_override("font_size",_fit(control.text,108,17))
+
+func _mute(music: bool) -> void:
+	var audio: Audio = get_node("/root/AudioManager")
+	audio.configure(not audio.bgm_muted if music else audio.bgm_muted,audio.sfx_muted if music else not audio.sfx_muted,audio.bgm_volume,audio.sfx_volume)
+
+func _volume(value: float,music: bool) -> void:
+	var audio: Audio = get_node("/root/AudioManager")
+	audio.configure(audio.bgm_muted,audio.sfx_muted,value/100 if music else audio.bgm_volume,audio.sfx_volume if music else value/100)
 
 func _shortcut(key: String,i: int) -> void:
 	var large: bool = key=="campaign"

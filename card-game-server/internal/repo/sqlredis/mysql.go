@@ -33,6 +33,10 @@ func OpenMySQL(ctx context.Context, dsn string) (*MySQL, error) {
 		db.Close()
 		return nil, errors.New("MySQL connection failed")
 	}
+	if err = migrateCoins(ctx, db); err != nil {
+		db.Close()
+		return nil, err
+	}
 	return &MySQL{db}, nil
 }
 func (s *MySQL) Close() error { return s.db.Close() }
@@ -72,13 +76,13 @@ type progress struct {
 	LastEquipUID      int64
 }
 
-const fields = "nickname,diamond,gold,max_stage_id,pvp_score,heroes_json,items_json,equips_json,formations_json,gacha_pity_json,progress_json"
+const fields = "nickname,diamond,gold,arena_coin,boss_coin,max_stage_id,pvp_score,heroes_json,items_json,equips_json,formations_json,gacha_pity_json,progress_json"
 
 func (s *MySQL) Load(ctx context.Context, id int64) (*repo.PlayerState, error) {
 	p := &repo.PlayerState{UID: id}
 	var raw [6][]byte
 	var extra progress
-	err := s.db.QueryRowContext(ctx, "SELECT "+fields+",version FROM players WHERE uid=?", id).Scan(&p.Nickname, &p.Diamond, &p.Gold, &p.MaxStageID, &p.Score, &raw[0], &raw[1], &raw[2], &raw[3], &raw[4], &raw[5], &p.Version)
+	err := s.db.QueryRowContext(ctx, "SELECT "+fields+",version FROM players WHERE uid=?", id).Scan(&p.Nickname, &p.Diamond, &p.Gold, &p.ArenaCoin, &p.BossCoin, &p.MaxStageID, &p.Score, &raw[0], &raw[1], &raw[2], &raw[3], &raw[4], &raw[5], &p.Version)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, repo.ErrNotFound
 	}
@@ -95,7 +99,7 @@ func (s *MySQL) Load(ctx context.Context, id int64) (*repo.PlayerState, error) {
 	return p, nil
 }
 func (s *MySQL) Save(ctx context.Context, p *repo.PlayerState) error {
-	args := []any{p.Nickname, p.Diamond, p.Gold, p.MaxStageID, p.Score}
+	args := []any{p.Nickname, p.Diamond, p.Gold, p.ArenaCoin, p.BossCoin, p.MaxStageID, p.Score}
 	extra := progress{p.Titles, p.EquippedTitleID, p.LastBossClaimWeek, p.Purchases, p.Cards, p.Pass, p.LastEquipUID}
 	for _, v := range []any{p.Heroes, p.Items, p.Equips, p.Formations, p.Pity, extra} {
 		b, err := json.Marshal(v)
@@ -111,14 +115,14 @@ func (s *MySQL) Save(ctx context.Context, p *repo.PlayerState) error {
 	}
 	defer tx.Rollback()
 	if p.Version == 0 {
-		_, err = tx.ExecContext(ctx, "INSERT INTO players("+fields+",uid) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", args...)
+		_, err = tx.ExecContext(ctx, "INSERT INTO players("+fields+",uid) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)", args...)
 		var dup *mysql.MyError
 		if errors.As(err, &dup) && dup.Code == mysql.ER_DUP_ENTRY {
 			return repo.ErrVersionConflict
 		}
 	} else {
 		var result sql.Result
-		result, err = tx.ExecContext(ctx, "UPDATE players SET nickname=?,diamond=?,gold=?,max_stage_id=?,pvp_score=?,heroes_json=?,items_json=?,equips_json=?,formations_json=?,gacha_pity_json=?,progress_json=?,version=version+1 WHERE uid=? AND version=?", append(args, p.Version)...)
+		result, err = tx.ExecContext(ctx, "UPDATE players SET nickname=?,diamond=?,gold=?,arena_coin=?,boss_coin=?,max_stage_id=?,pvp_score=?,heroes_json=?,items_json=?,equips_json=?,formations_json=?,gacha_pity_json=?,progress_json=?,version=version+1 WHERE uid=? AND version=?", append(args, p.Version)...)
 		if err == nil {
 			n, e := result.RowsAffected()
 			if e != nil {

@@ -216,11 +216,31 @@ func journey(t *testing.T, dir, key string, srv cluster) {
 	ws.call(pb.CmdID_CMD_BATTLE_PASS_CLAIM_REQ, &pb.BattlePassClaimReq{Level: 1}, new(pb.BattlePassClaimResp), 0)
 	list := new(pb.ArenaListOpponentsResp)
 	ws.call(pb.CmdID_CMD_ARENA_LIST_OPPONENTS_REQ, new(pb.ArenaListOpponentsReq), list, 0)
-	ws.call(pb.CmdID_CMD_ARENA_CHALLENGE_REQ, &pb.ArenaChallengeReq{TargetUid: list.Opponents[0].Uid}, new(pb.ArenaChallengeResp), 0)
+	arenaResult := new(pb.ArenaChallengeResp)
+	ws.call(pb.CmdID_CMD_ARENA_CHALLENGE_REQ, &pb.ArenaChallengeReq{TargetUid: list.Opponents[0].Uid}, arenaResult, 0)
 	boss := new(pb.CrossBossChallengeResp)
 	ws.call(pb.CmdID_CMD_CROSS_BOSS_CHALLENGE_REQ, new(pb.CrossBossChallengeReq), boss, 0)
 	if boss.WeeklyDamage <= 0 || boss.Remaining != 2 {
 		t.Fatal("cross score")
+	}
+	wallet := func() *pb.PlayerInfoResp {
+		info := new(pb.PlayerInfoResp)
+		ws.call(pb.CmdID_CMD_PLAYER_INFO_REQ, new(pb.PlayerInfoReq), info, 0)
+		return info
+	}
+	funds := wallet()
+	if len(arenaResult.Rewards) != 1 || arenaResult.Rewards[0].Kind != "arena_coin" || funds.ArenaCoin != arenaResult.Rewards[0].Count || funds.BossCoin < 80 {
+		t.Fatal("missing wallet rewards", funds)
+	}
+	goods := new(pb.ShopListResp)
+	ws.call(pb.CmdID_CMD_SHOP_LIST_REQ, &pb.ShopListReq{Tab: "crossboss"}, goods, 0)
+	if len(goods.Goods) != 5 || goods.Goods[0].Tab != "crossboss" || goods.Goods[0].Currency != "boss_coin" {
+		t.Fatal(goods)
+	}
+	buy := new(pb.ShopBuyResp)
+	ws.call(pb.CmdID_CMD_SHOP_BUY_REQ, &pb.ShopBuyReq{GoodsId: 201, Count: 1}, buy, 0)
+	if after := wallet(); after.BossCoin != funds.BossCoin-80 || buy.Balance != after.BossCoin || after.Gold != funds.Gold || after.Diamond != funds.Diamond || after.ArenaCoin != funds.ArenaCoin {
+		t.Fatal("wallet mismatch", after)
 	}
 	toggle := srv.HTTPAddr + "/admin/module/toggle"
 	disable := `{"module":"shop","enabled":false}`

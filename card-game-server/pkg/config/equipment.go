@@ -31,7 +31,7 @@ func (c *Config) validReward(r Reward) bool {
 		return false
 	}
 	switch r.Kind {
-	case "gold", "diamond":
+	case "gold", "diamond", "arena_coin", "boss_coin":
 		return r.ID == 0
 	case "fragment":
 		return c.fragments[r.ID].ID != 0 || c.weaponFragments[r.ID] != 0

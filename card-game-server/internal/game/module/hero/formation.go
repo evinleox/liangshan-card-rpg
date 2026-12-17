@@ -47,7 +47,7 @@ func keys[K cmp.Ordered, V any](m map[K]V) []K {
 }
 
 func (m *Module) info(s *repo.PlayerState, _ *pb.PlayerInfoReq) (proto.Message, errcode.Code) {
-	resp := &pb.PlayerInfoResp{Uid: s.UID, Nickname: s.Nickname, Diamond: s.Diamond, Gold: s.Gold, MaxStageId: s.MaxStageID, PvpScore: s.Score}
+	resp := &pb.PlayerInfoResp{Uid: s.UID, Nickname: s.Nickname, Diamond: s.Diamond, Gold: s.Gold, ArenaCoin: s.ArenaCoin, BossCoin: s.BossCoin, MaxStageId: s.MaxStageID, PvpScore: s.Score}
 	resp.EquippedTitleId = s.ActiveTitleID(m.now().Unix())
 	for _, id := range keys(s.Titles) {
 		v := s.Titles[id]

@@ -38,12 +38,17 @@ func _run() -> void:
 	preload("res://tests/f13.gd").new().run(self,_check)
 	await preload("res://tests/f15.gd").new().run(self,_check)
 	await preload("res://tests/f16.gd").new().run(self,_check)
+	await preload("res://tests/f17.gd").new().run(self,_check)
+	await preload("res://tests/f18.gd").new().run(self,_check,_press)
 	await _f3()
 	await preload("res://tests/f7.gd").new().run(self,_check)
 	await preload("res://tests/f9.gd").new().run(self,_check)
 	await preload("res://tests/f10.gd").new().run(self,_check)
 	await preload("res://tests/f4.gd").new().run(self,_check,_press)
-	print("F1 + F2 + F3 + F4 + F5 + F6 + F7 + F8 + F9 + F10 + F11 + F12 + F13 + F15 + F16: %d checks, %d failures" % [checks, failures])
+	root.get_node("AudioManager").stop_all()
+	# Give the audio mixer time to release pending playback handles.
+	await create_timer(0.15).timeout
+	print("F1 + F2 + F3 + F4 + F5 + F6 + F7 + F8 + F9 + F10 + F11 + F12 + F13 + F15 + F16 + F17 + F18: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
 func _codec() -> void:

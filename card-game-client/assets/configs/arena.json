@@ -3,6 +3,8 @@
     "id": 1,
     "win": 20,
     "loss": 10,
+    "win_reward": {"kind": "arena_coin", "count": 120},
+    "loss_reward": {"kind": "arena_coin", "count": 50},
     "opponents": 4,
     "top": 50,
     "bots": [

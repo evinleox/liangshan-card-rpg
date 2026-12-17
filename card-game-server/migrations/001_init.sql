@@ -10,6 +10,8 @@ CREATE TABLE IF NOT EXISTS players (
  nickname VARCHAR(64) NOT NULL,
  diamond BIGINT NOT NULL,
  gold BIGINT NOT NULL,
+ arena_coin BIGINT NOT NULL DEFAULT 0,
+ boss_coin BIGINT NOT NULL DEFAULT 0,
  max_stage_id INT NOT NULL,
  pvp_score BIGINT NOT NULL,
  heroes_json MEDIUMTEXT NOT NULL,

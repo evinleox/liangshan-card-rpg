@@ -8,11 +8,11 @@ import (
 )
 
 type Goods struct {
-	ID           int32
-	Price, Limit int64
-	Currency     string
-	LimitType    string `json:"limit_type"`
-	Reward       Reward
+	ID                  int32
+	Price, Limit        int64
+	Name, Tab, Currency string
+	LimitType           string `json:"limit_type"`
+	Reward              Reward
 }
 type Card struct {
 	ID                   int32
@@ -29,6 +29,8 @@ type Pass struct {
 type Arena struct {
 	ID             int32
 	Win, Loss      int64
+	WinReward      Reward `json:"win_reward"`
+	LossReward     Reward `json:"loss_reward"`
 	Opponents, Top int
 	Bots           []Bot
 }
@@ -45,6 +47,7 @@ type gameplay struct {
 	arena Arena
 }
 
+func ValidShopTab(tab string) bool             { return tab == "general" || tab == "arena" || tab == "crossboss" }
 func (c *Config) Goods(id int32) (Goods, bool) { g, ok := c.shop[id]; return g, ok }
 func (c *Config) Card(id int32) (Card, bool)   { g, ok := c.cards[id]; return g, ok }
 func sortedIDs[T any](m map[int32]T) []int32 {
@@ -71,7 +74,11 @@ func (c *Config) loadGameplay(dir string) error {
 		return err
 	}
 	for id, g := range c.shop {
-		if (g.Currency != "diamond" && g.Currency != "gold") || g.Price <= 0 || !c.validReward(g.Reward) ||
+		if g.Tab == "" {
+			g.Tab = "general"
+			c.shop[id] = g
+		}
+		if !ValidShopTab(g.Tab) || !slices.Contains([]string{"gold", "diamond", "arena_coin", "boss_coin"}, g.Currency) || g.Price <= 0 || !c.validReward(g.Reward) ||
 			!(g.LimitType == "none" && g.Limit == 0 || (g.LimitType == "daily" || g.LimitType == "lifetime") && g.Limit > 0) ||
 			g.Reward.Kind == "hero" {
 			return fmt.Errorf("shop.json: invalid goods %d", id)
@@ -108,6 +115,9 @@ func (c *Config) loadGameplay(dir string) error {
 		return err
 	}
 	a := arenas[1]
+	if !c.validReward(a.WinReward) || !c.validReward(a.LossReward) || a.WinReward.Kind != "arena_coin" || a.LossReward.Kind != "arena_coin" || a.WinReward.Count < a.LossReward.Count {
+		return fmt.Errorf("arena.json: invalid challenge rewards")
+	}
 	if len(arenas) != 1 || a.Win <= 0 || a.Loss <= 0 || a.Top < 1 || a.Opponents < 3 || a.Opponents > 5 || len(a.Bots) < a.Opponents {
 		return fmt.Errorf("arena.json: invalid rules")
 	}

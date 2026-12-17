@@ -19,6 +19,8 @@ var floats: Array[FloatText] = []
 @onready var assets: Node = get_node("/root/AssetManager")
 var response: Dictionary
 var active: int = 0
+var strike_pending: bool = false
+@onready var audio: Node = get_node("/root/AudioManager")
 
 func _ready() -> void:
 	font = preload("res://scripts/ui/ink_theme.gd").body_font()
@@ -138,8 +140,15 @@ func _start(event: Dictionary) -> void:
 
 func _release(event: Dictionary) -> void:
 	hud.focus_cast(0)
+	strike_pending = true
+	_strike_sound()
 	vfx.begin(event,units,CONFIG.data.get(str(event.skill_id),{}))
 	vfx.sample(director,hud.ultimate)
+
+func _strike_sound() -> void:
+	if strike_pending and director.elapsed>=director.strike:
+		strike_pending = false
+		audio.play_sfx("sfx_slash",0.05)
 
 func _speed(value: float) -> void:
 	for unit: Unit in units.values():
@@ -161,15 +170,20 @@ func _apply(effect: Dictionary, instant: bool) -> void:
 			unit.motion("hit")
 			unit.flash = 0.14
 			var crit: bool = effect.kind == "CRIT"
+			audio.play_sfx("sfx_crit" if crit or hud.ultimate else "sfx_hit",0.06)
 			var kind: String = "ultimate" if hud.ultimate else "normal"
 			if effect.get("buff","")=="POISON" or director.events[director.index].kind=="POISON":
 				kind = "poison"
 			_float(unit,(tr("TXT_CRIT") if crit else "−")+str(effect.amount),kind,0)
 		"SHIELD":
+			audio.play_sfx("sfx_buff")
 			_float(unit,"+"+str(effect.amount),"shield",0.32)
 		"HEAL":
+			audio.play_sfx("sfx_heal")
 			_float(unit,"+" + str(effect.amount),"heal",0)
 		"BUFF_APPLY":
+			if effect.buff=="ATK_UP":
+				audio.play_sfx("sfx_buff")
 			_float(unit,{"POISON":tr("TXT_POISON"),"ATK_UP":tr("TXT_ATK_BOOST"),"STUN":tr("TXT_STUN")}.get(effect.buff,effect.buff),"status",0.0)
 	hud.queue_redraw()
 
@@ -182,6 +196,7 @@ func _float(unit: Unit,text: String,kind: String,offset: float) -> void:
 	floats.append(label)
 
 func _end() -> void:
+	strike_pending = false
 	active = 0
 	hud.focus_cast(0)
 	cutin.clear()
@@ -230,6 +245,7 @@ func _step(dt: float) -> void:
 			cutin.sample(director.elapsed/director.intro)
 		if hud.ultimate and not cutin.visible:
 			_release(director.events[director.index])
+	_strike_sound()
 	if vfx.actor:
 		vfx.sample(director,hud.ultimate)
 

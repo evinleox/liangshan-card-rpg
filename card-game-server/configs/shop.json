@@ -1,6 +1,8 @@
 [
   {
     "id": 1,
+    "name": "宋江碎片",
+    "tab": "general",
     "currency": "gold",
     "price": 500,
     "limit_type": "daily",
@@ -13,6 +15,8 @@
   },
   {
     "id": 2,
+    "name": "梁山聚义盔",
+    "tab": "general",
     "currency": "diamond",
     "price": 200,
     "limit_type": "lifetime",
@@ -25,18 +29,22 @@
   },
   {
     "id": 3,
+    "name": "鲁智深碎片",
+    "tab": "general",
     "currency": "gold",
     "price": 100,
     "limit_type": "none",
     "limit": 0,
     "reward": {
-      "kind": "item",
+      "kind": "fragment",
       "count": 1,
-      "id": 501001
+      "id": 201002
     }
   },
   {
     "id": 4,
+    "name": "丈八蛇矛碎片",
+    "tab": "general",
     "currency": "diamond",
     "price": 120,
     "limit_type": "daily",
@@ -45,6 +53,146 @@
       "kind": "fragment",
       "count": 5,
       "id": 301007
+    }
+  },
+  {
+    "id": 101,
+    "name": "林冲碎片",
+    "tab": "arena",
+    "currency": "arena_coin",
+    "price": 100,
+    "limit_type": "daily",
+    "limit": 3,
+    "reward": {
+      "kind": "fragment",
+      "id": 201007,
+      "count": 5
+    }
+  },
+  {
+    "id": 102,
+    "name": "花荣碎片",
+    "tab": "arena",
+    "currency": "arena_coin",
+    "price": 120,
+    "limit_type": "daily",
+    "limit": 3,
+    "reward": {
+      "kind": "fragment",
+      "id": 201008,
+      "count": 5
+    }
+  },
+  {
+    "id": 103,
+    "name": "青龙偃月刀碎片",
+    "tab": "arena",
+    "currency": "arena_coin",
+    "price": 180,
+    "limit_type": "daily",
+    "limit": 2,
+    "reward": {
+      "kind": "fragment",
+      "id": 301006,
+      "count": 3
+    }
+  },
+  {
+    "id": 104,
+    "name": "铁壁金钟甲",
+    "tab": "arena",
+    "currency": "arena_coin",
+    "price": 360,
+    "limit_type": "daily",
+    "limit": 1,
+    "reward": {
+      "kind": "equip",
+      "id": 3022,
+      "count": 1
+    }
+  },
+  {
+    "id": 105,
+    "name": "天罡神行戒",
+    "tab": "arena",
+    "currency": "arena_coin",
+    "price": 480,
+    "limit_type": "daily",
+    "limit": 1,
+    "reward": {
+      "kind": "equip",
+      "id": 3037,
+      "count": 1
+    }
+  },
+  {
+    "id": 201,
+    "name": "武松碎片",
+    "tab": "crossboss",
+    "currency": "boss_coin",
+    "price": 80,
+    "limit_type": "daily",
+    "limit": 3,
+    "reward": {
+      "kind": "fragment",
+      "id": 201009,
+      "count": 5
+    }
+  },
+  {
+    "id": 202,
+    "name": "李逵碎片",
+    "tab": "crossboss",
+    "currency": "boss_coin",
+    "price": 100,
+    "limit_type": "daily",
+    "limit": 3,
+    "reward": {
+      "kind": "fragment",
+      "id": 201010,
+      "count": 5
+    }
+  },
+  {
+    "id": 203,
+    "name": "宣花双板斧碎片",
+    "tab": "crossboss",
+    "currency": "boss_coin",
+    "price": 180,
+    "limit_type": "daily",
+    "limit": 2,
+    "reward": {
+      "kind": "fragment",
+      "id": 301010,
+      "count": 3
+    }
+  },
+  {
+    "id": 204,
+    "name": "梁山聚义护腕",
+    "tab": "crossboss",
+    "currency": "boss_coin",
+    "price": 320,
+    "limit_type": "daily",
+    "limit": 1,
+    "reward": {
+      "kind": "equip",
+      "id": 3013,
+      "count": 1
+    }
+  },
+  {
+    "id": 205,
+    "name": "玄冥噬魂项链",
+    "tab": "crossboss",
+    "currency": "boss_coin",
+    "price": 480,
+    "limit_type": "daily",
+    "limit": 1,
+    "reward": {
+      "kind": "equip",
+      "id": 3048,
+      "count": 1
     }
   }
 ]

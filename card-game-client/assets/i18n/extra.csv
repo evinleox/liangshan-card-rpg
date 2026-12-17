@@ -127,8 +127,8 @@ TXT_DAMAGE_D_WEEK_D_RANK_D,本次伤害 %d   ·   周累计 %d   ·   第 %d 名
 TXT_WEAPON_SUMMON,神兵寻访,Weapon Summon,神兵招集
 TXT_SHARD_PACK_PITY_S_OF_D,大碎片包保底   %s / %d,Shard pack pity  %s of %d,大型欠片パック天井 %s／%d
 TXT_PENDING,待抽取同步,Pending,未同期
-TXT_DRAW_X1_D_DIAMONDS,寻访一次   ·   %d 钻,Draw x1   ·   %d diamonds,1回招集   ·   %d元宝
-TXT_DRAW_X10_D_DIAMONDS,寻访十次   ·   %d 钻,Draw x10   ·   %d diamonds,10連招集   ·   %d元宝
+TXT_DRAW_X1_D_DIAMONDS,寻访一次   ·   %d 金锭,Draw x1   ·   %d Gold Ingot,1回招集   ·   %d金錠
+TXT_DRAW_X10_D_DIAMONDS,寻访十次   ·   %d 金锭,Draw x10   ·   %d Gold Ingot,10連招集   ·   %d金錠
 TXT_SUMMON_RESULTS,寻访所得,Summon results,招集結果
 TXT_POWER_D,战力   %d,Power   %d,戦力   %d
 TXT_NOT_OWNED_PREVIEW,未拥有  ·  基础预览,Not owned · Preview,未所持・プレビュー
@@ -149,7 +149,7 @@ TXT_SKILL,普技 ,Skill ,技
 TXT_HERO_SHARDS_D,同名碎片   %d,Hero shards   %d,同名欠片   %d
 TXT_MAX, · 已满, · Max, · 最大
 TXT_HERO_SHARDS_D_OF_D,同名碎片  %d / %d,Hero shards  %d of %d,同名欠片 %d／%d
-TXT_GOLD_D_OF_D,金币  %d / %d,Gold  %d of %d,金貨  %d／%d
+TXT_GOLD_D_OF_D,铜钱  %d / %d,Copper Cash  %d of %d,銅銭  %d／%d
 TXT_CONFIRM_STAR_UP,确认升星,Confirm star up,星上げ確定
 TXT_CONFIRM_ASCENT,确认升品,Confirm ascent,昇格確定
 TXT_UNUSED,未穿戴,Unused,未装備
@@ -177,8 +177,8 @@ TXT_HERO_D,武将 %d,Hero %d,武将%d
 TXT_MONTHLY_BENEFITS,月卡权益,Monthly benefits,月間特典
 TXT_STANDARD,普通,Standard,通常
 TXT_DELUXE,至尊,Deluxe,特別
-TXT_ACTIVATE_D_DAYS_GET_D_DIAMONDS,激活 %d 天   ·   立得 %d 钻石,Activate %d days · Get %d diamonds,有効期間 %d日 · 即時%d元宝
-TXT_CLAIM_D_DIAMONDS_DAILY,每日领取 %d 钻石,Claim %d diamonds daily,毎日%d元宝
+TXT_ACTIVATE_D_DAYS_GET_D_DIAMONDS,激活 %d 天   ·   立得 %d 金锭,Activate %d days · Get %d Gold Ingot,有効期間 %d日 · 即時%d金錠
+TXT_CLAIM_D_DIAMONDS_DAILY,每日领取 %d 金锭,Claim %d Gold Ingot daily,毎日%d金錠
 TXT_INACTIVE,未激活,Inactive,未有効
 TXT_RENEW,续期,Renew,更新
 TXT_CLAIMED_TODAY,今日已领,Claimed today,本日受取済み
@@ -186,7 +186,7 @@ TXT_DAILY_CLAIM,每日领取,Daily claim,毎日受取
 TXT_SIMULATE_ACTIVATION,模拟激活,Simulate activation,模擬有効化
 TXT_S_D_DAYS_NO_CHARGE,%s   +%d 天，无实际扣款,%s   +%d days. No charge.,%s   +%d日。課金はありません
 TXT_ACTIVATE,确认激活,Activate,有効化
-TXT_DIAMOND_BALANCE_D,已到账    ·    钻石余额 %d,Diamond balance · %d,元宝残高 · %d
+TXT_DIAMOND_BALANCE_D,已到账    ·    金锭余额 %d,Gold Ingot balance · %d,金錠残高 · %d
 TXT_LIANGSHAN_MARKET,梁山集市,Liangshan Market,梁山商店
 TXT_DAILY,每日,Daily,毎日
 TXT_LIFETIME,终身,Lifetime,累計
@@ -223,8 +223,8 @@ TXT_SELECT_AT_LEAST_ONE_HERO,请至少选择一位武将,Select at least one her
 TXT_DUPLICATE_HERO,武将不能重复,Duplicate hero,武将が重複しています
 TXT_ACTION_FAILED_D,操作失败  ·  %d,Action failed · %d,操作失敗 · %d
 TXT_T,称,T,称
-TXT_GOLD_D,金币   %d,Gold   %d,金貨   %d
-TXT_DIAMONDS_D,钻石   %d,Diamonds   %d,元宝   %d
+TXT_GOLD_D,铜钱   %d,Copper Cash   %d,銅銭   %d
+TXT_DIAMONDS_D,金锭   %d,Gold Ingot   %d,金錠   %d
 TXT_SUPPORT,辅助,Support,補助
 TXT_GUARD_ALT,护卫,Guard,護衛
 TXT_WARRIOR,战士,Warrior,戦士
@@ -340,3 +340,21 @@ F16_WEARER,穿戴者,Worn by,装備中
 F16_TRAIN,前往养成,Train hero,育成へ
 F16_SHARDS,碎片,Shards,欠片
 F16_SKILLS,武艺,Skills,武芸
+F17_HERO,好汉招贤,Recruit heroes,好漢招集
+F17_WEAPON,专属神兵,Signature weapons,専用武器
+F17_ROLL,招贤金榜,Recruits,招集結果
+F17_FORGE,神兵出世,Weapon rewards,神兵降臨
+F17_BROKEN,已破,Cleared,突破
+F17_FIGHT,讨伐魔头,Challenge boss,討伐
+F17_TITLES,7 日称号阁,7-day titles,七日称号
+F17_UNLOCK,解锁豪侠令,Unlock premium,豪傑令を開放
+F17_FREE,免费江湖轨,Free rewards,無料報酬
+F17_PREMIUM,豪侠金令轨,Premium rewards,豪傑令報酬
+F17_MONTH,梁山月卡,Liangshan Card,梁山月間札
+F17_VIP,至尊豪侠卡,Deluxe Card,豪傑月間札
+F17_CLAIM,今日领取,Claim today,本日受取
+F17_WEEK,领取周榜奖励,Claim weekly reward,週間報酬を受取
+F17_BOSS,方腊大统领,Commander Fang La,方臘大将
+F17_RECRUIT,聚义招贤,Recruitment,英雄招集
+F17_SHOP,梁山商行,Liangshan Market,梁山商店
+F17_LOCK,锁,Lock,鍵

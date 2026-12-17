@@ -37,7 +37,7 @@ func TestPurchases(t *testing.T) {
 	q.Count = 2
 	h.Call(cmd, q, 0)
 	s := h.State()
-	if s.Gold != 7800 || s.Diamond != 2800 || s.Items[201001] != 20 || s.Items[501001] != 2 || len(s.Equips) != 2 || len(h.DB.Audits()) != 12 {
+	if s.Gold != 7800 || s.Diamond != 2800 || s.Items[201001] != 20 || s.Items[201002] != 2 || len(s.Equips) != 2 || len(h.DB.Audits()) != 12 {
 		t.Fatal(s)
 	}
 }

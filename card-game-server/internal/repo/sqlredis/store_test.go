@@ -64,6 +64,7 @@ func TestPlayerRoundTripOffline(t *testing.T) {
 	cfg, err := config.Load("../../../configs")
 	check(t, err)
 	p := attr.NewPlayer(42, cfg)
+	p.ArenaCoin, p.BossCoin = 1<<40, 1<<41
 	p.Titles = map[int32]repo.Title{1: {Name: "测试", ExpireAt: 12345}}
 	p.Pass = repo.PassState{Premium: true, Paid: map[int32]bool{2: true}}
 	p.Cards[1] = repo.Subscription{Expires: 123}
@@ -97,6 +98,21 @@ func TestPlayerRoundTripOffline(t *testing.T) {
 	check(t, err)
 	if string(want) != string(actual) {
 		t.Fatal("player persistence mismatch")
+	}
+	check(t, mock.ExpectationsWereMet())
+}
+func TestMigrateCoins(t *testing.T) {
+	db, mock, err := sqlmock.New()
+	check(t, err)
+	defer db.Close()
+	for _, existing := range []int{0, 1} {
+		for _, name := range []string{"arena_coin", "boss_coin"} {
+			mock.ExpectQuery("SELECT COUNT.*information_schema.columns").WithArgs(name).WillReturnRows(sqlmock.NewRows([]string{"n"}).AddRow(existing))
+			if existing == 0 {
+				mock.ExpectExec("ALTER TABLE players ADD COLUMN " + name + " BIGINT NOT NULL DEFAULT 0").WillReturnResult(sqlmock.NewResult(0, 0))
+			}
+		}
+		check(t, migrateCoins(context.Background(), db))
 	}
 	check(t, mock.ExpectationsWereMet())
 }

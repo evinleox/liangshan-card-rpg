@@ -408,3 +408,102 @@
    - 验证 `hero_stage_bg.gdshader` 编译通过、登录页无 ASCII `[` 拼接区服文本且选服/账号弹窗工作正常；
    - 验证武将页左侧头像卡流包含 10 张带头像的卡片、中央无丑陋黑盒遮挡、装备 10 槽与技能/升品升星交互正常；
    - 验证行囊大面板 5 大分类标签页（含「碎片」页）切换筛选、右侧实时详情联动与穿戴/合成按钮工作正常，且 F1–F15 全量测试 0 回归。
+
+---
+
+## F17：其余 7 大核心功能模块全面商业化统一精修（零纯色 AI 方框 + 统一雕金水墨手绘 UI 与国风字体）
+
+全面对齐登录页、武将养成页与战斗界面的商业旗舰标准，将**抽卡、主线关卡、竞技场、跨服 BOSS、商店、通行证、月卡**全部 7 大模块一次性升级为商业可发布级国风界面。
+
+### 全局硬性规范（所有 7 个模块必须严格遵守）
+- **严禁纯色深绿 `StyleBoxFlat` 方框或圆角胶囊**：将 `scripts/modules/gameplay.gd` 改为继承 `res://scripts/ui/jade_page.gd`，所有顶栏返回键、刷新键、页签、卡片、列表行（`row_panel`）、排行榜（`ranking`）、奖励弹窗（`rewards_popup`）全部统一使用 `jade_page.gd` 的手绘九宫格纹理（`ui_card_ink`、`ui_card_crimson`、`ui_bar_scroll`、`ui_frame_gold`、`slot_frame_gold`、`btn_primary_gold`、`btn_battle_crimson`、`battle_round_banner`）！
+- **统一国风双字体**：所有模块大标题、卡池名、章节名、BOSS 名、商品/特权标题与主按钮使用 `InkTheme.brush_font()`（马善政毛笔楷书）；所有正文与数值继承 `InkTheme.body_font()`（思源宋体 SemiBold）。
+- **统一实景景深背景**：告别单一深色纯底！按模块氛围复用 `hero_stage_bg.gdshader` 电影级柔焦景深：
+  - 抽卡 / 主线 / 月卡：水墨梁山全景（`bg_login.jpg` 柔焦聚光）；
+  - 竞技场 / 跨服 BOSS：梁山演武实景擂台（`battle_arena_stage_25d.jpg` 柔焦聚光）；
+  - 商店 / 通行证：宋代汴京街市全景（`town_panorama_25d.jpg` 柔焦聚光）；
+  - 同时保留 `AssetManager` 按模块 key（`ui_gacha` / `ui_campaign` 等）的线上热替换能力。
+
+### 分模块商业化重构清单
+1. **聚义招贤 / 神兵阁（`scripts/modules/gacha/gacha_panel.gd`）**：
+   - 顶部「好汉招贤」「专属神兵」采用 `framed(..., 12)` 雕金/朱红切换页签；
+   - 主舞台展示主打 5 位好汉立绘卡（`ui_card_ink` + `battle_hero_frame.png` + 姓名书法字）或 10 把专属神兵（`slot_frame_gold.png` 精雕网格）；
+   - 底部雕金保底进度条（`保底 X / 60`）+ 左侧雕金「单抽」+ 右侧朱红鎏金「十连抽」（叠加 `gold_calligraphy.gdshader` 动态扫光）；
+   - 抽卡结果弹窗升级为「招贤金榜 / 神兵出世」仪式感十连网格弹窗（`ui_frame_gold` + 精雕碎片/装备卡 + 渐次金光显现动画）。
+2. **主线关卡地图（`scripts/modules/campaign/campaign_panel.gd`）**：
+   - 5 个第一章关卡以错落山路节点排布，节点之间绘制**鎏金虚线征战路线**串联；
+   - 当前推进关卡采用 `ui_card_crimson` 朱红高亮 + 呼吸光晕，已通关关卡加朱红「已破」印章，未解锁关卡墨灰锁定态；
+   - 清晰展示首通赠送的好汉/神兵图标奖励，点击「迎战 / 挑战」无缝进战。
+3. **本服竞技场（`scripts/modules/arena/arena_panel.gd`）**：
+   - 顶部雕金横牌展示「我的积分 · 当前排名」；
+   - 左侧对手列表每行使用 `ui_card_ink` 战帖卡片（带战力/积分徽标 + 朱红「挑战」主按钮）；
+   - 右侧 Top 50 榜单升级为 `ui_card_ink` 雕金榜单，**第 1/2/3 名配备金/银/铜专属名次徽章与高亮底纹**，玩家自身行高亮标出。
+4. **跨服 BOSS 战（`scripts/modules/crossboss/crossboss_panel.gd`）**：
+   - 左侧霸主讨伐台：`ui_card_crimson` 暗金朱红主卡，高燃展示 `boss_cross_1.png`（方腊大统领）+ 聚光光晕 + 实时倒计时牌匾 + 累计伤害/排名/剩余次数雕金条 + 朱红「讨伐魔头」主按钮 + 底部「领取周榜奖励」「7 日称号阁」雕金按钮；
+   - 右侧跨服 Top 50 伤害榜共用金银铜前三名商业排版；「称号阁」弹窗同步使用雕金卡片与 `title_plaque_gold.png`。
+5. **梁山商行（`scripts/modules/shop/shop_panel.gd`）**：
+   - 彻底告别单列长条！重构为 **3 列商业货架商品卡片网格**（每张商品卡用 `ui_card_ink`，内含大号 `slot_frame_gold` 图标、书法商品名、限购角标、铜钱/元宝价格牌与雕金「购买」按钮 / 「已售罄」灰态印章）。
+6. **聚义通行证（`scripts/modules/battlepass/battlepass_panel.gd`）**：
+   - 顶部赛季等级横幅采用 `ui_card_crimson`（赛季徽标 + `icon_pass_token.png` + 鎏金经验进度条 + 朱红「解锁豪侠令」按钮）；
+   - 下方每级奖励行用 `ui_card_ink` 清晰划分「免费江湖轨」与「豪侠金令轨（未解锁加锁标，可领取高亮金光）」。
+7. **月卡特权（`scripts/modules/monthlycard/monthlycard_panel.gd`）**：
+   - 左右对称两张尊享特权御赐令牌大卡：左卡「梁山月卡」（`ui_card_ink` 墨玉雕金），右卡「至尊豪侠卡」（`ui_card_crimson` 朱红鎏金）；
+   - 清晰展示大号元宝/令旗图标、立得元宝 + 每日返还高亮条款、剩余天数鎏金牌匾、底部「激活/续费」+「今日领取」双主按钮。
+8. **无头测试与全模块截屏终审（`tests/f17.gd` 接入 `tests/run_tests.gd`）**：
+   - 验证全部 7 个模块正常加载实景景深背景、零 `StyleBoxFlat` 退化卡片、`InkTheme.brush_font()` 生效、核心交互（抽卡/主线/竞技场/跨服BOSS/商店/通行证/月卡）0 回归；
+   - 运行 Godot 4.7.2 无头全量测试（F1–F17 全绿）并顺手渲染 `build/f17-gacha.png`、`build/f17-campaign.png`、`build/f17-arena.png`、`build/f17-crossboss.png`、`build/f17-shop.png`、`build/f17-battlepass.png`、`build/f17-monthlycard.png` 供美术总监逐张终审！
+
+---
+
+## F18：宋代 4 货币体系全面接入 + 全场景国风背景音乐（5 首 BGM）与战斗音效系统（AudioManager）
+
+美术与音频总监已完成全部新资源制作、超精抠图并导入 Godot 4.7.2：
+- **新货币图标**：`res://assets/art/ui/icon_arena_coin.png`（演武令）、`res://assets/art/ui/icon_boss_coin.png`（忠义勋），与既有 `icon_gold.png`（铜钱）、`icon_diamond.png`（金锭）构成完整宋代 4 货币图标套件；
+- **5 首原创宋风五声调式循环 BGM（`res://assets/audio/bgm/`）**：
+  - `bgm_login.wav`（登录界面）
+  - `bgm_town.wav`（主城 / 聚义厅主界面）
+  - `bgm_hero.wav`（武将养成 / 装备行囊界面）
+  - `bgm_crossboss.wav`（跨服 BOSS 讨伐界面）
+  - `bgm_battle.wav`（2.5D 战斗界面）
+- **9 个战斗与交互音效（`res://assets/audio/sfx/`）**：
+  - `sfx_slash.wav`（挥砍出招）、`sfx_hit.wav`（命中打击）、`sfx_crit.wav`（暴击/重击）、`sfx_ult_cutin.wav`（必杀切屏战鼓铜锣）、`sfx_heal.wav`（治疗清铃）、`sfx_buff.wav`（增益号角）、`sfx_victory.wav`（战斗胜利）、`sfx_defeat.wav`（战斗惜败）、`sfx_click.wav`（界面点击）。
+
+请完成以下全部功能开发与接入：
+
+### 一、宋代 4 货币体系与三分类商行（对齐后端 M9）
+1. **全局三语货币统一改名（`assets/i18n/ui.csv` + `assets/i18n/extra.csv` + `.translation` 重新编译）**：
+   - 将所有界面文案中的「金币 / Gold / ゴールド」统一改为 **「铜钱 / Copper Cash / 銅銭」**；
+   - 将所有界面文案中的「钻石 / 钻 / Diamond / ダイヤ」统一改为 **「金锭 / Gold Ingot / 金錠」**（含抽卡按钮「300 金锭 / 2700 金锭」、月卡、通行证、首通奖励等全部文案！）；
+   - 新增三语词条：**演武令**（`Arena Token` / `演武令`）、**忠义勋**（`Loyalty Crest` / `忠義勲`）以及商行三页签名称（`综合商行` / `演武兑换` / `征剿兑换`）。
+2. **协议与状态扩展（`pb_messages.gd` / `game_state.gd` / `mock_gameplay.gd` / `assets/configs/shop.json`）**：
+   - `PlayerInfo` 解码与 `GameState.player` 新增 `arena_coin` 与 `boss_coin`（兼容后端 M9 新增 proto tag，Mock 模式初始给玩家 `arena_coin = 800`、`boss_coin = 600` 便于直接体验兑换）；
+   - `mock_gameplay.gd` 竞技场挑战产出 `arena_coin`，跨服 BOSS 讨伐与周榜产出 `boss_coin`；
+   - 同步更新 `assets/configs/shop.json` 增加 `tab`（`general` / `arena` / `crossboss`）与 `arena_coin` / `boss_coin` 兑换商品，清理掉裸编号占位商品 `501001`（保证商行零占位方块！）。
+3. **UI 货币展示与商行三页签**：
+   - `gameplay.gd` / `reward_icon` / `reward_name` 完整支持 `arena_coin`（`icon_arena_coin.png`）与 `boss_coin`（`icon_boss_coin.png`）；
+   - **竞技场顶栏**额外展示 `icon_arena_coin.png` + `演武令` 实时余额；**跨服 BOSS 顶栏**额外展示 `icon_boss_coin.png` + `忠义勋` 实时余额；
+   - **梁山商行（`shop_panel.gd`）**顶部增加 3 个手绘雕金/朱红分类页签（`综合商行` / `演武兑换` / `征剿兑换`），切换页签时动态刷新对应货架与顶栏高亮货币余额！
+
+### 二、全局音频管理器 `AudioManager`（5 场景 BGM 平滑淡入淡出 + 战斗与点击音效）
+1. **新建 Autoload 单例 `scripts/autoload/audio_manager.gd`（在 `project.godot` 注册为 `AudioManager`）**：
+   - 双 `AudioStreamPlayer` 交叉淡入淡出（`crossfade = 0.55s`）播放循环 BGM（为 WAV 开启 `AudioStreamWAV.LOOP_FORWARD` 循环模式，`loop_end` 自动设为采样帧尾，切换同首 BGM 不重头打断）；
+   - 内置 6 声道 `AudioStreamPlayer` 对象池播放并发 SFX（`play_sfx(key, pitch_jitter)`），避免多段连击音效互相截断；
+   - 支持 BGM / SFX 独立静音开关与音量设置持久化到 `user://settings.cfg`；在登录页、主城 HUD 与战斗 HUD 角落提供精致小巧的雕金静音/声音开关按钮。
+2. **5 大场景 BGM 自动映射**：
+   - 登录界面（`login.gd`）→ `bgm_login`
+   - 主城 / 聚义厅及通用模块（`lobby.gd` / `shop` / `gacha` / `campaign` / `arena` / `battlepass` / `monthlycard`）→ `bgm_town`
+   - 武将养成 / 装备行囊界面（`hero_panel.gd`）→ `bgm_hero`
+   - 跨服 BOSS 界面（`crossboss_panel.gd`）→ `bgm_crossboss`
+   - 战斗界面（`battle_25d.gd`）→ `bgm_battle`
+3. **战斗音效精准卡点接入（`battle_25d.gd` / `skill_cutin.gd` / `battle_hud.gd`）**：
+   - 必杀技切屏弹出瞬间 → `sfx_ult_cutin`
+   - 角色挥砍/出招起手 → `sfx_slash`
+   - 普通伤害命中 → `sfx_hit`；暴击 / 大招重击命中 → `sfx_crit`
+   - 治疗回血 → `sfx_heal`；护盾/加攻增益 → `sfx_buff`
+   - 战斗结算弹出 → 胜利播 `sfx_victory`，失败播 `sfx_defeat`
+   - 通用按钮点击 → `sfx_click`
+
+### 三、无头测试（`tests/f18.gd` 接入 `tests/run_tests.gd`）
+- 验证 4 种货币图标、三语新文案（零残留「金币/钻石」字样）、商行 3 分类页签与 `arena_coin` / `boss_coin` 购买扣款、竞技场/跨服 BOSS 货币产出；
+- 验证 `AudioManager` Autoload 存在、5 首 BGM 与 9 个 SFX 文件全部无损加载、5 大场景切换时 `AudioManager.current_bgm` 精准切换到对应曲目、战斗动作触发对应 SFX 播放记录、静音开关持久化正常；
+- 运行 Godot 4.7.2 无头全量测试确保 F1–F18 全部 0 报错通过，并顺手输出 `build/f18-shop-arena.png`、`build/f18-shop-boss.png` 供终审。

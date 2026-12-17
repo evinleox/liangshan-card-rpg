@@ -60,6 +60,7 @@ func TestMySQLIntegration(t *testing.T) {
 	cfg, err := config.Load("../../../configs")
 	check(t, err)
 	p := attr.NewPlayer(uid, cfg)
+	p.ArenaCoin, p.BossCoin = 1<<40, 1<<41
 	p.Nickname = "测试"
 	p.Pass = repo.PassState{SeasonID: 1, Free: map[int32]bool{1: true}}
 	p.Titles = map[int32]repo.Title{42: {Name: "测试", ExpireAt: 1234}}
@@ -88,6 +89,8 @@ func TestMySQLIntegration(t *testing.T) {
 		t.Fatal("player round trip mismatch")
 	}
 	loaded.Gold++
+	loaded.ArenaCoin++
+	loaded.BossCoin--
 	loaded.Record("test", "gold", 1, loaded.Gold)
 	check(t, s.Save(ctx, loaded))
 	if loaded.Version != 2 {
@@ -105,7 +108,7 @@ func TestMySQLIntegration(t *testing.T) {
 	check(t, err)
 	var count int
 	check(t, s.db.QueryRowContext(ctx, "SELECT COUNT(*) FROM asset_audit_logs WHERE uid=?", uid).Scan(&count))
-	if count != logs+1 || current.Gold != p.Gold+1 || current.Version != 2 || loaded.Version != 2 {
+	if count != logs+1 || current.Gold != p.Gold+1 || current.ArenaCoin != p.ArenaCoin+1 || current.BossCoin != p.BossCoin-1 || current.Version != 2 || loaded.Version != 2 {
 		t.Fatal("partial transaction", count, current.Version)
 	}
 }

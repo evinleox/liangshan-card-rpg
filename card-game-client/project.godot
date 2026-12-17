@@ -26,6 +26,7 @@ AssetManager="*res://scripts/autoload/asset_manager.gd"
 I18n="*res://scripts/autoload/i18n.gd"
 GameState="*res://scripts/autoload/game_state.gd"
 UIManager="*res://scripts/autoload/ui_manager.gd"
+AudioManager="*res://scripts/autoload/audio_manager.gd"
 NetClient="*res://scripts/autoload/net_client.gd"
 
 [display]
@@ -40,6 +41,10 @@ window/stretch/aspect="expand"
 enabled=PackedStringArray("res://addons/i18n_export/plugin.cfg")
 
 [importer_defaults]
+
+wav={
+"compress/mode": 0
+}
 
 texture={
 "mipmaps/generate": true

@@ -13,6 +13,8 @@ docker compose ps
 
 MySQL 官方镜像在空卷上自动执行 `migrations/001_init.sql`。已有数据卷需按实际版本单独执行迁移，修改环境变量不会修改已有用户的密码。Redis 开启 AOF。此 Compose 用于本机联调，Redis 默认没有密码，不能直接暴露到外网。
 
+升级至 V1.2 时，Login 与 Game 连接 MySQL 后检查 `players` 表，自动为缺少的 `arena_coin`、`boss_coin` 列执行 `ADD COLUMN`，原玩家余额默认均为 0。首次升级需授予迁移账号 ALTER 权限，或由运维预先将这两列建为 `BIGINT NOT NULL DEFAULT 0`。已有列不会被重建。先升级 Cross、Game 再开放领奖，所有节点使用同一版配置和程序。升级前已经冻结的周榜奖励保留原有内容。
+
 ## 环境变量
 
 | 变量 | 设置方式 |
