@@ -72,15 +72,14 @@ var cards: Dictionary[int,Card] = {}
 var shares: Dictionary[int,float] = {}
 var grid: GridContainer
 var loot: ScrollContainer
-var brush_font: SystemFont = SystemFont.new()
+var brush_font: Font
 
 func setup(playback: Director,face: Font) -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	theme = get_node("/root/UIManager").shared
 	director = playback
 	font = face
-	brush_font.font_names = PackedStringArray(["KaiTi","STKaiti","Yu Mincho","Noto Serif CJK SC"])
-	brush_font.font_weight = 900
+	brush_font = preload("res://scripts/ui/ink_theme.gd").brush_font()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	speed_button = _button("1×",74)

@@ -9,14 +9,38 @@ const SKINS: Dictionary = {
 }
 var manager: Node
 
+const BODY_RES: FontFile = preload("res://assets/fonts/NotoSerifSC.ttf")
+const BRUSH_RES: FontFile = preload("res://assets/fonts/MaShanZheng-Regular.ttf")
+static var _body: Font
+static var _brush: Font
+
+static func body_font() -> Font:
+	if _body == null:
+		var v: FontVariation = FontVariation.new()
+		v.base_font = BODY_RES
+		v.variation_opentype = {0x77676874: 650}
+		var fb: SystemFont = SystemFont.new()
+		fb.font_names = PackedStringArray(["Yu Mincho","Noto Serif CJK JP","Noto Serif CJK SC"])
+		v.fallbacks = [fb]
+		_body = v
+	return _body
+
+static func brush_font() -> Font:
+	if _brush == null:
+		var v: FontVariation = FontVariation.new()
+		v.base_font = BRUSH_RES
+		v.fallbacks = [body_font()]
+		_brush = v
+	return _brush
+
 func setup(assets: Node) -> void:
 	manager = assets
-	var face: SystemFont = SystemFont.new()
-	face.font_names = PackedStringArray(["Microsoft YaHei","Noto Sans CJK SC","Droid Sans Fallback"])
-	default_font = face
+	default_font = body_font()
 	set_type_variation("GoldButton","Button")
 	set_type_variation("BattleButton","Button")
 	set_type_variation("SlotFrame","Panel")
+	set_font("font","GoldButton",brush_font())
+	set_font("font","BattleButton",brush_font())
 	for key: String in SKINS:
 		_refresh(key)
 	manager.asset_updated.connect(_refresh)

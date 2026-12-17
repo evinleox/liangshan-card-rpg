@@ -37,12 +37,13 @@ func _run() -> void:
 	preload("res://tests/f12.gd").new().run(self,_check)
 	preload("res://tests/f13.gd").new().run(self,_check)
 	await preload("res://tests/f15.gd").new().run(self,_check)
+	await preload("res://tests/f16.gd").new().run(self,_check)
 	await _f3()
 	await preload("res://tests/f7.gd").new().run(self,_check)
 	await preload("res://tests/f9.gd").new().run(self,_check)
 	await preload("res://tests/f10.gd").new().run(self,_check)
 	await preload("res://tests/f4.gd").new().run(self,_check,_press)
-	print("F1 + F2 + F3 + F4 + F5 + F6 + F7 + F8 + F9 + F10 + F11 + F12 + F13 + F15: %d checks, %d failures" % [checks, failures])
+	print("F1 + F2 + F3 + F4 + F5 + F6 + F7 + F8 + F9 + F10 + F11 + F12 + F13 + F15 + F16: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
 func _codec() -> void:

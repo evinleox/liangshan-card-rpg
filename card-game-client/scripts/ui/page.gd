@@ -38,10 +38,9 @@ func _ready() -> void:
 	overlay = get_node_or_null("HUD/Overlay") as Control
 	if overlay == null:
 		overlay = self
-		var ink: Ink = Ink.new()
-		ink.asset_key = "bg_login" if scene_file_path==LOGIN else "ui_"+scene_file_path.get_file().get_basename().trim_suffix("_scene").trim_suffix("_panel")
-		add_child(ink)
-		ink.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		var background: Control = _background()
+		add_child(background)
+		background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	else:
 		overlay.theme = theme
 	page = Control.new()
@@ -68,6 +67,11 @@ func _ready() -> void:
 		start_login("梁山客","","",false)
 	else:
 		build()
+
+func _background() -> Control:
+	var ink: Ink = Ink.new()
+	ink.asset_key = "bg_login" if scene_file_path==LOGIN else "ui_"+scene_file_path.get_file().get_basename().trim_suffix("_scene").trim_suffix("_panel")
+	return ink
 
 func _language_changed() -> void:
 	if not is_inside_tree():

@@ -279,7 +279,7 @@ BOT_PAVILION,聚义亭,Oath Pavilion,聚義亭
 ERR_SETTINGS_SAVE,语言设置保存失败,Could not save language,言語設定を保存できません
 TITLE_99,梁山豪杰,Liangshan Hero,梁山の豪傑
 TXT_ONE_TURN,\n%s%s · %s · %d回合,\n%s%s · %s · %d turn,\n%s%s · %s · %dターン
-ENTER_WORLD,踏入江湖,Enter Jianghu,江湖へ
+ENTER_WORLD,进入江湖,Enter Jianghu,江湖へ
 CHANGE_ACCOUNT,切换账号,Account,アカウント
 REALM_LIST,选择服务器,Select server,サーバー選択
 REALM_ONE,一区 · 水泊梁山,1 · Liangshan Marsh,一区・水泊梁山
@@ -316,3 +316,27 @@ BATTLE_SHARE,伤害占比,Damage share,与ダメージ割合
 BATTLE_LIANGSHAN,梁山,Liangshan,梁山
 BATTLE_ARMY,官军,Imperial Army,官軍
 BATTLE_FANG,方腊,Fang La,方臘
+F16_SWITCH,换区,Switch,変更
+F16_BRAND,梁山聚义,Liangshan,梁山集結
+F16_LOCAL,本地联调,Local test,ローカル
+F16_RECOMMEND,推荐,Featured,おすすめ
+F16_ONLINE,联机登录,Online login,オンライン
+F16_OFFLINE,离线试玩 · 免密体验,Offline · No password,オフライン・パスワード不要
+F16_SHOW,显示,Show,表示
+F16_HIDE,隐藏,Hide,隠す
+F16_BAG,行囊,Bag,持ち物
+F16_ROSTER,好汉名录,Heroes,好漢名鑑
+F16_ALL,全部,All,すべて
+F16_WEAPON,专属武器,Signature weapons,専用武器
+F16_ARMOR,防具,Armor,防具
+F16_TRINKET,饰品,Accessories,装飾品
+F16_SWAP,换装,Replace,交換
+F16_MAKE,合成,Combine,合成
+F16_SEAL,必杀,ULT,必殺
+F16_NONE,该分类暂无物品,No items in this category,該当するアイテムがありません
+F16_HELD,持有,Owned,所持
+F16_FOR,适用武将,For,対象
+F16_WEARER,穿戴者,Worn by,装備中
+F16_TRAIN,前往养成,Train hero,育成へ
+F16_SHARDS,碎片,Shards,欠片
+F16_SKILLS,武艺,Skills,武芸

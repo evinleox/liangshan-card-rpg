@@ -18,9 +18,10 @@ var ultimate: bool
 var side: float
 var phase: float
 var key: String
-var typeface: SystemFont = SystemFont.new()
+var typeface: Font
 
 func _ready() -> void:
+	typeface = preload("res://scripts/ui/ink_theme.gd").brush_font()
 	name = "SkillCutin"
 	layer = 1
 	metal.shader = GOLD
@@ -43,13 +44,11 @@ func _ready() -> void:
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	title = Label.new()
-	typeface.font_names = PackedStringArray(["KaiTi","STKaiti","Yu Mincho","Noto Serif CJK SC","Droid Sans Fallback"])
-	typeface.font_weight = 900
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var calligraphy: FontVariation = FontVariation.new()
 	calligraphy.base_font = typeface
-	calligraphy.variation_embolden = 0.85
+	calligraphy.variation_embolden = 0.45
 	title.add_theme_font_override("font",calligraphy)
 	title.add_theme_color_override("font_color",Color("ffdc7c"))
 	title.add_theme_color_override("font_outline_color",Color("110e0b"))

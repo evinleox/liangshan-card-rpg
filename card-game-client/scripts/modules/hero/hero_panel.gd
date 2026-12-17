@@ -1,70 +1,132 @@
-extends "res://scripts/ui/page.gd"
+extends "res://scripts/modules/hero/hero_bag.gd"
 
 const Portrait = preload("res://scripts/modules/hero/portrait.gd")
 var portrait: Portrait
 var equipped: Dictionary = {}
 var counts: Dictionary = {}
-var active_styles: Array[StyleBoxFlat] = []
+var active_styles: Array[StyleBoxTexture] = []
 var phase: float = 0.0
 var draft: Array[int] = []
 var picked: int = -1
 var formation_open: bool = false
 var slots: Array[Button] = []
 
+var roster: Array[Button] = []
+var skills: Array[Panel] = []
+var upgrades: Array[Button] = []
+var hall: TextureRect
+
+func _background() -> Control:
+	hall = TextureRect.new()
+	hall.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	hall.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	hall.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	var focus: ShaderMaterial = ShaderMaterial.new()
+	focus.shader = preload("res://scripts/shaders/hero_stage_bg.gdshader")
+	hall.material = focus
+	get_node("/root/AssetManager").asset_updated.connect(_hall_art)
+	_hall_art("hero_hall_bg")
+	return hall
+
+func _hall_art(key: String) -> void:
+	if key=="hero_hall_bg":
+		hall.texture = get_node("/root/AssetManager").get_texture(key,"res://assets/art/env/battle_arena_stage_25d.jpg")
+
 func build() -> void:
 	clear_page()
 	slots.clear()
+	roster.clear()
+	skills.clear()
+	upgrades.clear()
 	active_styles.clear()
 	equipped.clear()
-	header(tr("TXT_TOWN_ALT"),go.bind(LOBBY))
-	button(page,tr("UI_FORMATION"),1091,95,164,52,_formation,true)
+	framed(button(page,tr("TXT_TOWN_ALT"),21,17,121,50,go.bind(LOBBY)))
+	for i: int in 2:
+		var x: int = 903+181*i
+		var nav: Button = button(page,tr("F16_BAG" if i==0 else "UI_FORMATION"),x,17,170,50,_bag if i==0 else _formation)
+		framed(nav)
+		icon(nav,"icon_mod_shop" if i==0 else "icon_mod_hero","ui","",9,5,40,40)
+		nav.add_theme_constant_override("h_separation",4)
+	icon(page,"icon_gold","ui","",159,20,44,44)
+	label(page,str(state.player.gold),205,18,116,48,19,PAPER,true)
+	icon(page,"icon_diamond","ui","",734,20,44,44)
+	label(page,str(state.player.diamond),779,18,112,48,19,MINT,true)
 	_roster()
 	var id: int = state.selected
 	var spec: Dictionary = Data.hero(id)
 	var h: Dictionary = state.hero(id)
 	var owned: bool = not h.is_empty()
 	if not owned:
-		h = {"rarity":"R","star":1,"attr":spec.base,"power":0}
+		h = {"rarity":spec.rarity,"star":1,"attr":spec.base,"power":0}
 	counts = Data.set_counts(state.equips,id)
 	for e: Dictionary in state.equips:
 		if e.owner_hero_id == id:
 			equipped[e.slot] = e
-	var center: Panel = panel(page,254,95,618,610,Color("101a1cdc"))
-	label(center,"%s   ·   %s" % [tr("HERO_%d_TITLE" % id),tr("HERO_%d_NAME" % id)],0,8,618,50,30,PAPER)
-	label(center,"%s     %s    %s" % [lang.content(spec.role),h.rarity,"★".repeat(h.star)+"☆".repeat(5-h.star)],0,55,618,30,19,GOLD)
+	var center: Control = Control.new()
+	center.position = Vector2(262,0)
+	center.size = Vector2(623,720)
+	page.add_child(center)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var nameplate: Label = label(center,"%s  ·  %s" % [tr("HERO_%d_TITLE" % id),tr("HERO_%d_NAME" % id)],78,10,467,58,40,PAPER)
+	nameplate.add_theme_font_override("font",preload("res://scripts/ui/ink_theme.gd").brush_font())
+	nameplate.add_theme_constant_override("outline_size",5)
+	label(center,"%s     %s     %s" % [lang.content(spec.role),h.rarity,"★".repeat(h.star)+"☆".repeat(5-h.star)],96,66,430,34,19,Color("ffce72"))
+	haze(center,Rect2(148,465,327,65),Color("060b10ed"))
 	portrait = Portrait.new()
-	portrait.position = Vector2(145,94)
-	portrait.size = Vector2(328,327)
+	portrait.position = Vector2(94,57)
+	portrait.size = Vector2(435,441)
 	center.add_child(portrait)
 	portrait.setup(id)
 	for slot: int in 10:
 		_slot(center,slot,owned)
-	label(center,tr("TXT_POWER_D") % h.power if owned else tr("TXT_NOT_OWNED_PREVIEW"),150,427,318,39,23,PAPER)
+	var plate: TextureRect = TextureRect.new()
+	plate.texture = Bust.Art.frame(get_node("/root/AssetManager"),"battle_round_banner")
+	plate.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	plate.position = Vector2(164,496)
+	plate.size = Vector2(295,79)
+	center.add_child(plate)
+	var pwr: Label = label(plate,tr("TXT_POWER_D") % h.power if owned else tr("TXT_NOT_OWNED_PREVIEW"),40,0,215,79,26,PAPER)
+	pwr.add_theme_font_override("font",preload("res://scripts/ui/ink_theme.gd").brush_font())
 	var i: int = 0
 	for stat: String in Data.STATS:
-		label(center,tr(Data.STATS[stat])+"  "+str(int(h.attr[stat])),9+150*i,473,148,40,18,MINT)
+		var cell: Label = label(center,tr(Data.STATS[stat])+"  "+str(int(h.attr[stat])),6+154*i,577,145,41,17,PAPER)
+		cell.add_theme_stylebox_override("normal",painted_box("ui_bar_scroll",26,12,Color("cbc2b0")))
+		cell.add_theme_constant_override("outline_size",3)
 		i += 1
 	if owned:
 		_sets(center)
 	else:
 		var amount: int = state.fragments(int(spec.fragment_id))
-		button(center,tr("TXT_RECRUIT_D_OF_D") % [amount,spec.need_fragments],152,531,314,56,_synthesize,true)
+		button(center,tr("TXT_RECRUIT_D_OF_D") % [amount,spec.need_fragments],155,639,314,56,_synthesize,true)
 	_skills(h,owned)
 	if formation_open:
 		_formation()
 
 func _roster() -> void:
-	var left: Panel = panel(page,16,95,225,610)
-	label(left,tr("TXT_HEROES_D_OF_D") % [state.heroes.size(),Data.HEROES.data.size()],0,7,225,50,22,PAPER)
-	var i: int = 0
-	for spec: Dictionary in Data.HEROES.data:
+	label(page,tr("F16_ROSTER")+"   %d / %d" % [state.heroes.size(),Data.HEROES.data.size()],13,77,235,38,20,PAPER)
+	for i: int in Data.HEROES.data.size():
+		var spec: Dictionary = Data.HEROES.data[i]
 		var id: int = int(spec.id)
 		var h: Dictionary = state.hero(id)
-		var text: String = "%d/%d" % [state.fragments(int(spec.fragment_id)),spec.need_fragments] if h.is_empty() else tr("TXT_S_D") % [h.rarity,h.star]
-		var b: Button = button(left,tr("HERO_%d_NAME" % id)+"    "+text,12,60+i*54,201,49,_select.bind(id),id==state.selected)
-		if h.is_empty() and id != state.selected:
-			b.modulate = Color("8c979f")
-		i += 1
+		var tier: String = h.get("rarity",spec.rarity)
+		var b: Button = button(page,"",18+(i%2)*119,124+floori(i/2.0)*116,109,108,_select.bind(id))
+		roster.append(b)
+		var style: StyleBoxTexture = framed(b,id==state.selected,9)
+		_bust(b,id,Vector2(18,3),73,h.is_empty())
+		var badge: Label = label(b,tier,2,3,32,20,13,Color.WHITE)
+		var tone: Color = Color({"SSR":"ae7623","SR":"794799","R":"925132"}[tier])
+		badge.add_theme_stylebox_override("normal",box(tone,tone.lightened(0.33)))
+		label(b,tr("HERO_%d_NAME" % id),3,71,103,22,16,PAPER)
+		if h.is_empty():
+			var held: int = state.fragments(int(spec.fragment_id))
+			progress(b,11,97,87,held,int(spec.need_fragments))
+			label(b,"%d/%d" % [held,spec.need_fragments],52,50,51,20,13).add_theme_constant_override("outline_size",4)
+			if held>=spec.need_fragments:
+				var gleam: Tween = b.create_tween().set_loops()
+				gleam.tween_property(style,"modulate_color",Color("fff1be"),0.8)
+				gleam.tween_property(style,"modulate_color",Color("c8b99e"),0.8)
+		else:
+			label(b,"★".repeat(h.star),0,89,109,18,14,GOLD)
 
 func _select(id: int) -> void:
 	if busy:
@@ -72,50 +134,41 @@ func _select(id: int) -> void:
 	state.selected = id
 	build()
 
-func _slot(parent: Panel,slot: int,owned: bool) -> void:
+func _slot(parent: Control,slot: int,owned: bool) -> void:
 	var e: Dictionary = equipped.get(slot,{})
-	var b: Button = button(parent,"",14 if slot < 5 else 477,93+slot%5*74,127,66,_gear.bind(slot),false,15)
-	b.disabled = not owned and slot != 0
+	var b: Button = button(parent,"",20 if slot<5 else 524,99+slot%5*94,80,80,_gear.bind(slot))
+	b.disabled = not owned and slot!=0
 	slots.append(b)
+	var style: StyleBoxTexture = framed(b,false,9)
+	var active: bool = counts.get(e.get("set_id",0),0)>=3
 	if e.is_empty():
-		var frame: Panel = Panel.new()
-		frame.theme_type_variation = "SlotFrame"
-		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(frame)
-		frame.position = Vector2(3,3)
-		frame.size = Vector2(60,60)
-		label(frame,"＋",0,0,60,60,23,GOLD)
+		var art: Icon = gear_icon(b,Data.weapon(state.selected) if slot==0 else Data.find(Data.EQUIPS.data,slot,"slot"),2,2,76)
+		art.modulate.a = 0.29
+		b.tooltip_text = tr(Data.SLOTS[slot])
 	else:
 		var spec: Dictionary = Data.find(Data.EQUIPS.data,e.cfg_id)
-		var art: Icon = gear_icon(b,spec,3,3,60)
-		art.caption.text = tr("TXT_WORN")
-		art.caption.add_theme_font_size_override("font_size",12)
+		var art: Icon = gear_icon(b,spec,2,2,76)
+		style.modulate_color = _quality(e).lerp(Color.WHITE,0.55)
 		b.tooltip_text = gear_name(spec)
-	label(b,tr(Data.SLOTS[slot]).replace(" ","\n"),61,3,65,60,17,PAPER)
-	if counts.get(e.get("set_id",0),0) >= 3:
-		var style: StyleBoxFlat = box(Color("27322c"),GOLD)
-		style.set_border_width_all(2)
-		b.add_theme_stylebox_override("normal",style)
-		active_styles.append(style)
+		if active:
+			var glint: ShaderMaterial = ShaderMaterial.new()
+			glint.shader = preload("res://scripts/shaders/slot_glint.gdshader")
+			art.get_parent().material = glint
+			active_styles.append(style)
+	label(b,tr(Data.SLOTS[slot]),0,65,80,22,14,PAPER).add_theme_constant_override("outline_size",4)
 
 func _process(delta: float) -> void:
 	phase += delta
 	for i: int in active_styles.size():
-		active_styles[i].border_color = Color("996c22").lerp(Color("ffea92"),0.5+0.5*sin(phase*3.2-i*0.68))
+		active_styles[i].modulate_color = Color("c9b183").lerp(Color("fff2be"),0.5+0.5*sin(phase*3.2-i*0.68))
 
-func _sets(parent: Panel) -> void:
-	var lines: PackedStringArray = []
+func _sets(parent: Control) -> void:
+	var tags: PackedStringArray = []
 	for sid: int in counts:
 		var spec: Dictionary = Data.find(Data.SETS.data,sid)
-		var count: int = counts[sid]
-		var parts: PackedStringArray = []
-		for bonus: Dictionary in spec.bonuses:
-			if count >= bonus.pieces:
-				parts.append(tr("TXT_D_PC_S_S") % [bonus.pieces,Data.attributes(bonus),lang.content(bonus.get("skill",""))])
-		lines.append("%s %d/%d   %s" % [tr("SET_%d_NAME" % spec.id),count,spec.bonuses.back().pieces,"  ".join(parts)])
-	if lines.is_empty():
-		lines.append(tr("TXT_EQUIP_3_OR_6_PIECES_OF_A_SET_FOR_BONUSES"))
-	button(parent,"\n".join(lines),14,517,590,80,_set_details,false,15 if lines.size() <= 3 else 13)
+		tags.append("%s  %d/%d" % [tr("SET_%d_NAME" % sid),counts[sid],spec.bonuses.back().pieces])
+	var text: String = "     ·     ".join(tags) if tags else tr("TXT_EQUIP_3_OR_6_PIECES_OF_A_SET_FOR_BONUSES")
+	framed(button(parent,text+"   ▸",44,642,535,50,_set_details))
 
 func _set_details() -> void:
 	var p: Panel = dialog(tr("TXT_GEAR_SETS"),670,545)
@@ -135,21 +188,44 @@ func _set_details() -> void:
 		y += 21
 
 func _skills(h: Dictionary,owned: bool) -> void:
-	var side: Panel = panel(page,885,158,379,547)
-	button(page,tr("TXT_INVENTORY"),886,95,193,52,_bag)
+	var side: Panel = panel(page,899,85,363,618)
+	side.add_theme_stylebox_override("panel",painted_box("ui_card_ink",34,34,Color("dfd6c6")))
+	var stitle: Label = label(side,tr("F16_SKILLS"),0,10,363,36,26,PAPER)
+	stitle.add_theme_font_override("font",preload("res://scripts/ui/ink_theme.gd").brush_font())
 	for i: int in 4:
 		var skill: Dictionary = Data.find(Data.SKILLS.data,state.selected*10+i+1)
-		var card: Panel = panel(side,12,12+i*100,355,94,Color("1c3031"),GOLD if i==3 else Color("405450"))
-		label(card,(tr("TXT_ULTIMATE_ALT") if i==3 else tr("TXT_SKILL")+str(i+1))+"    "+tr("SKILL_%d" % skill.id),15,4,331,31,19,PAPER,true)
-		label(card,Data.skill_text(skill,h),15,34,334,56,16,MINT,true)
-	var count: int = state.fragments(int(Data.hero(state.selected).fragment_id))
-	label(side,tr("TXT_HERO_SHARDS_D") % count,10,412,359,49,18,MUTED)
+		var ult: bool = i==3
+		var card: Panel = panel(side,14,50+i*102,335,94)
+		card.add_theme_stylebox_override("panel",painted_box("ui_card_crimson" if ult else "ui_card_ink",26,22,Color("f2e0c8" if ult else "ded6c8")))
+		skills.append(card)
+		var stamp: Label = label(card,tr("F16_SEAL") if ult else "0"+str(i+1),12,12,44,44,17,PAPER)
+		stamp.add_theme_stylebox_override("normal",painted_box("ui_card_crimson" if ult else "ui_card_ink",10,10,Color("ffccb8" if ult else "d6ccb8")))
+		label(card,tr("SKILL_%d" % skill.id),66,4,265,35,20,PAPER,true)
+		var lines: PackedStringArray = Data.skill_text(skill,h).split("\n")
+		for j: int in lines.size():
+			var parts: PackedStringArray = lines[j].rsplit(" ",true,1)
+			if j==0 and lines[j].ends_with("%") and parts.size()==2:
+				label(card,parts[0],66,37,162,28,16,MINT,true)
+				label(card,parts[1],228,33,99,33,23,Color("ffce68"))
+			else:
+				label(card,lines[j],66,37+j*25,260,25,16,Color("ffce68") if lines[j].contains("%") else MINT,true)
+	var held: int = state.fragments(int(Data.hero(state.selected).fragment_id))
 	for i: int in 2:
-		var full: bool = Data.cost(h,i==1).is_empty()
-		var b: Button = button(side,[tr("UI_UPGRADE_RARITY"),tr("UI_UPGRADE_STAR")][i]+(tr("TXT_MAX") if full else ""),13+i*181,471,172,59,_upgrade.bind(i==1),true,21)
-		b.disabled = full or not owned
-		if b.disabled:
-			b.modulate.a = 0.5
+		var cost: Dictionary = Data.cost(h,i==1)
+		var x: int = 12+i*175
+		var need: int = cost.get("fragments",0)
+		var price: int = cost.get("gold",0)
+		var ready_now: bool = owned and need>0 and held>=need and state.player.gold>=price
+		label(side,tr("TXT_HERO_SHARDS_D_OF_D") % [held,need] if need else tr("TXT_MAX"),x,461,163,29,16,MINT)
+		progress(side,x+9,495,145,held,need)
+		if need:
+			icon(side,"icon_gold","ui","",x+30,508,30,30)
+			label(side,str(price),x+62,505,95,35,17,PAPER if state.player.gold>=price else Color.SALMON,true)
+		if ready_now:
+			pulse(haze(side,Rect2(x-13,523,189,97),Color("ffbb44ed")),0.26,1,0.85)
+		var b: Button = button(side,tr("UI_UPGRADE_STAR" if i==1 else "UI_UPGRADE_RARITY"),x,543,163,60,_upgrade.bind(i==1),true,21)
+		upgrades.append(b)
+		b.disabled = cost.is_empty() or not owned
 
 func _upgrade(star: bool) -> void:
 	var h: Dictionary = state.hero(state.selected)
@@ -166,30 +242,6 @@ func _upgrade(star: bool) -> void:
 
 func _synthesize() -> void:
 	send(Cmd.CMD_SYNTHESIZE_HERO_REQ,{"hero_id":state.selected})
-
-func _bag() -> void:
-	var p: Panel = dialog(tr("TXT_INVENTORY"),790,590)
-	var scroll: ScrollContainer = ScrollContainer.new()
-	scroll.position = Vector2(30,77)
-	scroll.size = Vector2(735,480)
-	p.add_child(scroll)
-	var grid: GridContainer = GridContainer.new()
-	grid.columns = 5
-	scroll.add_child(grid)
-	for e: Dictionary in state.equips:
-		var spec: Dictionary = Data.find(Data.EQUIPS.data,e.cfg_id)
-		var item: Button = button(grid,"",0,0,138,154,_inspect.bind(e))
-		item.custom_minimum_size = Vector2(138,154)
-		gear_icon(item,spec,24,5,90)
-		label(item,gear_name(spec),2,94,134,28,16,PAPER)
-		label(item,lang.content(Data.hero(e.owner_hero_id).get("name",tr("TXT_UNUSED"))),2,119,134,28,14,MINT)
-	if state.equips.is_empty():
-		label(p,tr("TXT_NO_GEAR"),0,240,790,80,22,MUTED)
-
-func _inspect(e: Dictionary) -> void:
-	if e.exclusive_hero_id and e.exclusive_hero_id != state.selected:
-		_select(e.exclusive_hero_id)
-	_gear(e.slot)
 
 func _gear(slot: int) -> void:
 	var p: Panel = dialog(tr(Data.SLOTS[slot])+tr("TXT_GEAR_DETAILS"),720,590)

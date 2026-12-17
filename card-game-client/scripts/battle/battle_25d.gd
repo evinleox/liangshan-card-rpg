@@ -13,7 +13,7 @@ var director: Director = Director.new()
 var units: Dictionary[int, Unit] = {}
 var vfx: VFX = VFX.new()
 var hud: HUD = HUD.new()
-var font: SystemFont = SystemFont.new()
+var font: Font
 const FloatText = preload("res://scripts/battle/battle_float.gd")
 var floats: Array[FloatText] = []
 @onready var assets: Node = get_node("/root/AssetManager")
@@ -21,8 +21,7 @@ var response: Dictionary
 var active: int = 0
 
 func _ready() -> void:
-	font.font_names = PackedStringArray(["Microsoft YaHei","Noto Sans CJK SC","Droid Sans Fallback"])
-	font.font_weight = 700
+	font = preload("res://scripts/ui/ink_theme.gd").body_font()
 	add_child(vfx)
 	vfx.camera = $Camera3D
 	var layer: CanvasLayer = CanvasLayer.new()
