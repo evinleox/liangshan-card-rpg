@@ -84,6 +84,12 @@ func fragments(id: int) -> int:
 func formation(kind: int) -> Array:
 	return Data.find(player.get("formations",[]),kind,"type").get("members",[])
 
+func lead_hero() -> int:
+	for member: Dictionary in formation(1):
+		if member.pos==1 and not hero(member.hero_id).is_empty():
+			return member.hero_id
+	return heroes[0].hero_id if not heroes.is_empty() else 0
+
 func power() -> int:
 	var total: int = 0
 	for member: Dictionary in formation(1):

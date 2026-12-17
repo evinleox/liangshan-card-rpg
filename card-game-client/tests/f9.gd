@@ -4,7 +4,7 @@ const Login = preload("res://scripts/login.gd")
 const Lobby = preload("res://scripts/lobby.gd")
 const Actor = preload("res://scripts/lobby/street_actor.gd")
 const Assets = preload("res://scripts/autoload/asset_manager.gd")
-const Live = preload("res://scripts/shaders/hero_live2d.gdshader")
+const Rig = preload("res://scripts/hero/hero_rig_2d.gd")
 
 func run(tree: SceneTree,check: Callable) -> void:
 	var local: Assets = Assets.new()
@@ -15,7 +15,6 @@ func run(tree: SceneTree,check: Callable) -> void:
 		var art: Texture2D = local.get_texture(path.get_file().get_basename(),"res://assets/art/"+path)
 		check.call(not art.has_meta("placeholder") and art.get_width()>0,path)
 	local.free()
-	check.call(Live.get_mode()==Shader.MODE_CANVAS_ITEM and Live.get_rid().is_valid(),"canvas shader resource")
 	tree.change_scene_to_file(Login.LOGIN)
 	await tree.scene_changed
 	var login: Login = tree.current_scene as Login
@@ -33,7 +32,7 @@ func run(tree: SceneTree,check: Callable) -> void:
 	var lobby: Lobby = tree.current_scene as Lobby
 	var town: Lobby.Town = lobby.town
 	town.set_process(false)
-	check.call(town.npcs.size()==6 and town.walkers.size()==5,"six shops and five owned heroes")
+	check.call(town.npcs.size()==6 and town.walkers.size()==1,"six shops and one owned hero")
 	check.call(lobby.shortcuts.size()==8 and lobby.shortcuts.campaign.size.x>lobby.shortcuts.hero.size.x,"eight circular shortcuts")
 	lobby.set_alert("hero",true)
 	check.call(lobby.shortcuts.hero.get_node("Alert").visible,"notification dot")
@@ -41,9 +40,10 @@ func run(tree: SceneTree,check: Callable) -> void:
 	var walked: bool = false
 	var rested: bool = false
 	for hero: Actor in town.walkers:
-		check.call(not lobby.state.hero(hero.hero_id).is_empty() and hero.portrait.live.shader==Live,"owned live hero")
-		var body: TextureRect = hero.portrait.body
-		check.call(is_equal_approx(body.position.y+body.size.y,hero.portrait.size.y),"portrait bottom pivot")
+		check.call(not lobby.state.hero(hero.hero_id).is_empty() and hero.portrait.rig is Rig,"owned live hero")
+		var body: Rig = hero.portrait.rig
+		check.call(body.mesh.texture==hero.portrait.art,"portrait mesh texture")
+		check.call(is_equal_approx(body.position.y,hero.portrait.size.y),"portrait bottom pivot")
 	for i: int in 480:
 		if i%80==0:
 			town._zoom(2.0 if i%160==0 else 0.5)
@@ -77,7 +77,7 @@ func run(tree: SceneTree,check: Callable) -> void:
 	tree.root.get_node("NetClient").logout()
 	tree.unload_current_scene()
 	await tree.process_frame
-	print("F9: login, ten assets, street limits, shader, patrol and HUD checked")
+	print("F9: login, ten assets, street limits, rig, patrol and HUD checked")
 
 func lobby_id(tree: SceneTree) -> int:
 	return tree.root.get_node("GameState").selected

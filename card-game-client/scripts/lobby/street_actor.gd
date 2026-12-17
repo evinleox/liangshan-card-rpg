@@ -12,7 +12,6 @@ var rest: float
 var walking: bool = false
 var speaking: bool = false
 var pace: float = 0.0
-var stride: float = 0.0
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 func setup(id: int,at: Vector2,route: String = "") -> void:
@@ -34,7 +33,7 @@ func setup(id: int,at: Vector2,route: String = "") -> void:
 	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(portrait)
 	portrait.setup(id)
-	portrait.live.set_shader_parameter("facing_left",at.x>0.5)
+	portrait.face(at.x>0.5)
 	if not route.is_empty():
 		plate = Label.new()
 		plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -72,41 +71,27 @@ func contains(point: Vector2) -> bool:
 	var local: Vector2 = to_local(point)
 	if plate and plate.get_rect().has_point(local):
 		return true
-	var half: float = maxf(24/scale.x,portrait.body.size.x*0.46)
+	var half: float = maxf(24/scale.x,portrait.rig.dimensions.x*absf(portrait.rig.scale.x)*0.46)
 	return absf(local.x)<=half and local.y>=-144 and local.y<=6
 
-func advance(delta: float,heroes: Array) -> void:
+func advance(delta: float) -> void:
 	if speaking:
 		return
 	if not walking:
 		rest -= delta
-		if rest>0 or portrait.action<1.0:
+		if rest>0 or portrait.rig.player.current_animation=="flourish":
 			return
-		for attempt: int in 40:
-			var candidate: Vector2 = Vector2(rng.randf_range(0.16,0.83),rng.randf_range(0.796,0.825))
-			if absf(candidate.x-foot.x)<0.056:
-				continue
-			var clear: bool = true
-			for other: Node2D in heroes:
-				if other!=self and absf(other.destination.x-candidate.x)<0.068:
-					clear = false
-					break
-			if clear:
-				destination = candidate
-				walking = true
-				portrait.live.set_shader_parameter("facing_left",destination.x<foot.x)
-				portrait.idle = false
-				break
-		if not walking:
-			rest = 0.65
-			return
+		var x: float = rng.randf_range(0.16,0.83)
+		if absf(x-foot.x)<0.105:
+			x = foot.x+0.15 if foot.x<0.5 else foot.x-0.15
+		destination = Vector2(x,rng.randf_range(0.796,0.825))
+		walking = true
+		portrait.face(destination.x<foot.x)
+		portrait.walk(true)
 	pace = move_toward(pace,minf(0.046,foot.distance_to(destination)*4+0.005),delta*0.135)
 	foot = foot.move_toward(destination,pace*delta)
-	stride += pace*delta*220
-	portrait.live.set_shader_parameter("stride",absf(sin(stride))*pace/0.046)
 	if foot.is_equal_approx(destination):
 		walking = false
 		pace = 0
 		rest = rng.randf_range(2.5,5)
-		portrait.idle = true
-		portrait.live.set_shader_parameter("stride",0.0)
+		portrait.walk(false)

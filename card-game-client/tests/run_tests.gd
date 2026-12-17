@@ -36,8 +36,9 @@ func _run() -> void:
 	await _f3()
 	await preload("res://tests/f7.gd").new().run(self,_check)
 	await preload("res://tests/f9.gd").new().run(self,_check)
+	await preload("res://tests/f10.gd").new().run(self,_check)
 	await preload("res://tests/f4.gd").new().run(self,_check,_press)
-	print("F1 + F2 + F3 + F4 + F5 + F6 + F7 + F8 + F9: %d checks, %d failures" % [checks, failures])
+	print("F1 + F2 + F3 + F4 + F5 + F6 + F7 + F8 + F9 + F10: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
 func _codec() -> void:
@@ -330,14 +331,14 @@ func _f3() -> void:
 	var art: Portrait = ui.portrait
 	art.set_process(false)
 	for i: int in 5:
-		_check(art.automatic>0 and art.automatic<=5.5 and (i==0 or art.automatic>=3.5),"idle interval")
+		_check(art.automatic>0 and art.automatic<=6.0 and (i==0 or art.automatic>=4.0),"idle interval")
 		art._process(art.automatic)
 		_check(art.pulses==i+1,"automatic signature")
 	var click: InputEventMouseButton = InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true
 	art._gui_input(click)
-	_check(art.pulses==6 and art.action==0.0,"click signature")
+	_check(art.pulses==6 and art.rig.player.current_animation=="flourish","click signature")
 	var touch: InputEventScreenTouch = InputEventScreenTouch.new()
 	touch.pressed = true
 	art._gui_input(touch)
@@ -408,7 +409,11 @@ func _f3() -> void:
 	_check(state.formation(2).size()==4 and state.formation(1).size()==5,"independent defense")
 	for invalid: Array in [[],[{"pos":6,"hero_id":1001}],[{"pos":1,"hero_id":1001},{"pos":2,"hero_id":1001}],[{"pos":1,"hero_id":1004}]]:
 		_check(Data.formation_error(invalid,state.heroes)!=0,"reject illegal formation")
-	ui.leave()
+	ui.go(LobbyPage.LOBBY)
+	await _settle()
+	lobby = current_scene as LobbyPage
+	_check(lobby.town.walkers.size()==1 and lobby.town.walkers[0].hero_id==1007,"saved attack leader on return from defense editor")
+	lobby.leave()
 	await _settle()
 	_check(current_scene is LoginPage and state.player.is_empty(),"logout")
 	print("F3: login, module flags, art, idle, equips, progression and formation checked")

@@ -65,25 +65,18 @@ func _names() -> void:
 	for key: String in npcs:
 		npcs[key].nameplate(tr(NPCS[key][1]))
 
-func roster(heroes: Array) -> void:
-	var ids: Array[int] = []
-	for row: Dictionary in heroes:
-		if row.hero_id not in ids:
-			ids.append(row.hero_id)
-		if ids.size()==5:
-			break
-	var existing: Array[int] = []
-	for actor: Actor in walkers:
-		existing.append(actor.hero_id)
-	if ids==existing:
+func roster(state: Node) -> void:
+	var id: int = state.lead_hero()
+	if walkers.size()==1 and walkers[0].hero_id==id:
 		return
 	for actor: Actor in walkers:
+		remove_child(actor)
 		actor.queue_free()
 	walkers.clear()
-	for i: int in ids.size():
+	if id!=0:
 		var hero: Actor = Actor.new()
 		add_child(hero)
-		hero.setup(ids[i],Vector2(0.5+(i-(ids.size()-1)*0.5)*0.148,0.804+0.024*(i%2)))
+		hero.setup(id,Vector2(0.529,0.812))
 		walkers.append(hero)
 	_layout()
 
@@ -114,7 +107,7 @@ func _process(delta: float) -> void:
 	elapsed += delta
 	pan = lerpf(pan,target_pan,1-exp(-delta*15))
 	for hero: Actor in walkers:
-		hero.advance(delta,walkers)
+		hero.advance(delta)
 	_layout()
 
 func pick(point: Vector2) -> Node:

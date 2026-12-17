@@ -26,7 +26,7 @@ func build() -> void:
 	_dismiss()
 	clear_page()
 	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	town.roster(state.heroes)
+	town.roster(state)
 	_profile()
 	_wallet()
 	shortcuts.clear()
@@ -50,9 +50,7 @@ func _capsule(x: int,y: int,w: int,h: int) -> Panel:
 
 func _profile() -> void:
 	var profile: Panel = _capsule(20,17,272,80)
-	var id: int = state.selected
-	if state.hero(id).is_empty() and not state.heroes.is_empty():
-		id = state.heroes[0].hero_id
+	var id: int = state.lead_hero()
 	var avatar: Icon = icon(profile,"hero_%d" % id,"heroes","",0,0,80,80)
 	avatar.stretch_mode = TextureRect.STRETCH_SCALE
 	var mask: ShaderMaterial = ShaderMaterial.new()
@@ -127,6 +125,7 @@ func set_alert(key: String,visible_dot: bool) -> void:
 func _dismiss() -> void:
 	if is_instance_valid(speaker):
 		speaker.speaking = false
+		speaker.portrait.walk(speaker.walking)
 	speaker = null
 	if is_instance_valid(bubble):
 		bubble.queue_free()
@@ -136,7 +135,7 @@ func _speak(actor: Town.Actor) -> void:
 	_dismiss()
 	speaker = actor
 	actor.speaking = true
-	actor.portrait.live.set_shader_parameter("stride",0.0)
+	actor.portrait.walk(false)
 	actor.portrait.trigger()
 	speech_time = 5
 	bubble = panel(page,0,0,306,130,Color("101e20f6"),GOLD)
@@ -188,9 +187,9 @@ func _poll() -> void:
 func _changed(cmd: int) -> void:
 	if not is_inside_tree():
 		return
-	if cmd==Cmd.CMD_HERO_LIST_RESP:
-		_dismiss()
-		town.roster(state.heroes)
+	if cmd in [Cmd.CMD_PLAYER_INFO_RESP,Cmd.CMD_HERO_LIST_RESP,Cmd.CMD_SET_FORMATION_RESP,Cmd.CMD_SYNTHESIZE_HERO_RESP]:
+		if not busy and not state.player.is_empty():
+			build()
 	elif cmd==Cmd.CMD_ARENA_RANK_RESP and FeatureGate.enabled(state.modules,"arena"):
 		town.board.refresh(state.arena_top)
 	elif cmd==Cmd.CMD_ARENA_CHALLENGE_RESP:
