@@ -20,6 +20,8 @@ func _check(condition: bool, label: String) -> void:
 		printerr("FAIL ", label)
 
 func _run() -> void:
+	# Use the landscape design viewport even on the 64x64 headless display.
+	root.size = Vector2i(1280,720)
 	net = root.get_node("NetClient")
 	state = root.get_node("GameState")
 	await preload("res://tests/f8.gd").new().run(self,_check)
@@ -33,8 +35,9 @@ func _run() -> void:
 	_battle()
 	await _f3()
 	await preload("res://tests/f7.gd").new().run(self,_check)
+	await preload("res://tests/f9.gd").new().run(self,_check)
 	await preload("res://tests/f4.gd").new().run(self,_check,_press)
-	print("F1 + F2 + F3 + F4 + F5 + F6 + F7 + F8: %d checks, %d failures" % [checks, failures])
+	print("F1 + F2 + F3 + F4 + F5 + F6 + F7 + F8 + F9: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
 func _codec() -> void:
@@ -293,10 +296,16 @@ func _f3() -> void:
 	change_scene_to_file(LoginPage.LOGIN)
 	await _settle()
 	var login: LoginPage = current_scene as LoginPage
-	login.mode.button_pressed = true
-	_check(login.address.editable and login.password.secret,"real mode")
-	login.mode.button_pressed = false
+	login.realm.pressed.emit()
+	login._expand()
+	_check(login.address.editable,"developer endpoint")
+	login._select_realm(true)
+	login._account()
+	_check(login.password.editable and login.password.secret,"real mode")
+	login._select_realm(false)
+	login._account()
 	login.account.text = "演武堂"
+	login._save_account()
 	login.submit.pressed.emit()
 	await _settle()
 	var lobby: LobbyPage = current_scene as LobbyPage
@@ -305,11 +314,11 @@ func _f3() -> void:
 		return
 	state.modules.shop = false
 	lobby.build()
-	_press(lobby,"集市")
+	lobby.shortcuts.shop.pressed.emit()
 	var dialog: AcceptDialog = root.get_node("UIManager").get_child(0)
 	_check(dialog.visible and dialog.dialog_text=="该玩法暂未开放","disabled module")
 	dialog.hide()
-	_press(lobby,"武将养成  ·  布阵")
+	lobby.shortcuts.hero.pressed.emit()
 	await _settle()
 	var ui: HeroPage = current_scene as HeroPage
 	_check(ui != null and ui.slots.size()==10 and ui.active_styles.size()==9,"10 slots and set glow")

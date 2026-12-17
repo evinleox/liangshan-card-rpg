@@ -30,16 +30,19 @@ func run(tree: SceneTree,check: Callable) -> void:
 	await tree.physics_frame
 	await tree.physics_frame
 	var town: Lobby.Town = lobby.town
-	check.call(town.model.scene_file_path=="res://assets/models/song_town.glb","town GLB instance")
+	# Keep checking the original model independently of the panorama scene.
+	var model: Node = preload("res://assets/models/song_town.glb").instantiate()
 	for id: String in ROUTES:
-		var anchor: Node3D = town.model.find_child("Anchor_"+id,true,false) as Node3D
-		var zone: Area3D = town.zones.get(id)
-		check.call(anchor!=null and zone!=null and anchor.is_ancestor_of(zone),"anchor "+id)
-		if zone==null:
-			continue
-		check.call(zone.get_meta("module")==ROUTES[id] and zone.get_child(0) is CollisionShape3D,"binding "+id)
-		var point: Vector2 = town.camera.unproject_position(zone.global_position)
-		check.call(town.pick(point)==zone,"camera ray "+id)
+		check.call(model.find_child("Anchor_"+id,true,false)!=null,"GLB anchor "+id)
+		if id=="Hero":
+			check.call(lobby.shortcuts.has("hero"),"hero moved to HUD")
+		elif id=="ArenaBoard":
+			check.call(town.pick(town.board.get_rect().get_center())==town.board,"board hit")
+		else:
+			var actor: Lobby.Town.Actor = town.npcs[id]
+			check.call(actor.module==ROUTES[id],"street binding "+id)
+			check.call(town.pick(actor.plate.get_global_rect().get_center())==actor,"street tap "+id)
+	model.free()
 	var state: Lobby.State = lobby.state
 	check.call(town.board.texture==town.board.surface.get_texture() and state.arena_top.size()==3,"live board viewport and initial query")
 	state.apply_response(C.CMD_ARENA_RANK_RESP,{"entries":[]})
@@ -55,7 +58,7 @@ func run(tree: SceneTree,check: Callable) -> void:
 	lobby._magnify()
 	check.call(lobby.modal.find_children("*","TextureRect",true,false)[0].texture==town.board.texture,"magnified live viewport")
 	lobby.close_modal()
-	await _tap(tree,town.camera.unproject_position(town.zones.Pass.global_position),true)
+	await _tap(tree,town.plates.Pass.get_global_rect().get_center(),true)
 	check.call(is_instance_valid(lobby.modal),"accountant opens pass choices")
 	state.modules.monthlycard = false
 	lobby._entry("monthlycard")
@@ -64,20 +67,22 @@ func run(tree: SceneTree,check: Callable) -> void:
 	popup.hide()
 	state.modules.monthlycard = true
 	lobby.close_modal()
-	var shop: Vector2 = town.camera.unproject_position(town.zones.Shop.global_position)
+	var shop: Vector2 = town.plates.Shop.get_global_rect().get_center()
 	town._contact(0,shop,true,false)
 	town._move(0,shop+Vector2(10,0))
 	town._contact(0,shop,false,false)
-	check.call(town.pending.is_empty() and town.dragged,"drag threshold prevents click on return")
+	check.call(town.dragged and town.target_pan<1.0,"drag threshold prevents click on return")
 	town._contact(0,shop,true,false)
 	town._contact(1,shop+Vector2(10,0),true,false)
 	town._move(1,shop+Vector2(40,0))
 	town._contact(0,shop,false,false)
 	town._contact(1,shop,false,false)
-	check.call(town.pending.is_empty() and town.camera.size<town.OVERVIEW,"pinch zoom without activation")
-	town.focus = Vector3.ZERO
-	town._view(town.OVERVIEW)
-	shop = town.camera.unproject_position(town.zones.Shop.global_position)
+	check.call(town.pointers.is_empty() and town.zoom>1.12,"pinch zoom without activation")
+	town.zoom = 1.12
+	town.pan = 1.0
+	town.target_pan = 1.0
+	town._layout()
+	shop = town.plates.Shop.get_global_rect().get_center()
 	state.modules.shop = false
 	await _tap(tree,shop,false)
 	var dialog: AcceptDialog = tree.root.get_node("UIManager").get_child(0)
@@ -91,9 +96,9 @@ func run(tree: SceneTree,check: Callable) -> void:
 	await tree.physics_frame
 	await tree.physics_frame
 	town = (tree.current_scene as Lobby).town
-	await _tap(tree,town.camera.unproject_position(town.board.global_position),false)
+	await _tap(tree,town.board.get_rect().get_center(),false)
 	check.call(tree.current_scene.scene_file_path=="res://scenes/modules/arena/arena_panel.tscn","board opens arena")
 	tree.root.get_node("NetClient").logout()
 	tree.change_scene_to_file(Lobby.LOGIN)
 	await tree.scene_changed
-	print("F7: Song town, 8 anchor rays, feature gate, gestures and arena board checked")
+	print("F7: Song town, 8 archived anchors and street hit tests, feature gate, gestures and arena board checked")

@@ -1,79 +1,119 @@
 extends "res://scripts/ui/page.gd"
 
+const Atmosphere = preload("res://scripts/ui/atmosphere.gd")
+const LOCAL: String = "http://127.0.0.1:9000"
+var username: String = "梁山客"
+var credential: String = ""
+var endpoint: String = LOCAL
+var online: bool = false
 var account: LineEdit
 var password: LineEdit
 var address: LineEdit
-var mode: CheckButton
 var starter: Button
 var submit: Button
-
-func _language_changed() -> void:
-	var values: Array[String] = [account.text,password.text,address.text]
-	var online: bool = mode.button_pressed
-	clear_page()
-	build()
-	account.text = values[0]
-	password.text = values[1]
-	address.text = values[2]
-	mode.button_pressed = online
+var logo: Icon
+var realm: Button
+var custom: Control
 
 func build() -> void:
-	language_picker(1107,12)
-	var title: Label = label(page,tr("APP_TITLE"),45,237,562,122,84,Color("ffedbd"))
-	title.add_theme_color_override("font_outline_color",Color("14212b"))
-	title.add_theme_constant_override("outline_size",12)
-	title.name = "AppTitle"
-	var seal: Panel = panel(page,615,260,42,77,Color("993728"),Color("ffba78"))
-	seal.visible = lang.locale!="en_US"
-	label(seal,tr("TXT_N"),0,0,42,77,22,PAPER)
-	var motto: Label = label(page,tr("TXT_HEROES_GATHER_ON_THE_WATERS_OF_LIANGSHAN"),66,366,595,48,20,PAPER)
-	motto.add_theme_color_override("font_outline_color",DARK)
-	motto.add_theme_constant_override("outline_size",5)
-	var p: Panel = panel(page,748,70,452,580,Color("10191bf5"),GOLD)
-	label(p,tr("UI_LOGIN"),0,18,452,58,34,PAPER)
-	mode = CheckButton.new()
-	mode.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	mode.position = Vector2(35,85)
-	mode.size = Vector2(382,52)
-	mode.add_theme_font_size_override("font_size",20)
-	mode.toggled.connect(_mode)
-	p.add_child(mode)
-	account = _field(p,144,tr("UI_ACCOUNT"),"梁山客")
-	password = _field(p,242,tr("UI_PASSWORD"),"")
-	password.secret = true
-	address = _field(p,340,tr("UI_SERVER_URL"),"http://127.0.0.1:9000")
-	starter = button(p,tr("TXT_NEW_GAME"),35,472,180,66,_start_new,false,21)
-	submit = button(p,tr("TXT_SQUAD_DEMO"),226,472,191,66,_submit,true,21)
-	_mode(false)
+	clear_page()
+	Atmosphere.motes(page,page.size)
+	logo = icon(page,"logo_title","ui","",234,-27,812,457)
+	logo.name = "Calligraphy"
+	logo.tooltip_text = tr("APP_TITLE")
+	button(page,tr("CHANGE_ACCOUNT"),946,16,146,50,_account)
+	language_picker(1107,16)
+	realm = button(page,"",427,470,426,57,_servers)
+	_realm_caption()
+	submit = button(page,tr("ENTER_WORLD"),457,554,366,88,_submit,true,34,true)
 
-func _field(p: Panel,y: int,title: String,value: String) -> LineEdit:
-	label(p,title,35,y,380,29,16,MUTED,true)
+func _realm_caption() -> void:
+	var title: String = tr("REALM_TWO") if online else tr("REALM_ONE")
+	var state_text: String = tr("REALM_LOCAL") if online else tr("REALM_READY")
+	realm.text = "%s     [ %s ]    ▾" % [title,state_text]
+	realm.add_theme_font_size_override("font_size",_fit(realm.text,380,20))
+
+func _field(parent: Control,y: int,value: String) -> LineEdit:
 	var field: LineEdit = LineEdit.new()
 	field.text = value
+	field.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	field.max_length = 256
 	field.add_theme_font_size_override("font_size",20)
 	field.add_theme_stylebox_override("normal",box(JADE,Color("507770")))
-	field.position = Vector2(35,y+33)
-	field.size = Vector2(382,51)
-	field.text_submitted.connect(func(_value: String) -> void: _submit())
-	p.add_child(field)
+	field.position = Vector2(42,y)
+	field.size = Vector2(476,52)
+	parent.add_child(field)
 	return field
 
-func _mode(real: bool) -> void:
-	mode.text = tr("UI_ONLINE_SERVER") if real else tr("UI_OFFLINE_DEMO")
-	for field: LineEdit in [password,address]:
-		field.editable = real
-		field.modulate.a = 1.0 if real else 0.45
-	password.placeholder_text = tr("TXT_ENTER_PASSWORD") if real else tr("TXT_NOT_REQUIRED_OFFLINE")
-	starter.visible = not real
-	submit.position.x = 35 if real else 226
-	submit.size.x = 382 if real else 191
-	submit.text = tr("UI_ONLINE_SERVER") if real else tr("TXT_SQUAD_DEMO")
+func _servers() -> void:
+	var p: Panel = dialog(tr("REALM_LIST"),560,437)
+	for i: int in 2:
+		var title: String = tr("REALM_ONE") if i==0 else tr("REALM_TWO")
+		var info: String = tr("REALM_OFFLINE") if i==0 else tr("REALM_LOCAL")
+		button(p,"%s   ( %s )" % [title,info],42,78+i*74,476,62,_select_realm.bind(i==1),online==(i==1))
+	var toggle: Button = button(p,"＋  "+tr("REALM_CUSTOM"),42,233,476,50,_expand)
+	toggle.toggle_mode = true
+	custom = Control.new()
+	p.add_child(custom)
+	custom.position.y = 298
+	custom.size = Vector2(560,120)
+	address = _field(custom,0,endpoint)
+	address.placeholder_text = tr("UI_SERVER_URL")
+	button(custom,tr("UI_CONFIRM"),176,60,208,52,_custom_server,true)
+	custom.hide()
+
+func _expand() -> void:
+	custom.visible = not custom.visible
+	if custom.visible:
+		address.grab_focus()
+
+func _custom_server() -> void:
+	var value: String = address.text.strip_edges()
+	if not (value.begins_with("http://") or value.begins_with("https://")) or value.get_slice("/",2).is_empty():
+		notice(_message(2))
+		return
+	_select_realm(true,value)
+
+func _select_realm(real: bool,url: String = LOCAL) -> void:
+	if endpoint!=url:
+		credential = ""
+	endpoint = url
+	online = real
+	_realm_caption()
+	close_modal()
+
+func _account() -> void:
+	var p: Panel = dialog(tr("CHANGE_ACCOUNT"),560,405)
+	label(p,tr("UI_ACCOUNT"),42,69,476,32,17,MUTED,true)
+	account = _field(p,104,username)
+	label(p,tr("UI_PASSWORD"),42,169,476,32,17,MUTED,true)
+	password = _field(p,204,credential)
+	password.secret = true
+	password.editable = online
+	password.placeholder_text = tr("TXT_ENTER_PASSWORD") if online else tr("TXT_NOT_REQUIRED_OFFLINE")
+	password.text_submitted.connect(func(_value: String) -> void: _save_account())
+	if not online:
+		starter = button(p,tr("TXT_NEW_GAME"),42,296,221,63,_start_new)
+	button(p,tr("UI_CONFIRM"),293 if not online else 156,296,225,63,_save_account,true)
+
+func _save_account() -> void:
+	if account.text.strip_edges().is_empty():
+		notice(tr("TXT_ENTER_ACCOUNT"))
+		return
+	username = account.text.strip_edges()
+	credential = password.text
+	close_modal()
 
 func _start_new() -> void:
-	if not busy and not account.text.strip_edges().is_empty():
+	if busy:
+		return
+	_save_account()
+	if not is_instance_valid(modal):
 		net.starter_demo = true
-	_submit()
+		_submit()
 
 func _submit() -> void:
-	start_login(account.text,password.text,address.text,mode.button_pressed)
+	if online and credential.is_empty():
+		_account()
+		return
+	start_login(username,credential,endpoint,online)

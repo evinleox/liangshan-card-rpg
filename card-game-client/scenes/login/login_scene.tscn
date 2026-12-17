@@ -4,6 +4,7 @@
 
 [node name="Login" type="Control"]
 layout_mode = 3
+clip_contents = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

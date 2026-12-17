@@ -1,4 +1,4 @@
-extends Sprite3D
+extends TextureRect
 
 var surface: SubViewport = SubViewport.new()
 var rows: Array[Array] = []
@@ -14,9 +14,9 @@ func _ready() -> void:
 	surface.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(surface)
 	texture = surface.get_texture()
-	pixel_size = 0.005
-	shaded = false
-	texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+	expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var frame: Panel = Panel.new()
 	frame.theme = get_node("/root/UIManager").shared
 	frame.size = surface.size

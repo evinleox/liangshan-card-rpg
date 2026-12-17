@@ -151,12 +151,17 @@ func _journey(url: String) -> void:
 	await _wait()
 	var login: Login = tree.current_scene as Login
 	if live:
-		login.mode.button_pressed = true
+		login.realm.pressed.emit()
+		login._expand()
 		login.address.text = url
+		login._custom_server()
+		login._account()
 		login.account.text = "f4_"+str(Time.get_ticks_usec())
 		login.password.text = Crypto.new().generate_random_bytes(12).hex_encode()
+		login._save_account()
 		login.submit.pressed.emit()
 	else:
+		login._account()
 		login.starter.pressed.emit()
 	await _wait()
 	check.call(tree.current_scene is Lobby and state.heroes.size()==1,"new player")

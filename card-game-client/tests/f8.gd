@@ -40,7 +40,9 @@ func run(tree: SceneTree,check: Callable) -> void:
 	tree.change_scene_to_file(Login.LOGIN)
 	await tree.scene_changed
 	var login: Login = tree.current_scene as Login
+	login._account()
 	login.account.text = "Player42"
+	login._save_account()
 	var expected: Array = [
 		["梁山聚义","该玩法暂未开放","林冲"],
 		["Liangshan Legends","This feature is currently unavailable","Lin Chong"],
@@ -50,7 +52,7 @@ func run(tree: SceneTree,check: Callable) -> void:
 		var cfg: ConfigFile = ConfigFile.new()
 		check.call(cfg.load(lang.settings_path)==OK and cfg.get_value("i18n","locale")==Lang.Catalog.LOCALES[i],"settings persistence")
 		check.call([tr("APP_TITLE"),tr("ERR_MODULE_DISABLED"),tr("HERO_1007_NAME")]==expected[i],"translated UI error and hero")
-		check.call(login.page.get_node("AppTitle").text==expected[i][0] and login.account.text=="Player42","login refresh preserves input")
+		check.call(login.logo.tooltip_text==expected[i][0] and login.username=="Player42","login refresh preserves input")
 		var match_all: bool = true
 		for key: String in keys:
 			if tr(key)!=keys[key][i]:
@@ -62,7 +64,7 @@ func run(tree: SceneTree,check: Callable) -> void:
 	source.payload = original.replace("梁山聚義","更新版")
 	source.content = FileAccess.get_file_as_string("res://assets/i18n/content.csv").replace("Lin Chong,林冲","Lin Chong,林冲改")
 	var url: String = "https://example.invalid/manifest.json"
-	check.call(await source.refresh(url) and login.page.get_node("AppTitle").text=="更新版","live CSV replacement")
+	check.call(await source.refresh(url) and login.logo.tooltip_text=="更新版","live CSV replacement")
 	check.call(tr("HERO_1007_NAME")=="林冲改","content CSV replacement")
 	var cached: String = source.payload.sha256_text()
 	source.revision = 2

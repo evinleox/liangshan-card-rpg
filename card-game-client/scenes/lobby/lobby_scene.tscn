@@ -1,8 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/lobby.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/lobby/town_3d.gd" id="2"]
-[ext_resource type="PackedScene" path="res://assets/models/song_town.glb" id="3"]
+[ext_resource type="Script" path="res://scripts/lobby/town_25d.gd" id="2"]
 
 [node name="Lobby" type="Control"]
 layout_mode = 3
@@ -14,10 +13,16 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1")
 
-[node name="Town" type="Node3D" parent="."]
+[node name="Town" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+clip_contents = true
 script = ExtResource("2")
-
-[node name="SongTown" parent="Town" instance=ExtResource("3")]
 
 [node name="HUD" type="CanvasLayer" parent="."]
 

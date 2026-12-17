@@ -279,3 +279,32 @@ BOT_PAVILION,聚义亭,Oath Pavilion,聚義亭
 ERR_SETTINGS_SAVE,语言设置保存失败,Could not save language,言語設定を保存できません
 TITLE_99,梁山豪杰,Liangshan Hero,梁山の豪傑
 TXT_ONE_TURN,\n%s%s · %s · %d回合,\n%s%s · %s · %d turn,\n%s%s · %s · %dターン
+ENTER_WORLD,踏入江湖,Enter Jianghu,江湖へ
+CHANGE_ACCOUNT,切换账号,Account,アカウント
+REALM_LIST,选择服务器,Select server,サーバー選択
+REALM_ONE,一区 · 水泊梁山,1 · Liangshan Marsh,一区・水泊梁山
+REALM_TWO,二区 · 聚义忠义堂,2 · Hall of Loyalty,二区・忠義堂
+REALM_LOCAL,本地后端,Local server,ローカル
+REALM_READY,流畅,Ready,快適
+REALM_CUSTOM,开发者自定义地址,Developer endpoint,開発者用接続先
+REALM_OFFLINE,离线演示,Offline demo,オフライン
+CITY_HERO,武将,Heroes,武将
+CITY_GACHA,招贤,Summon,招賢
+CITY_SHOP,珍宝,Market,商店
+CITY_ARENA,演武,Arena,演武
+CITY_CAMPAIGN,出征,Campaign,出陣
+CITY_CROSS_BOSS,跨服BOSS,Boss,討伐
+CITY_MONTHLYCARD,月卡,Monthly,月間
+CITY_BATTLEPASS,通行证,Pass,戦令
+CITY_SETTINGS,设置,Settings,設定
+CITY_VISIT,查看武将,View hero,武将詳細
+CITY_LINE_1001,四海之内皆兄弟。,All under heaven are brothers.,四海みな兄弟だ。
+CITY_LINE_1002,洒家这禅杖可不是吃素的！,My staff is no idle ornament!,この禅杖は飾りじゃないぞ！
+CITY_LINE_1003,且看我这身枪棒功夫！,Watch my spear and staff!,この槍さばきを見よ！
+CITY_LINE_1004,此番下山，已有妙计。,I have a plan for our journey.,すでに妙計がある。
+CITY_LINE_1005,山风起处，正好行云。,The winds bid the clouds gather.,山風が雲を呼ぶ。
+CITY_LINE_1006,大刀在此，何人敢当？,Who dares stand before me?,我が前に立つ者は誰だ？
+CITY_LINE_1007,风雪虽急，挡不住归山路。,No storm can keep me from home.,吹雪も帰路を阻めぬ。
+CITY_LINE_1008,百步之外，且看箭去！,Watch the arrow fly!,この矢の行方を見よ！
+CITY_LINE_1009,快取三碗好酒来！,Three bowls of your best wine!,美酒を三杯持って来い！
+CITY_LINE_1010,哥哥，几时下山快活去？,Brother! When do we ride?,兄貴！いつ山を下りるんだ？
