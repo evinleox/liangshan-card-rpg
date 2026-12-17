@@ -4,6 +4,7 @@ signal replay()
 const Director = preload("res://scripts/battle/battle_director.gd")
 var director: Director
 var font: Font
+var sound_button: Button
 var speed_button: Button
 var skip_button: Button
 var return_path: String = ""
@@ -77,7 +78,7 @@ var brush_font: Font
 func setup(playback: Director,face: Font) -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	theme = get_node("/root/UIManager").shared
-	preload("res://scripts/ui/sound_toggle.gd").mount(self,Vector2(22,24))
+	sound_button = preload("res://scripts/ui/sound_toggle.gd").mount(self,Vector2(22,24))
 	director = playback
 	font = face
 	brush_font = preload("res://scripts/ui/ink_theme.gd").brush_font()
@@ -137,7 +138,10 @@ func _art(key: String) -> void:
 				var style: StyleBoxTexture = StyleBoxTexture.new()
 				style.texture = button_art
 				style.modulate_color = Color("c3ac8d") if mode=="pressed" else Color.WHITE
-				for button: Button in [speed_button,skip_button]:
+				style.set_content_margin_all(0)
+				for button: Button in [speed_button,skip_button,sound_button]:
+					button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+					button.clip_text = true
 					button.add_theme_stylebox_override(mode,style)
 	queue_redraw()
 
@@ -164,6 +168,8 @@ func _return_to_lobby() -> void:
 	get_tree().change_scene_to_file("res://scenes/lobby/lobby_scene.tscn" if logged_in else "res://scenes/login/login_scene.tscn")
 
 func _layout() -> void:
+	sound_button.size = Vector2(74,74)
+	sound_button.position = Vector2(size.x-262,14)
 	speed_button.position = Vector2(size.x-178,14)
 	skip_button.position = Vector2(size.x-94,14)
 	replay_button.position = size/2+Vector2(-198,199)
@@ -274,14 +280,15 @@ func _reward(r: Dictionary) -> void:
 		key = "icon_"+str(r.kind)
 		folder = "ui"
 	elif r.kind=="hero":
-		folder = "heroes"
+		key = "avatar_%d" % id
+		folder = "avatars"
 	elif r.kind in ["equip","fragment"]:
 		spec = Data.find(Data.EQUIPS.data,id,"id" if r.kind=="equip" else "fragment_id")
 		if spec.is_empty() and r.kind=="fragment":
 			var hero: Dictionary = Data.find(Data.HEROES.data,id,"fragment_id")
 			if hero:
-				key = "hero_%d" % hero.id
-				folder = "heroes"
+				key = "avatar_%d" % hero.id
+				folder = "avatars"
 	if spec:
 		icon.bind_gear(spec,[])
 	else:
@@ -332,14 +339,14 @@ func _band(length: float,inset: float,top: Color,bottom: Color) -> void:
 
 func _wing(side: Wing,ally: bool) -> void:
 	var sign_x: float = 1 if ally else -1
-	var span: float = minf(343,size.x*0.5-362)
+	var span: float = minf(343,size.x*0.5-435)
 	var tip: float = size.x*0.5-sign_x*(span+161)
 	var boss: bool = not ally and (boss_mode or (-1 in director.units and director.units[-1].hero==9001))
 	var title: String = tr("BATTLE_LIANGSHAN" if ally else ("BATTLE_FANG" if boss else "BATTLE_ARMY"))
 	var value: String = "%d%%" % ceili(side.ratio*100) if boss else "%d/%d" % [side.alive,side.count]
 	var light: Color = Color("83ffdc" if ally else "ff9e78")
-	Art.text(self,brush_font,title,Vector2(tip+sign_x*87,32),24,gold,145)
-	Art.text(self,font,value,Vector2(tip+sign_x*(span-45),32),20,light,84)
+	Art.text(self,brush_font,title,Vector2(tip+sign_x*(span-82)/2,32),24,gold,minf(145,span-92))
+	Art.text(self,font,value,Vector2(tip+sign_x*(span-41),32),20,light,84)
 	draw_set_transform(Vector2(tip,61),0,Vector2(sign_x,1))
 	_band(span,0,Color("ffe2a1"),Color("754018"))
 	_band(span-3,1.3,Color("663e20"),Color("f7cc76"))

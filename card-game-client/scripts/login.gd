@@ -27,11 +27,6 @@ func _background() -> Control:
 
 func _ready() -> void:
 	super()
-	backdrop.resized.connect(_pivot.bind(backdrop))
-	_pivot(backdrop)
-	var drift: Tween = backdrop.create_tween().set_loops().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	drift.tween_property(backdrop,"scale",Vector2.ONE*1.05,13.0)
-	drift.tween_property(backdrop,"scale",Vector2.ONE,13.0)
 	var veil: ColorRect = ColorRect.new()
 	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var fade: ShaderMaterial = ShaderMaterial.new()
@@ -40,9 +35,6 @@ func _ready() -> void:
 	add_child(veil)
 	move_child(veil,1)
 	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-func _pivot(bg: Control) -> void:
-	bg.pivot_offset = bg.size*0.5
 
 func build() -> void:
 	clear_page()

@@ -79,23 +79,16 @@ func run(tree: SceneTree,check: Callable) -> void:
 	var second: int = state.heroes[1].hero_id
 	var members: Array = [{"pos":2,"hero_id":first},{"pos":1,"hero_id":second}]
 	state.apply_response(Cmd.CMD_SET_FORMATION_RESP,{"formation":{"type":1,"members":members}})
-	check.call(town.walkers.size()==1 and town.walkers[0].hero_id==second,"pos 1 regardless of list order")
-	var actor: Lobby.Town.Actor = town.walkers[0]
+	check.call(state.lead_hero()==second,"pos 1 regardless of list order")
+	var actor: Lobby.Town.Actor = town.npcs.Shop
 	state.apply_response(Cmd.CMD_SET_FORMATION_RESP,{"formation":{"type":2,"members":[{"pos":1,"hero_id":first}]}})
-	check.call(town.walkers[0]==actor,"defense changes preserve street actor")
-	check.call(_clean(actor),"no particles on street hero")
+	check.call(state.lead_hero()==second and town.npcs.Shop==actor,"defense preserves profile and NPCs")
 	for npc: Lobby.Town.Actor in town.npcs.values():
 		check.call(_clean(npc),"no particles on "+npc.module)
 	_skin(actor.portrait.rig,check)
 	_motion(actor.portrait.rig,check)
-	actor.rest = 0
-	actor.advance(0.1)
-	check.call(actor.walking and actor.portrait.rig.player.current_animation=="walk","street motion starts walk")
-	check.call(actor.portrait.facing_left==(actor.destination.x<actor.foot.x),"walk faces destination")
-	lobby._speak(actor)
-	check.call(actor.portrait.rig.player.current_animation=="flourish","street click flourish")
 	state.apply_response(Cmd.CMD_SET_FORMATION_RESP,{"formation":{"type":1,"members":[{"pos":3,"hero_id":second}]}})
-	check.call(town.walkers.size()==1 and town.walkers[0].hero_id==first and actor.get_parent()==null and lobby.bubble==null,"vacant leader fallback and old actor removed")
+	check.call(state.lead_hero()==first and town.npcs.Shop==actor,"vacant leader fallback only affects profile")
 	lobby._entry("hero")
 	await tree.scene_changed
 	var page: HeroPage = tree.current_scene as HeroPage

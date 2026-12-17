@@ -8,6 +8,7 @@ var settlement: Dictionary = {}
 var pending_battle: Dictionary = {}
 var battle_return: String = ""
 var pity: Dictionary = {}
+var open_bag: bool = false
 var selected: int = 1002
 var formation_type: int = 1
 
@@ -20,6 +21,7 @@ var equips: Array = []
 var items: Array = []
 
 func reset() -> void:
+	open_bag = false
 	arena_top.clear()
 	settlement = {}
 	pending_battle = {}

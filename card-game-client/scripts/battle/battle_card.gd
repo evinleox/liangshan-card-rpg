@@ -1,7 +1,6 @@
 extends Control
 
 const Art = preload("res://scripts/battle/battle_art.gd")
-const Rig = preload("res://scripts/hero/hero_rig_2d.gd")
 const Meter = preload("res://scripts/battle/battle_meter.gd")
 var meter: Meter
 var portrait: Texture2D
@@ -28,7 +27,7 @@ func setup(data: Dictionary,font: Font) -> void:
 	assets = get_node("/root/AssetManager")
 	assets.asset_updated.connect(_art)
 	_art("battle_hero_frame")
-	_art("hero_%d" % hero)
+	_art("avatar_%d" % hero)
 	meter = Meter.new()
 	add_child(meter)
 	meter.setup(font,true,true)
@@ -38,9 +37,9 @@ func setup(data: Dictionary,font: Font) -> void:
 func _art(key: String) -> void:
 	if key=="battle_hero_frame":
 		frame = Art.frame(assets,key)
-	elif key=="hero_%d" % hero:
-		portrait = assets.get_texture(key,"res://assets/art/heroes/%s.png" % key)
-		face = Art.bust(portrait,Rig.GUIDES.get(hero,Rig.GUIDES[1002])[0])
+	elif key=="avatar_%d" % hero:
+		portrait = assets.get_texture(key,"res://assets/art/avatars/%s.png" % key)
+		face = Rect2(Vector2.ZERO,portrait.get_size())
 	queue_redraw()
 
 func sync(data: Dictionary,instant: bool = false) -> void:

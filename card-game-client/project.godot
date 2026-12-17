@@ -45,7 +45,6 @@ enabled=PackedStringArray("res://addons/i18n_export/plugin.cfg")
 wav={
 "compress/mode": 0
 }
-
 texture={
 "mipmaps/generate": true
 }

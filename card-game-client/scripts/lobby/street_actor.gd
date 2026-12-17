@@ -5,21 +5,13 @@ const Shadow = preload("res://scripts/shaders/contact.gdshader")
 var portrait: Portrait = Portrait.new()
 var plate: Label
 var foot: Vector2
-var destination: Vector2
 var module: String
 var hero_id: int
-var rest: float
-var walking: bool = false
-var speaking: bool = false
-var pace: float = 0.0
-var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 func setup(id: int,at: Vector2,route: String = "") -> void:
 	hero_id = id
 	module = route
 	foot = at
-	destination = at
-	rest = rng.randf_range(2.5,5)
 	var contact: ColorRect = ColorRect.new()
 	contact.size = Vector2(112,23)
 	contact.position = Vector2(-56,-12)
@@ -43,13 +35,20 @@ func setup(id: int,at: Vector2,route: String = "") -> void:
 		plate.add_theme_color_override("font_color",Color("ffe3a6"))
 		plate.add_theme_color_override("font_outline_color",Color("130d06"))
 		plate.add_theme_constant_override("outline_size",3)
-		var jade: StyleBoxFlat = StyleBoxFlat.new()
-		jade.bg_color = Color("102326dd")
-		jade.border_color = Color("d6ae68d0")
-		jade.set_border_width_all(1)
-		jade.set_corner_radius_all(10)
-		plate.add_theme_stylebox_override("normal",jade)
+		plate.add_theme_font_override("font",preload("res://scripts/ui/ink_theme.gd").brush_font())
+		get_node("/root/AssetManager").asset_updated.connect(_skin)
+		_skin("ui_bar_scroll")
 		add_child(plate)
+
+func _skin(key: String) -> void:
+	if key!="ui_bar_scroll":
+		return
+	var jade: StyleBoxTexture = StyleBoxTexture.new()
+	jade.texture = get_node("/root/AssetManager").get_texture(key,"res://assets/art/ui/ui_bar_scroll.png")
+	for side: int in 4:
+		jade.set_texture_margin(side,28 if side%2==0 else 14)
+		jade.set_content_margin(side,0)
+	plate.add_theme_stylebox_override("normal",jade)
 
 func place(screen: Vector2,ratio: float,clock: float) -> void:
 	position = screen
@@ -61,11 +60,11 @@ func place(screen: Vector2,ratio: float,clock: float) -> void:
 
 func nameplate(value: String) -> void:
 	plate.text = value
-	var px: int = 21
+	var px: int = 24
 	var font: Font = plate.get_theme_font("font")
 	var width: float = font.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x
 	plate.add_theme_font_size_override("font_size",mini(px,floori(px*140/maxf(1,width))))
-	plate.size = Vector2(minf(140,width)+18,35)
+	plate.size = Vector2(minf(140,width)+48,50)
 
 func contains(point: Vector2) -> bool:
 	var local: Vector2 = to_local(point)
@@ -73,25 +72,3 @@ func contains(point: Vector2) -> bool:
 		return true
 	var half: float = maxf(24/scale.x,portrait.rig.dimensions.x*absf(portrait.rig.scale.x)*0.46)
 	return absf(local.x)<=half and local.y>=-144 and local.y<=6
-
-func advance(delta: float) -> void:
-	if speaking:
-		return
-	if not walking:
-		rest -= delta
-		if rest>0 or portrait.rig.player.current_animation=="flourish":
-			return
-		var x: float = rng.randf_range(0.16,0.83)
-		if absf(x-foot.x)<0.105:
-			x = foot.x+0.15 if foot.x<0.5 else foot.x-0.15
-		destination = Vector2(x,rng.randf_range(0.796,0.825))
-		walking = true
-		portrait.face(destination.x<foot.x)
-		portrait.walk(true)
-	pace = move_toward(pace,minf(0.046,foot.distance_to(destination)*4+0.005),delta*0.135)
-	foot = foot.move_toward(destination,pace*delta)
-	if foot.is_equal_approx(destination):
-		walking = false
-		pace = 0
-		rest = rng.randf_range(2.5,5)
-		portrait.walk(false)

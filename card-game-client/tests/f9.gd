@@ -32,15 +32,12 @@ func run(tree: SceneTree,check: Callable) -> void:
 	var lobby: Lobby = tree.current_scene as Lobby
 	var town: Lobby.Town = lobby.town
 	town.set_process(false)
-	check.call(town.npcs.size()==6 and town.walkers.size()==1,"six shops and one owned hero")
-	check.call(lobby.shortcuts.size()==8 and lobby.shortcuts.campaign.size.x>lobby.shortcuts.hero.size.x,"eight circular shortcuts")
+	check.call(town.npcs.size()==6 and town.get_children().filter(func(n: Node) -> bool: return n is Actor).size()==6,"only shop NPCs")
+	check.call(lobby.shortcuts.size()==9 and lobby.shortcuts.campaign.size.x>lobby.shortcuts.hero.size.x,"nine circular shortcuts")
 	lobby.set_alert("hero",true)
 	check.call(lobby.shortcuts.hero.get_node("Alert").visible,"notification dot")
 	var valid: bool = true
-	var walked: bool = false
-	var rested: bool = false
-	for hero: Actor in town.walkers:
-		check.call(not lobby.state.hero(hero.hero_id).is_empty() and hero.portrait.rig is Rig,"owned live hero")
+	for hero: Actor in town.npcs.values():
 		var body: Rig = hero.portrait.rig
 		check.call(body.mesh.texture==hero.portrait.art,"portrait mesh texture")
 		check.call(is_equal_approx(body.position.y,hero.portrait.size.y),"portrait bottom pivot")
@@ -49,35 +46,11 @@ func run(tree: SceneTree,check: Callable) -> void:
 			town._zoom(2.0 if i%160==0 else 0.5)
 			town.target_pan = 1.0-town.target_pan
 		town._process(0.1)
-		for actor: Actor in town.walkers+town.npcs.values():
+		for actor: Actor in town.npcs.values():
 			var y: float = actor.position.y/town.size.y
 			valid = valid and y>=0.64 and y<=0.88 and actor.z_index==roundi(actor.foot.y*1000)
-			if actor.walking:
-				walked = true
-			elif walked and actor.module.is_empty() and actor.rest>2.5:
-				rested = true
-	check.call(valid,"all feet on street through patrol and pan")
-	check.call(walked and rested,"patrol and idle intervals")
-	town.zoom = 1.12
-	town.pan = 1.0
-	town._layout()
-	var point: Vector2 = town.walkers[0].position-Vector2(0,56)
-	var first: Actor = town.pick(point) as Actor
-	var id: int = first.hero_id
-	for down: bool in [true,false]:
-		var touch: InputEventScreenTouch = InputEventScreenTouch.new()
-		touch.position = point
-		touch.pressed = down
-		tree.root.push_input(touch,true)
-	check.call(is_instance_valid(lobby.bubble) and lobby.bubble.visible and first.speaking,"hero quote")
-	lobby._visit()
-	for frame: int in 5:
-		await tree.process_frame
-	check.call(tree.current_scene.scene_file_path==Lobby.HERO and lobby_id(tree)==id,"hero shortcut selects speaker")
+	check.call(valid,"NPC feet on street after pan")
 	tree.root.get_node("NetClient").logout()
 	tree.unload_current_scene()
 	await tree.process_frame
-	print("F9: login, ten assets, street limits, rig, patrol and HUD checked")
-
-func lobby_id(tree: SceneTree) -> int:
-	return tree.root.get_node("GameState").selected
+	print("F9: login, ten assets, street limits, rig and HUD checked")

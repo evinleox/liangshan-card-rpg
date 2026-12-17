@@ -1,7 +1,6 @@
 extends Control
 
 const Art = preload("res://scripts/battle/battle_art.gd")
-const Rig = preload("res://scripts/hero/hero_rig_2d.gd")
 var hero: int
 var frame: AtlasTexture
 var portrait: Texture2D
@@ -17,15 +16,15 @@ func setup(id: int,locked: bool) -> void:
 	material = tint
 	get_node("/root/AssetManager").asset_updated.connect(_refresh)
 	_refresh("battle_hero_frame")
-	_refresh("hero_%d" % id)
+	_refresh("avatar_%d" % id)
 
 func _refresh(key: String) -> void:
 	var assets: Node = get_node("/root/AssetManager")
 	if key=="battle_hero_frame":
 		frame = Art.frame(assets,key)
-	elif key=="hero_%d" % hero:
-		portrait = assets.get_texture(key,"res://assets/art/heroes/%s.png" % key)
-		region = Art.bust(portrait,Rig.GUIDES[hero][0])
+	elif key=="avatar_%d" % hero:
+		portrait = assets.get_texture(key,"res://assets/art/avatars/%s.png" % key)
+		region = Rect2(Vector2.ZERO,portrait.get_size())
 	queue_redraw()
 
 func _draw() -> void:

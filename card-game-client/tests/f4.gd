@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Campaign = preload("res://scripts/modules/campaign/campaign_panel.gd")
 const PortraitView = preload("res://scripts/modules/hero/portrait.gd")
 const Assets = preload("res://scripts/autoload/asset_manager.gd")
 const Game = preload("res://scripts/modules/gameplay.gd")
@@ -131,7 +132,20 @@ func _open(key: String) -> Game:
 	return view
 
 func _fight(view: Game,cmd: int,req: Dictionary,opponents: int) -> Game:
-	view.action(cmd,req)
+	if view is Campaign:
+		var chapter: Campaign = view as Campaign
+		chapter._challenge(req.stage_id)
+		check.call(chapter.dialogue and chapter.dialogue.segment=="pre_%d" % req.stage_id and not chapter.busy,"story before packet")
+		if chapter.dialogue:
+			if req.stage_id==1:
+				var story: Campaign.Story = chapter.dialogue
+				for i: int in story.lines.size():
+					story.reveal()
+					story.advance()
+			else:
+				chapter.dialogue.skip.pressed.emit()
+	else:
+		view.action(cmd,req)
 	await _wait()
 	var battle: BattleScene = tree.current_scene as BattleScene
 	check.call(battle!=null,"battle route %d" % cmd)
@@ -171,12 +185,20 @@ func _journey(url: String) -> void:
 	lobby._entry("campaign")
 	await _wait()
 	var ui: Game = tree.current_scene as Game
+	var intro: Campaign = ui as Campaign
+	check.call(intro.dialogue and intro.dialogue.segment=="prologue","new player prologue")
+	if intro.dialogue:
+		intro.dialogue.skip.pressed.emit()
 	for id: int in range(1,6):
 		var cfg: Dictionary = preload("res://assets/configs/stages.json").data[id-1]
 		ui = await _fight(ui,C.CMD_PVE_CHALLENGE_REQ,{"stage_id":id},cfg.enemies.size())
 		check.call(state.player.max_stage_id==id+1 and state.heroes.size()==mini(5,id+1),"campaign unlock %d" % id)
 		if state.player.max_stage_id!=id+1:
 			return
+		var stage_view: Campaign = ui as Campaign
+		check.call(stage_view.dialogue and stage_view.dialogue.segment=="post_%d" % id and not stage_view.modal,"post before rewards")
+		if stage_view.dialogue:
+			stage_view.dialogue.skip.pressed.emit()
 		check.call(is_instance_valid(ui.modal),"first clear popup")
 		for h: Dictionary in state.heroes:
 			check.call(h.equip_uids[0]!=0,"weapon for %d" % h.hero_id)

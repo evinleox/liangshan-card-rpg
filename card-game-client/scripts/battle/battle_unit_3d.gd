@@ -24,13 +24,16 @@ var facing: float
 var halo: MeshInstance3D
 var bars: Meter
 var top: float
-var team: Color
+var aura: StandardMaterial3D = StandardMaterial3D.new()
+var base_key: String
+var aura_key: String
+var phase: float = 0.0
 var fall: float = -1.0
 var flash: float = 0.0:
 	set(value):
 		flash = value
 		if rig:
-			rig.flash = 0.52*smoothstep(0.0,0.14,value)
+			rig.flash = 0.82*smoothstep(0.0,0.14,value)
 
 func face(direction: Vector3) -> void:
 	body.flip_h = direction.x*rig.forward<0
@@ -62,7 +65,7 @@ func update_art(art: Texture2D) -> void:
 	rig = Rig.new()
 	viewport.add_child(rig)
 	rig.setup(hero_id,art,art_key)
-	rig.flash = 0.52*smoothstep(0.0,0.14,flash)
+	rig.flash = 0.82*smoothstep(0.0,0.14,flash)
 	rig.scale = Vector2.ONE*SCALE_2D
 	rig.position = FOOT
 	player = rig.player
@@ -98,18 +101,19 @@ func setup(id: int, data: Dictionary, font: Font, art: Texture2D, key: String = 
 		var column: int = floori((pos-1)/3.0)
 		home = ENEMIES[rank]+Vector3.RIGHT*SPACING[rank]*column
 	position = home
-	team = Color("57aaa8") if ally else Color("d56145")
+	base_key = "aura_ally" if ally else "aura_enemy"
+	aura_key = base_key
 	halo = MeshInstance3D.new()
-	var ring: TorusMesh = TorusMesh.new()
-	ring.inner_radius = 0.54
-	ring.outer_radius = 0.565
-	ring.rings = 32
-	ring.ring_segments = 6
-	halo.mesh = ring
-	var mat: StandardMaterial3D = StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.albedo_color = team
-	halo.material_override = mat
+	var seal: PlaneMesh = PlaneMesh.new()
+	seal.size = Vector2.ONE*1.82
+	halo.mesh = seal
+	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	aura.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	aura.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	aura.render_priority = 1
+	halo.material_override = aura
+	get_node("/root/AssetManager").asset_updated.connect(_seal)
+	_seal(aura_key)
 	halo.position.y = 0.045
 	add_child(halo)
 	var shadow: MeshInstance3D = MeshInstance3D.new()
@@ -148,6 +152,10 @@ func setup(id: int, data: Dictionary, font: Font, art: Texture2D, key: String = 
 	bars.setup(font,ally)
 	sync(data)
 	project()
+
+func _seal(key: String) -> void:
+	if key==aura_key:
+		aura.albedo_texture = get_node("/root/AssetManager").get_texture(key,"res://assets/art/vfx/%s.png" % key)
 
 func project() -> void:
 	var camera: Camera3D = get_viewport().get_camera_3d()
@@ -191,8 +199,14 @@ func tick(dt: float, active: bool) -> void:
 			player.advance(dt/(steps*player.speed_scale))
 	if flash>0:
 		flash = maxf(0,flash-dt)
-	halo.scale = Vector3.ONE * (1.22 if active else 1.0)
-	halo.material_override.albedo_color = Color("ffdc63") if active else team
+	phase += dt
+	halo.rotation.y = phase*0.32*facing
+	var key: String = "aura_active" if active else base_key
+	if key!=aura_key:
+		aura_key = key
+		_seal(key)
+	halo.scale = Vector3.ONE*(1.25+0.11*sin(phase*8) if active else 1.0)
+	aura.albedo_color.a = 1.0 if active else 0.84
 	if fall>=0:
 		fall = minf(1.0,fall+dt)
 		_tint(1.0-0.42*smoothstep(0.5,1.0,fall))

@@ -97,7 +97,14 @@ func run(tree: SceneTree,check: Callable) -> void:
 	await tree.physics_frame
 	town = (tree.current_scene as Lobby).town
 	await _tap(tree,town.board.get_rect().get_center(),false)
-	check.call(tree.current_scene.scene_file_path=="res://scenes/modules/arena/arena_panel.tscn","board opens arena")
+	lobby = tree.current_scene as Lobby
+	check.call(is_instance_valid(lobby.modal),"board opens ranking")
+	for b: Button in lobby.modal.find_children("*","Button",true,false):
+		if b.text==lobby.tr("TXT_ENTER_ARENA"):
+			b.pressed.emit()
+			break
+	await tree.scene_changed
+	check.call(tree.current_scene.scene_file_path=="res://scenes/modules/arena/arena_panel.tscn","ranking opens arena")
 	tree.root.get_node("NetClient").logout()
 	tree.change_scene_to_file(Lobby.LOGIN)
 	await tree.scene_changed

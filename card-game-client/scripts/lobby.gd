@@ -1,13 +1,11 @@
-extends "res://scripts/ui/page.gd"
+extends "res://scripts/ui/jade_page.gd"
 
 const Town = preload("res://scripts/lobby/town_25d.gd")
 const FeatureGate = preload("res://scripts/lobby/feature_gate.gd")
-const ENTRIES: Array[String] = ["monthlycard","battlepass","cross_boss","hero","gacha","shop","arena","campaign"]
+const ENTRIES: Array[String] = ["monthlycard","battlepass","cross_boss","hero","bag","gacha","shop","arena","campaign"]
 var shortcuts: Dictionary = {}
 var alerts: Dictionary = {}
-var speaker: Town.Actor
-var bubble: Panel
-var speech_time: float = 0
+const Fonts = preload("res://scripts/ui/ink_theme.gd")
 var badge_plate: Icon
 @onready var town: Town = $Town
 var rank_seq: int = 0
@@ -19,14 +17,11 @@ func _ready() -> void:
 	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay.gui_input.connect(town.handle_input)
 	town.selected.connect(_entry)
-	town.spoken.connect(_speak)
 	state.changed.connect(_changed)
 
 func build() -> void:
-	_dismiss()
 	clear_page()
 	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	town.roster(state)
 	_profile()
 	_wallet()
 	shortcuts.clear()
@@ -41,23 +36,19 @@ func _edge(node: Control,bottom: bool = false) -> void:
 
 func _capsule(x: int,y: int,w: int,h: int) -> Panel:
 	var p: Panel = panel(page,x,y,w,h)
-	var style: StyleBoxFlat = box(Color("111d1feb"),Color("d8b36dca"))
-	style.set_corner_radius_all(h/2)
-	style.shadow_size = 5
-	style.shadow_color = Color("150d0870")
-	p.add_theme_stylebox_override("panel",style)
+	p.add_theme_stylebox_override("panel",painted_box("ui_bar_scroll",35,15))
 	return p
 
 func _profile() -> void:
-	var profile: Panel = _capsule(20,17,272,80)
+	var profile: Panel = _capsule(20,17,296,80)
 	var id: int = state.lead_hero()
-	var avatar: Icon = icon(profile,"hero_%d" % id,"heroes","",0,0,80,80)
+	var avatar: Icon = icon(profile,"avatar_%d" % id,"avatars","",12,2,76,76)
 	avatar.stretch_mode = TextureRect.STRETCH_SCALE
 	var mask: ShaderMaterial = ShaderMaterial.new()
 	mask.shader = preload("res://scripts/shaders/avatar.gdshader")
 	avatar.material = mask
-	label(profile,state.player.nickname,89,3,158,35,21,PAPER,true)
-	label(profile,tr("UI_POWER")+"  "+str(state.power()),89,37,162,30,17,GOLD,true)
+	label(profile,state.player.nickname,89,3,158,35,23,PAPER,true).add_theme_font_override("font",Fonts.brush_font())
+	label(profile,tr("UI_POWER")+"  "+str(state.power()),89,37,162,30,17,GOLD,true).add_theme_font_override("font",Fonts.body_font())
 	badge_plate = icon(page,"title_plaque_gold","ui","",47,57,224,98)
 	badge_plate.stretch_mode = TextureRect.STRETCH_SCALE
 	badge_label = label(page,state.badge(),80,90,158,30,16,PAPER)
@@ -75,8 +66,8 @@ func _wallet() -> void:
 		var key: String = ["gold","diamond"][i]
 		var p: Panel = _capsule(-508+i*150,21,140,42)
 		_edge(p)
-		icon(p,"icon_"+key,"ui","",-1,-6,52,52)
-		label(p,str(state.player[key]),46,0,85,42,18,PAPER)
+		icon(p,"icon_"+key,"ui","",13,-2,46,46)
+		label(p,str(state.player[key]),44,0,82,42,17,PAPER).add_theme_font_override("font",Fonts.body_font())
 	language_picker(-207,17)
 	selector.size.x = 132
 	_edge(selector)
@@ -122,28 +113,40 @@ func _volume(value: float,music: bool) -> void:
 
 func _shortcut(key: String,i: int) -> void:
 	var large: bool = key=="campaign"
-	var side: int = 122 if large else 77
+	var side: int = 108 if large else 72
 	var bottom: bool = i>=3
-	var x: int = -284+i*90 if not bottom else -521+(i-3)*94
-	var y: int = 79 if not bottom else (-157 if large else -109)
+	var x: int = -284+i*90 if not bottom else (-134 if large else -680+(i-3)*105)
+	var y: int = 79 if not bottom else -side-34
 	var b: Button = button(page,"",x,y,side,side+25,_entry.bind(key))
 	b.name = "Shortcut_"+key
-	b.tooltip_text = tr("CITY_"+key.to_upper())
+	b.tooltip_text = tr("F16_BAG" if key=="bag" else "CITY_"+key.to_upper())
 	b.flat = true
 	for style: String in ["normal","pressed","hover","focus","hover_pressed"]:
 		b.add_theme_stylebox_override(style,StyleBoxEmpty.new())
 	b.pivot_offset = Vector2.ONE*side/2
 	_edge(b,bottom)
-	var art: Icon = icon(b,"icon_mod_"+key.replace("_",""),"ui","",-side*0.1,-side*0.19,side*1.2,side*1.22)
+	var art: Icon = preload("res://scripts/lobby/shortcut_icon.gd").new()
+	b.add_child(art)
+	art.name = "Art"
+	art.size = Vector2.ONE*side
+	var resource: String = "icon_mod_"+key.replace("_","")
+	if key=="bag":
+		art.choices[resource] = "res://assets/art/ui/icon_mod_bag.png"
+		art.choices["slot_8_necklace"] = "res://assets/art/equips/slot_8_necklace.png"
+		art.choices["icon_mod_monthlycard"] = "res://assets/art/ui/icon_mod_monthlycard.png"
+	art.bind(resource,"res://assets/art/ui/%s.png" % resource,"")
 	art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	var caption: Label = label(b,b.tooltip_text,-7,side-6,side+14,30,23 if large else 17,Color("ffe29e"))
+	var caption: Label = label(b,b.tooltip_text,-10,side,side+20,30,20,Color("ffe29e"))
+	caption.name = "Caption"
+	caption.add_theme_font_override("font",Fonts.brush_font())
+	caption.add_theme_font_size_override("font_size",18 if lang.locale=="en_US" else 20)
 	caption.add_theme_constant_override("outline_size",6)
 	caption.add_theme_color_override("font_outline_color",Color("1c1109"))
 	var dot: Panel = panel(b,side-17,0,13,13,Color("d42f1e"),PAPER)
 	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dot.name = "Alert"
 	dot.visible = alerts.get(key,false)
-	b.modulate = Color.WHITE if FeatureGate.enabled(state.modules,key) else Color("878787")
+	b.modulate = Color.WHITE if FeatureGate.enabled(state.modules,"hero" if key=="bag" else key) else Color("878787")
 	b.button_down.connect(func() -> void: b.scale = Vector2.ONE*0.93)
 	b.button_up.connect(func() -> void: b.scale = Vector2.ONE)
 	shortcuts[key] = b
@@ -153,41 +156,12 @@ func set_alert(key: String,visible_dot: bool) -> void:
 	if shortcuts.has(key):
 		shortcuts[key].get_node("Alert").visible = visible_dot
 
-func _dismiss() -> void:
-	if is_instance_valid(speaker):
-		speaker.speaking = false
-		speaker.portrait.walk(speaker.walking)
-	speaker = null
-	if is_instance_valid(bubble):
-		bubble.queue_free()
-	bubble = null
-
-func _speak(actor: Town.Actor) -> void:
-	_dismiss()
-	speaker = actor
-	actor.speaking = true
-	actor.portrait.walk(false)
-	actor.portrait.trigger()
-	speech_time = 5
-	bubble = panel(page,0,0,306,130,Color("101e20f6"),GOLD)
-	label(bubble,tr("HERO_%d_NAME" % actor.hero_id),12,3,282,30,18,GOLD)
-	label(bubble,tr("CITY_LINE_%d" % actor.hero_id),8,33,290,35,17,PAPER)
-	button(bubble,tr("CITY_VISIT"),59,72,188,49,_visit,true,16)
-	_follow()
-
-func _follow() -> void:
-	bubble.position = Vector2(clampf(speaker.position.x-153,12,page.size.x-318),speaker.position.y-150*speaker.scale.y-136)
-
-func _visit() -> void:
-	if is_instance_valid(speaker) and FeatureGate.allow(state.modules,"hero",get_node("/root/UIManager")):
-		state.selected = speaker.hero_id
-		go(HERO)
-
 func _magnify() -> void:
 	if not FeatureGate.allow(state.modules,"arena",get_node("/root/UIManager")):
 		return
 	var p: Panel = dialog(tr("TXT_SERVER_RANKINGS"),700,545)
 	var enlarged: TextureRect = TextureRect.new()
+	enlarged.size = Vector2(640,370)
 	enlarged.position = Vector2(30,65)
 	enlarged.texture = town.board.texture
 	p.add_child(enlarged)
@@ -196,12 +170,6 @@ func _magnify() -> void:
 func _process(delta: float) -> void:
 	if busy or state.player.is_empty():
 		return
-	if is_instance_valid(speaker):
-		speech_time -= delta
-		if speech_time<=0:
-			_dismiss()
-		else:
-			_follow()
 	cooldown -= delta
 	if cooldown<=0:
 		_poll()
@@ -236,9 +204,15 @@ func _response(cmd: int,seq: int,data: Dictionary) -> void:
 	super._response(cmd,seq,data)
 
 func _entry(key: String) -> void:
-	if busy or not FeatureGate.allow(state.modules,key,get_node("/root/UIManager")):
+	if busy or not FeatureGate.allow(state.modules,"hero" if key=="bag" else ("arena" if key=="board" else key),get_node("/root/UIManager")):
 		return
-	if key=="pass":
+	if key=="board":
+		_magnify()
+		return
+	if key=="bag":
+		state.open_bag = true
+		go(HERO)
+	elif key=="pass":
 		var p: Panel = dialog(tr("NPC_PASS"),520,216)
 		button(p,tr("TXT_MONTHLY_CARD"),37,97,211,64,_entry.bind("monthlycard"),true)
 		button(p,tr("TXT_BATTLE_PASS"),272,97,211,64,_entry.bind("battlepass"),true)

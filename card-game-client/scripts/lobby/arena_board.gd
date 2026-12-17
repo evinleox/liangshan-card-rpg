@@ -1,4 +1,8 @@
-extends TextureRect
+extends Panel
+
+const Fonts = preload("res://scripts/ui/ink_theme.gd")
+var hint: Label
+var texture: Texture2D
 
 var surface: SubViewport = SubViewport.new()
 var rows: Array[Array] = []
@@ -14,25 +18,40 @@ func _ready() -> void:
 	surface.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(surface)
 	texture = surface.get_texture()
-	expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	theme = get_node("/root/UIManager").shared
+	get_node("/root/AssetManager").asset_updated.connect(_skin)
+	_skin("ui_card_ink")
+	heading = _line(self,"",9,26,Color("ffdf94"))
+	heading.size = Vector2(164,40)
+	heading.add_theme_font_override("font",Fonts.brush_font())
+	hint = _line(self,"",46,17,Color("fff2cc"))
+	hint.size = Vector2(164,30)
+	hint.add_theme_font_override("font",Fonts.body_font())
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var frame: Panel = Panel.new()
 	frame.theme = get_node("/root/UIManager").shared
 	frame.size = surface.size
 	surface.add_child(frame)
-	heading = _line(frame,tr("ARENA_BOARD_TITLE"),8,48,Color("ffdc83"))
+	_line(frame,tr("ARENA_BOARD_TITLE"),8,42,Color("ffdc83")).add_theme_font_override("font",Fonts.brush_font())
 	get_node("/root/I18n").language_changed.connect(_localize)
 	var widths: Array[int] = [78,216,136,170]
 	for i: int in range(-1,3):
 		var cells: Array[Label] = []
 		var x: int = 20
 		for col: int in 4:
-			var tint: Color = Color("ffe8ae") if i==0 else Color("fff3dc")
+			var tint: Color = [Color("ffdd80"),Color("d6ebff"),Color("edab78")][i]
 			var cell: Label = _line(frame,"",141+i*66,26 if i<0 else 42,Color("9edacf") if i<0 else tint)
 			cell.position.x = x
 			cell.size.x = widths[col]
 			x += widths[col]
+			if i>=0 and col==0:
+				var medal: StyleBoxTexture = StyleBoxTexture.new()
+				medal.texture = get_node("/root/AssetManager").get_texture("slot_frame_gold","res://assets/art/ui/slot_frame_gold.png")
+				medal.modulate_color = tint
+				cell.add_theme_stylebox_override("normal",medal)
+				cell.add_theme_font_override("font",Fonts.brush_font())
+				cell.size = Vector2(62,62)
 			cells.append(cell)
 		if i>=0:
 			rows.append(cells)
@@ -41,10 +60,20 @@ func _ready() -> void:
 	status = "TXT_SYNCING"
 	_localize()
 
+func _skin(key: String) -> void:
+	if key!="ui_card_ink":
+		return
+	var style: StyleBoxTexture = StyleBoxTexture.new()
+	style.texture = get_node("/root/AssetManager").get_texture(key,"res://assets/art/ui/ui_card_ink.png")
+	style.set_texture_margin_all(22)
+	style.set_content_margin_all(0)
+	add_theme_stylebox_override("panel",style)
+
 func _localize() -> void:
-	heading.text = tr("ARENA_BOARD_TITLE")
+	heading.text = tr("F19_BOARD")
+	hint.text = tr("F19_VIEW")
 	var width: float = heading.get_theme_font("font").get_string_size(heading.text,HORIZONTAL_ALIGNMENT_LEFT,-1,48).x
-	heading.add_theme_font_size_override("font_size",clampi(floori(48*580/maxf(width,1)),14,48))
+	heading.add_theme_font_size_override("font_size",clampi(floori(48*160/maxf(width,1)),14,26))
 	for i: int in 4:
 		headers[i].text = tr(["TXT_RANK","TXT_HERO_ALT","TXT_SCORE","UI_POWER"][i])
 	refresh(current,status,true)

@@ -180,7 +180,7 @@ func _track(clip: Animation,key: String,property: String,values: Array) -> void:
 		var value: Variant = values[i]
 		if property=="rotation":
 			value = deg_to_rad(float(value))
-		else:
+		elif property=="position":
 			value = bone.rest.origin+(value if value is Vector2 else Vector2.DOWN*float(value))
 		clip.track_insert_key(track,clip.length*i/(values.size()-1),value)
 
@@ -205,25 +205,27 @@ func _combat(lib: AnimationLibrary) -> void:
 	# The fourth key is the contact frame at 50% of the attack.
 	var attack: Animation = Animation.new()
 	attack.length = 26.0/24.0
-	_track(attack,"Pelvis","position",[0,5,10,4,8,2,0])
-	_track(attack,"Torso","rotation",[0,-6*f,-12*f,16*f,11*f,2*f,0])
+	_track(attack,"Pelvis","position",[0,6,15,Vector2(26*f,3),Vector2(19*f,8),2,0])
+	_track(attack,"Torso","rotation",[0,-11*f,-19*f,25*f,16*f,3*f,0])
 	_track(attack,"Head","rotation",[0,2*f,6*f,-6*f,-3*f,0,0])
 	_track(attack,"ArmR","position",[0,-9,Vector2(-14*f,-22),Vector2(30*f,-3),Vector2(12*f,6),2,0])
-	_track(attack,"ArmR","rotation",[0,-8*a,-18*a,13*a,16*a,5*a,0])
-	_track(attack,"HandR","rotation",[0,-4*a,-7*a,10*a,5*a,1*a,0])
+	_track(attack,"ArmR","rotation",[0,-19*a,-38*a,29*a,34*a,9*a,0])
+	_track(attack,"HandR","rotation",[0,-7*a,-14*a,17*a,9*a,2*a,0])
 	_track(attack,"ArmL","rotation",[0,4*f,9*f,-9*f,-6*f,-2*f,0])
 	_track(attack,"LegL","rotation",[0,2,4,-4,-3,0,0])
 	_track(attack,"LegR","rotation",[0,-2,-4,4,3,0,0])
+	_track(attack,"Torso","scale",[Vector2.ONE,Vector2(1.02,0.98),Vector2(1.06,0.92),Vector2(0.96,1.09),Vector2(1.02,0.99),Vector2.ONE,Vector2.ONE])
 	lib.add_animation("attack",attack)
 
 	# Crouch, lift, then drive forward at 60% of the skill.
 	var skill: Animation = Animation.new()
 	skill.length = 1.5
-	_track(skill,"Pelvis","position",[0,13,21,8,-7,-8,7,12,7,2,0])
-	_track(skill,"Torso","rotation",[0,5*f,9*f,0,-10*f,-12*f,15*f,12*f,6*f,2*f,0])
+	_track(skill,"Pelvis","position",[0,16,32,10,-9,-11,6,21,8,2,0])
+	_track(skill,"Torso","rotation",[0,5*f,9*f,0,-10*f,-17*f,23*f,15*f,6*f,2*f,0])
+	_track(skill,"Root","position",[0,0,0,-10,-48,-72,-38,0,0,0,0])
 	_track(skill,"Head","rotation",[0,3*f,6*f,-3*f,-7*f,-6*f,4*f,3*f,0,0,0])
 	_track(skill,"ArmR","position",[0,6,8,-12,-25,-27,Vector2(28*f,-6),6,4,0,0])
-	_track(skill,"ArmR","rotation",[0,6*a,9*a,-10*a,-21*a,-23*a,9*a,13*a,5*a,1*a,0])
+	_track(skill,"ArmR","rotation",[0,6*a,9*a,-10*a,-31*a,-38*a,23*a,19*a,5*a,1*a,0])
 	_track(skill,"ArmL","rotation",[0,-3*a,-6*a,5*a,12*a,13*a,-7*a,-8*a,-3*a,0,0])
 	_track(skill,"HandR","rotation",[0,3*a,5*a,-4*a,-8*a,-9*a,7*a,9*a,3*a,0,0])
 	for leg: String in ["LegL","LegR"]:
@@ -235,7 +237,8 @@ func _combat(lib: AnimationLibrary) -> void:
 	var hit: Animation = Animation.new()
 	hit.length = 0.52
 	_track(hit,"Pelvis","position",[0,4,7,3,0])
-	_track(hit,"Torso","rotation",[0,-15*f,-10*f,-3*f,0])
+	_track(hit,"Torso","rotation",[0,-30*f,-17*f,-5*f,0])
+	_track(hit,"Root","position",[0,Vector2(-52*f,-9),Vector2(-38*f,1),Vector2(-10*f,2),0])
 	_track(hit,"Head","rotation",[0,-9*f,-5*f,2*f,0])
 	_track(hit,"ArmL","rotation",[0,-8*f,-5*f,0,0])
 	_track(hit,"ArmR","rotation",[0,10*f,5*f,0,0])
@@ -290,6 +293,8 @@ func _animations() -> void:
 	# Key the rest pose for channels absent in a clip so no walking offsets survive a blend.
 	for anim: StringName in lib.get_animation_list():
 		var clip: Animation = lib.get_animation(anim)
+		if anim!="attack":
+			_track(clip,"Torso","scale",[Vector2.ONE,Vector2.ONE])
 		for key: String in bones:
 			for property: String in ["rotation","position"]:
 				var path: NodePath = NodePath(str(get_path_to(bones[key]))+":"+property)

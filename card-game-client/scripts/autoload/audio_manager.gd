@@ -8,7 +8,7 @@ const EFFECTS: Array[String] = ["sfx_slash","sfx_hit","sfx_crit","sfx_ult_cutin"
 var settings_path: String = "user://settings.cfg"
 var bgm_muted: bool = false
 var sfx_muted: bool = false
-var bgm_volume: float = 0.52
+var bgm_volume: float = 0.7
 var sfx_volume: float = 0.82
 var current_bgm: String = ""
 var streams: Dictionary[String,AudioStreamWAV] = {}
@@ -40,6 +40,7 @@ func _ready() -> void:
 	load_settings()
 	get_tree().node_added.connect(_added)
 	get_tree().scene_changed.connect(_scene)
+	call_deferred("_scene")
 
 func _added(node: Node) -> void:
 	if node is BaseButton and not node.pressed.is_connected(_click):
@@ -49,6 +50,10 @@ func _click() -> void:
 	play_sfx("sfx_click",0.035)
 
 func _scene() -> void:
+	if Engine.get_process_frames()<2:
+		# Start once the mixer has a frame to consume the first playback.
+		await get_tree().process_frame
+		await get_tree().process_frame
 	var scene: Node = get_tree().current_scene
 	if not scene:
 		return
@@ -107,7 +112,7 @@ func load_settings() -> void:
 	if cfg.load(settings_path)==OK:
 		bgm_muted = bool(cfg.get_value("audio","bgm_muted",false))
 		sfx_muted = bool(cfg.get_value("audio","sfx_muted",false))
-		bgm_volume = clampf(float(cfg.get_value("audio","bgm_volume",0.52)),0,1)
+		bgm_volume = clampf(float(cfg.get_value("audio","bgm_volume",0.7)),0,1)
 		sfx_volume = clampf(float(cfg.get_value("audio","sfx_volume",0.82)),0,1)
 	_apply()
 

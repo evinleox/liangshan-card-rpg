@@ -1,0 +1,408 @@
+{
+  "prologue": {
+    "stage": 0,
+    "phase": "prologue",
+    "title_key": "STORY_PROLOGUE",
+    "lines": [
+      {
+        "speaker_id": 0,
+        "side": "center",
+        "name_key": "STORY_NAME_1",
+        "text_key": "STORY_LINE_1",
+        "portrait_key": ""
+      },
+      {
+        "speaker_id": 0,
+        "side": "center",
+        "name_key": "STORY_NAME_1",
+        "text_key": "STORY_LINE_2",
+        "portrait_key": ""
+      },
+      {
+        "speaker_id": 1002,
+        "side": "right",
+        "name_key": "STORY_NAME_2",
+        "text_key": "STORY_LINE_3",
+        "portrait_key": "hero_1002",
+        "cue_key": "STORY_CUE_3"
+      }
+    ]
+  },
+  "pre_1": {
+    "stage": 1,
+    "phase": "pre",
+    "title_key": "STAGE_1_NAME",
+    "lines": [
+      {
+        "speaker_id": -1,
+        "side": "center",
+        "name_key": "STORY_NAME_3",
+        "text_key": "STORY_LINE_4",
+        "portrait_key": ""
+      },
+      {
+        "speaker_id": -2,
+        "side": "right",
+        "name_key": "STORY_NAME_4",
+        "text_key": "STORY_LINE_5",
+        "portrait_key": "enemy_captain"
+      },
+      {
+        "speaker_id": 1001,
+        "side": "left",
+        "name_key": "STORY_NAME_5",
+        "text_key": "STORY_LINE_6",
+        "portrait_key": "hero_1001",
+        "cue_key": "STORY_CUE_6"
+      },
+      {
+        "speaker_id": 1002,
+        "side": "left",
+        "name_key": "STORY_NAME_2",
+        "text_key": "STORY_LINE_7",
+        "portrait_key": "hero_1002",
+        "cue_key": "STORY_CUE_7"
+      },
+      {
+        "speaker_id": 1001,
+        "side": "right",
+        "name_key": "STORY_NAME_5",
+        "text_key": "STORY_LINE_8",
+        "portrait_key": "hero_1001"
+      }
+    ]
+  },
+  "post_1": {
+    "stage": 1,
+    "phase": "post",
+    "title_key": "STAGE_1_NAME",
+    "lines": [
+      {
+        "speaker_id": 1001,
+        "side": "right",
+        "name_key": "STORY_NAME_5",
+        "text_key": "STORY_LINE_9",
+        "portrait_key": "hero_1001",
+        "cue_key": "STORY_CUE_9"
+      },
+      {
+        "speaker_id": 1002,
+        "side": "left",
+        "name_key": "STORY_NAME_2",
+        "text_key": "STORY_LINE_10",
+        "portrait_key": "hero_1002",
+        "cue_key": "STORY_CUE_10"
+      },
+      {
+        "speaker_id": 1001,
+        "side": "right",
+        "name_key": "STORY_NAME_5",
+        "text_key": "STORY_LINE_11",
+        "portrait_key": "hero_1001",
+        "cue_key": "STORY_CUE_11"
+      }
+    ]
+  },
+  "pre_2": {
+    "stage": 2,
+    "phase": "pre",
+    "title_key": "STAGE_2_NAME",
+    "lines": [
+      {
+        "speaker_id": -1,
+        "side": "center",
+        "name_key": "STORY_NAME_3",
+        "text_key": "STORY_LINE_12",
+        "portrait_key": ""
+      },
+      {
+        "speaker_id": 1007,
+        "side": "left",
+        "name_key": "STORY_NAME_6",
+        "text_key": "STORY_LINE_13",
+        "portrait_key": "hero_1007",
+        "cue_key": "STORY_CUE_13"
+      },
+      {
+        "speaker_id": -3,
+        "side": "right",
+        "name_key": "STORY_NAME_7",
+        "text_key": "STORY_LINE_14",
+        "portrait_key": "enemy_archer"
+      },
+      {
+        "speaker_id": 1002,
+        "side": "left",
+        "name_key": "STORY_NAME_2",
+        "text_key": "STORY_LINE_15",
+        "portrait_key": "hero_1002",
+        "cue_key": "STORY_CUE_15"
+      },
+      {
+        "speaker_id": 1001,
+        "side": "left",
+        "name_key": "STORY_NAME_5",
+        "text_key": "STORY_LINE_16",
+        "portrait_key": "hero_1001",
+        "cue_key": "STORY_CUE_16"
+      }
+    ]
+  },
+  "post_2": {
+    "stage": 2,
+    "phase": "post",
+    "title_key": "STAGE_2_NAME",
+    "lines": [
+      {
+        "speaker_id": 1007,
+        "side": "left",
+        "name_key": "STORY_NAME_6",
+        "text_key": "STORY_LINE_17",
+        "portrait_key": "hero_1007",
+        "cue_key": "STORY_CUE_17"
+      },
+      {
+        "speaker_id": 1001,
+        "side": "right",
+        "name_key": "STORY_NAME_5",
+        "text_key": "STORY_LINE_18",
+        "portrait_key": "hero_1001"
+      },
+      {
+        "speaker_id": 1007,
+        "side": "left",
+        "name_key": "STORY_NAME_6",
+        "text_key": "STORY_LINE_19",
+        "portrait_key": "hero_1007",
+        "cue_key": "STORY_CUE_19"
+      }
+    ]
+  },
+  "pre_3": {
+    "stage": 3,
+    "phase": "pre",
+    "title_key": "STAGE_3_NAME",
+    "lines": [
+      {
+        "speaker_id": -1,
+        "side": "center",
+        "name_key": "STORY_NAME_3",
+        "text_key": "STORY_LINE_20",
+        "portrait_key": ""
+      },
+      {
+        "speaker_id": 1008,
+        "side": "left",
+        "name_key": "STORY_NAME_8",
+        "text_key": "STORY_LINE_21",
+        "portrait_key": "hero_1008",
+        "cue_key": "STORY_CUE_21"
+      },
+      {
+        "speaker_id": -2,
+        "side": "right",
+        "name_key": "STORY_NAME_4",
+        "text_key": "STORY_LINE_22",
+        "portrait_key": "enemy_captain"
+      },
+      {
+        "speaker_id": 1008,
+        "side": "left",
+        "name_key": "STORY_NAME_8",
+        "text_key": "STORY_LINE_23",
+        "portrait_key": "hero_1008",
+        "cue_key": "STORY_CUE_23"
+      },
+      {
+        "speaker_id": 1001,
+        "side": "right",
+        "name_key": "STORY_NAME_5",
+        "text_key": "STORY_LINE_24",
+        "portrait_key": "hero_1001"
+      }
+    ]
+  },
+  "post_3": {
+    "stage": 3,
+    "phase": "post",
+    "title_key": "STAGE_3_NAME",
+    "lines": [
+      {
+        "speaker_id": 1008,
+        "side": "left",
+        "name_key": "STORY_NAME_8",
+        "text_key": "STORY_LINE_25",
+        "portrait_key": "hero_1008",
+        "cue_key": "STORY_CUE_25"
+      },
+      {
+        "speaker_id": 1007,
+        "side": "right",
+        "name_key": "STORY_NAME_6",
+        "text_key": "STORY_LINE_26",
+        "portrait_key": "hero_1007"
+      },
+      {
+        "speaker_id": 1008,
+        "side": "left",
+        "name_key": "STORY_NAME_8",
+        "text_key": "STORY_LINE_27",
+        "portrait_key": "hero_1008"
+      }
+    ]
+  },
+  "pre_4": {
+    "stage": 4,
+    "phase": "pre",
+    "title_key": "STAGE_4_NAME",
+    "lines": [
+      {
+        "speaker_id": -1,
+        "side": "center",
+        "name_key": "STORY_NAME_3",
+        "text_key": "STORY_LINE_28",
+        "portrait_key": ""
+      },
+      {
+        "speaker_id": 1008,
+        "side": "left",
+        "name_key": "STORY_NAME_8",
+        "text_key": "STORY_LINE_29",
+        "portrait_key": "hero_1008",
+        "cue_key": "STORY_CUE_29"
+      },
+      {
+        "speaker_id": 1001,
+        "side": "right",
+        "name_key": "STORY_NAME_5",
+        "text_key": "STORY_LINE_30",
+        "portrait_key": "hero_1001"
+      },
+      {
+        "speaker_id": 1005,
+        "side": "left",
+        "name_key": "STORY_NAME_9",
+        "text_key": "STORY_LINE_31",
+        "portrait_key": "hero_1005",
+        "cue_key": "STORY_CUE_31"
+      },
+      {
+        "speaker_id": 1002,
+        "side": "right",
+        "name_key": "STORY_NAME_2",
+        "text_key": "STORY_LINE_32",
+        "portrait_key": "hero_1002"
+      }
+    ]
+  },
+  "post_4": {
+    "stage": 4,
+    "phase": "post",
+    "title_key": "STAGE_4_NAME",
+    "lines": [
+      {
+        "speaker_id": 1005,
+        "side": "left",
+        "name_key": "STORY_NAME_9",
+        "text_key": "STORY_LINE_33",
+        "portrait_key": "hero_1005",
+        "cue_key": "STORY_CUE_33"
+      },
+      {
+        "speaker_id": 1001,
+        "side": "right",
+        "name_key": "STORY_NAME_5",
+        "text_key": "STORY_LINE_34",
+        "portrait_key": "hero_1001",
+        "cue_key": "STORY_CUE_34"
+      }
+    ]
+  },
+  "pre_5": {
+    "stage": 5,
+    "phase": "pre",
+    "title_key": "STAGE_5_NAME",
+    "lines": [
+      {
+        "speaker_id": -1,
+        "side": "center",
+        "name_key": "STORY_NAME_3",
+        "text_key": "STORY_LINE_35",
+        "portrait_key": ""
+      },
+      {
+        "speaker_id": -4,
+        "side": "right",
+        "name_key": "STORY_NAME_10",
+        "text_key": "STORY_LINE_36",
+        "portrait_key": "enemy_captain"
+      },
+      {
+        "speaker_id": 1001,
+        "side": "left",
+        "name_key": "STORY_NAME_5",
+        "text_key": "STORY_LINE_37",
+        "portrait_key": "hero_1001",
+        "cue_key": "STORY_CUE_37"
+      },
+      {
+        "speaker_id": 1002,
+        "side": "left",
+        "name_key": "STORY_NAME_2",
+        "text_key": "STORY_LINE_38",
+        "portrait_key": "hero_1002"
+      },
+      {
+        "speaker_id": 1007,
+        "side": "left",
+        "name_key": "STORY_NAME_6",
+        "text_key": "STORY_LINE_39",
+        "portrait_key": "hero_1007"
+      },
+      {
+        "speaker_id": 1008,
+        "side": "left",
+        "name_key": "STORY_NAME_8",
+        "text_key": "STORY_LINE_40",
+        "portrait_key": "hero_1008"
+      },
+      {
+        "speaker_id": 1005,
+        "side": "left",
+        "name_key": "STORY_NAME_9",
+        "text_key": "STORY_LINE_41",
+        "portrait_key": "hero_1005"
+      }
+    ]
+  },
+  "post_5": {
+    "stage": 5,
+    "phase": "post",
+    "title_key": "STAGE_5_NAME",
+    "lines": [
+      {
+        "speaker_id": 0,
+        "side": "center",
+        "name_key": "STORY_NAME_1",
+        "text_key": "STORY_LINE_42",
+        "portrait_key": ""
+      },
+      {
+        "speaker_id": 1001,
+        "side": "left",
+        "name_key": "STORY_NAME_5",
+        "text_key": "STORY_LINE_43",
+        "portrait_key": "hero_1001",
+        "cue_key": "STORY_CUE_43"
+      },
+      {
+        "speaker_id": 1002,
+        "side": "right",
+        "name_key": "STORY_NAME_2",
+        "text_key": "STORY_LINE_44",
+        "portrait_key": "hero_1002",
+        "cue_key": "STORY_CUE_44"
+      }
+    ]
+  }
+}

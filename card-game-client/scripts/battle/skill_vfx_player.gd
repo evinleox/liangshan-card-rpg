@@ -9,6 +9,7 @@ var key: String
 var shake: float
 var camera: Camera3D
 var cast: Node3D
+var trails: Array[Sprite3D] = []
 var sprites: Array[Sprite3D] = []
 
 func _ready() -> void:
@@ -18,7 +19,7 @@ func _refresh_art(updated: String) -> void:
 	if not cast or updated != "vfx_"+key:
 		return
 	var art: Texture2D = get_node("/root/AssetManager").get_texture(updated,"res://assets/art/vfx/%s.png" % updated)
-	for sprite: Sprite3D in sprites:
+	for sprite: Sprite3D in sprites+trails:
 		sprite.texture = art
 		sprite.pixel_size = (0.5 if art.has_meta("placeholder") else 2.5)/maxi(art.get_width(),art.get_height())
 
@@ -35,6 +36,7 @@ func clear() -> void:
 		cast = null
 	targets.clear()
 	sprites.clear()
+	trails.clear()
 
 static func art_key(cfg: Dictionary) -> String:
 	match cfg.vfx_key:
@@ -68,6 +70,10 @@ func begin(event: Dictionary, units: Dictionary, cfg: Dictionary) -> void:
 		sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		cast.add_child(sprite)
 		sprites.append(sprite)
+		if key=="slash" and template=="melee_dash":
+			var trail: Sprite3D = sprite.duplicate() as Sprite3D
+			cast.add_child(trail)
+			trails.append(trail)
 	_refresh_art("vfx_"+key)
 	update_cast(0.0)
 
@@ -88,6 +94,8 @@ func sample(clock: Director, ultimate: bool) -> void:
 			return
 		actor.position = dest
 		actor.face(targets[0].home-dest)
+	if ultimate:
+		shake = maxf(0.075,shake)
 	actor.motion("skill" if ultimate else "attack")
 	var progress: float = 0.5*inverse_lerp(clock.strike,clock.impact,now) if now<clock.impact else 0.5+0.5*inverse_lerp(clock.impact,clock.recovery,now)
 	update_cast(progress)
@@ -129,5 +137,12 @@ func update_cast(t: float) -> void:
 			"ally_aura":
 				sprite.position.y = 1.0+bloom*0.5
 				opacity = wind*fade
+		if i<trails.size():
+			var trail: Sprite3D = trails[i]
+			trail.flip_h = sprite.flip_h
+			trail.position = aim+Vector3(-sign_x*0.28,0.24,0)
+			trail.rotation.z = sign_x*0.26
+			trail.scale = Vector3.ONE*size_factor*0.88
+			trail.modulate.a = opacity*0.45
 		sprite.scale = Vector3.ONE*size_factor
 		sprite.modulate.a = opacity

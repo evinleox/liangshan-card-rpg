@@ -14,20 +14,20 @@ func painted_box(key: String,mx: int,my: int,tint: Color = Color.WHITE) -> Style
 	return style
 
 func framed(b: Button,selected: bool = false,radius: int = 24) -> StyleBoxTexture:
-	var key: String = "ui_bar_scroll"
-	var mx: int = 38
+	var key: String = "ui_silk_card"
+	var mx: int = 18
 	var my: int = 16
-	var tint: Color = Color("dfd6c6") if not selected else Color("fff2cf")
+	var tint: Color = Color("e8e2d6") if not selected else Color("fff2cf")
 	if radius==12:
 		key = "ui_bar_scroll"
 		mx = 32
 		my = 16
 		tint = Color("ffebc2") if selected else Color("969185")
 	elif radius<=10:
-		key = "ui_card_ink"
-		mx = 24
-		my = 20
-		tint = Color("ffebc4") if selected else Color("aba69a")
+		key = "ui_silk_card"
+		mx = 18
+		my = 16
+		tint = Color("ffecc4") if selected else Color("c4bfb6")
 	var normal: StyleBoxTexture = painted_box(key,mx,my,tint)
 	for mode: String in ["normal","hover","pressed","disabled","focus"]:
 		var style: StyleBoxTexture = normal

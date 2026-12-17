@@ -1,7 +1,6 @@
 extends Control
 
 signal selected(module: String)
-signal spoken(hero: Actor)
 const Actor = preload("res://scripts/lobby/street_actor.gd")
 const Board = preload("res://scripts/lobby/arena_board.gd")
 const Atmosphere = preload("res://scripts/ui/atmosphere.gd")
@@ -12,15 +11,13 @@ const NPCS: Dictionary = {
 	"Campaign":["campaign","NPC_CAMPAIGN",1006,Vector2(0.448,0.68)],
 	"CrossBoss":["cross_boss","NPC_CROSSBOSS",1009,Vector2(0.578,0.709)],
 	"Gacha":["gacha","NPC_GACHA",1004,Vector2(0.687,0.723)],
-	"ArenaNPC":["arena","NPC_ARENA",1003,Vector2(0.832,0.744)]
+	"ArenaNPC":["arena","NPC_ARENA",1003,Vector2(0.808,0.744)]
 }
-const BOARD_CENTER: Vector2 = Vector2(0.929,0.582)
 var panorama: TextureRect = TextureRect.new()
 var street: ShaderMaterial = ShaderMaterial.new()
 var board: Board = Board.new()
 var npcs: Dictionary = {}
 var plates: Dictionary = {}
-var walkers: Array[Actor] = []
 var pan: float = 1.0
 var target_pan: float = 1.0
 var zoom: float = 1.12
@@ -65,21 +62,6 @@ func _names() -> void:
 	for key: String in npcs:
 		npcs[key].nameplate(tr(NPCS[key][1]))
 
-func roster(state: Node) -> void:
-	var id: int = state.lead_hero()
-	if walkers.size()==1 and walkers[0].hero_id==id:
-		return
-	for actor: Actor in walkers:
-		remove_child(actor)
-		actor.queue_free()
-	walkers.clear()
-	if id!=0:
-		var hero: Actor = Actor.new()
-		add_child(hero)
-		hero.setup(id,Vector2(0.529,0.812))
-		walkers.append(hero)
-	_layout()
-
 # Inverse of street.gdshader on the ground plane. The horizon stays at 68%.
 func project(foot: Vector2) -> Vector2:
 	return Vector2(foot.x*stretch-pan*(stretch-1),0.68+(foot.y-0.68)*(1+(zoom-1)*0.58))*size
@@ -95,19 +77,15 @@ func _layout() -> void:
 	leaves.position.x = size.x*(0.5+(0.5-pan)*0.1)
 	leaves.scale = size/Vector2(1280,720)
 	var ratio: float = size.y/720*zoom/1.12
-	board.size = Vector2(size.x*stretch*0.115,size.y*0.137*(1+(zoom-1)*0.58))
-	board.position = project(BOARD_CENTER)-board.size/2
+	board.size = Vector2(204,92)
+	board.position = Vector2(size.x-224,size.y-274)
 	for key: String in npcs:
 		var actor: Actor = npcs[key]
 		actor.place(project(actor.foot),ratio,elapsed)
-	for hero: Actor in walkers:
-		hero.place(project(hero.foot),ratio,elapsed)
 
 func _process(delta: float) -> void:
 	elapsed += delta
 	pan = lerpf(pan,target_pan,1-exp(-delta*15))
-	for hero: Actor in walkers:
-		hero.advance(delta)
 	_layout()
 
 func pick(point: Vector2) -> Node:
@@ -118,7 +96,7 @@ func pick(point: Vector2) -> Node:
 		if npc.plate.get_rect().has_point(npc.to_local(point)):
 			return npc
 	var hit: Actor
-	for actor: Actor in walkers + npcs.values():
+	for actor: Actor in npcs.values():
 		if actor.contains(point) and (not hit or actor.z_index>=hit.z_index):
 			hit = actor
 	return hit
@@ -126,12 +104,9 @@ func pick(point: Vector2) -> Node:
 func _tap(point: Vector2) -> void:
 	var hit: Node = pick(point)
 	if hit==board:
-		selected.emit("arena")
+		selected.emit("board")
 	elif hit is Actor:
-		if hit.module.is_empty():
-			spoken.emit(hit)
-		else:
-			selected.emit(hit.module)
+		selected.emit(hit.module)
 
 func handle_input(event: InputEvent) -> void:
 	if event.device==InputEvent.DEVICE_ID_EMULATION:

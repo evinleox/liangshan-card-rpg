@@ -11,6 +11,10 @@ var picked: int = -1
 var formation_open: bool = false
 var slots: Array[Button] = []
 
+const Fonts = preload("res://scripts/ui/ink_theme.gd")
+const Formation = preload("res://scripts/modules/hero/formation_stage.gd")
+var field: Formation
+var directory: ScrollContainer
 var roster: Array[Button] = []
 var skills: Array[Panel] = []
 var upgrades: Array[Button] = []
@@ -43,10 +47,9 @@ func build() -> void:
 	framed(button(page,tr("TXT_TOWN_ALT"),21,17,121,50,go.bind(LOBBY)))
 	for i: int in 2:
 		var x: int = 903+181*i
-		var nav: Button = button(page,tr("F16_BAG" if i==0 else "UI_FORMATION"),x,17,170,50,_bag if i==0 else _formation)
+		var nav: Button = button(page,tr("F16_BAG" if i==0 else "UI_FORMATION"),x,17,170,50,_bag if i==0 else _formation,false,21)
 		framed(nav)
-		icon(nav,"icon_mod_shop" if i==0 else "icon_mod_hero","ui","",9,5,40,40)
-		nav.add_theme_constant_override("h_separation",4)
+		nav.add_theme_font_override("font",Fonts.brush_font())
 	icon(page,"icon_gold","ui","",159,20,44,44)
 	label(page,str(state.player.gold),205,18,116,48,19,PAPER,true)
 	icon(page,"icon_diamond","ui","",734,20,44,44)
@@ -70,13 +73,15 @@ func build() -> void:
 	var nameplate: Label = label(center,"%s  ·  %s" % [tr("HERO_%d_TITLE" % id),tr("HERO_%d_NAME" % id)],78,10,467,58,40,PAPER)
 	nameplate.add_theme_font_override("font",preload("res://scripts/ui/ink_theme.gd").brush_font())
 	nameplate.add_theme_constant_override("outline_size",5)
-	label(center,"%s     %s     %s" % [lang.content(spec.role),h.rarity,"★".repeat(h.star)+"☆".repeat(5-h.star)],96,66,430,34,19,Color("ffce72"))
 	haze(center,Rect2(148,465,327,65),Color("060b10ed"))
 	portrait = Portrait.new()
 	portrait.position = Vector2(94,57)
 	portrait.size = Vector2(435,441)
 	center.add_child(portrait)
 	portrait.setup(id)
+	_badge(center,lang.content(spec.role),"SSR",117,66,132)
+	_badge(center,h.rarity,h.rarity,255,66,92)
+	label(center,"★".repeat(h.star)+"☆".repeat(5-h.star),352,66,147,36,20,Color("ffce72"))
 	for slot: int in 10:
 		_slot(center,slot,owned)
 	var plate: TextureRect = TextureRect.new()
@@ -89,8 +94,8 @@ func build() -> void:
 	pwr.add_theme_font_override("font",preload("res://scripts/ui/ink_theme.gd").brush_font())
 	var i: int = 0
 	for stat: String in Data.STATS:
-		var cell: Label = label(center,tr(Data.STATS[stat])+"  "+str(int(h.attr[stat])),6+154*i,577,145,41,17,PAPER)
-		cell.add_theme_stylebox_override("normal",painted_box("ui_bar_scroll",26,12,Color("cbc2b0")))
+		var cell: Label = label(center,tr(Data.STATS[stat])+"  "+str(int(h.attr[stat])),6+154*i,577,145,42,17,PAPER)
+		cell.add_theme_stylebox_override("normal",painted_box("ui_ink_ribbon",18,8,Color("f0eadc")))
 		cell.add_theme_constant_override("outline_size",3)
 		i += 1
 	if owned:
@@ -99,34 +104,59 @@ func build() -> void:
 		var amount: int = state.fragments(int(spec.fragment_id))
 		button(center,tr("TXT_RECRUIT_D_OF_D") % [amount,spec.need_fragments],155,639,314,56,_synthesize,true)
 	_skills(h,owned)
-	if formation_open:
+	if state.open_bag:
+		state.open_bag = false
+		_bag()
+	elif formation_open:
 		_formation()
+
+func _badge(parent: Control,caption: String,tier: String,x: int,y: int,w: int) -> void:
+	var tint: Color = {"SSR":Color("ffda83"),"SR":Color("e1b0ff"),"R":Color("e9a47a")}[tier]
+	var compact: bool = w <= 96
+	var tag: Label = label(parent,caption,x,y,52 if compact else w,46 if compact else 38,20,tint)
+	tag.add_theme_font_override("font",Fonts.brush_font())
+	if compact:
+		tag.add_theme_stylebox_override("normal",painted_box("ui_jade_tag",8,8,tint.lerp(Color.WHITE,0.35)))
+	else:
+		tag.add_theme_stylebox_override("normal",painted_box("ui_ink_ribbon",16,6,Color("f2ead8")))
+	tag.add_theme_constant_override("outline_size",3)
+	tag.add_theme_font_size_override("font_size",_fit(caption,(40 if compact else w-24),20))
 
 func _roster() -> void:
 	label(page,tr("F16_ROSTER")+"   %d / %d" % [state.heroes.size(),Data.HEROES.data.size()],13,77,235,38,20,PAPER)
+	var offset: int = directory.scroll_vertical if is_instance_valid(directory) else 0
+	directory = ScrollContainer.new()
+	directory.position = Vector2(12,120)
+	directory.size = Vector2(250,580)
+	directory.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	page.add_child(directory)
+	var column: VBoxContainer = VBoxContainer.new()
+	column.add_theme_constant_override("separation",6)
+	directory.add_child(column)
+	directory.set_deferred("scroll_vertical",offset)
 	for i: int in Data.HEROES.data.size():
 		var spec: Dictionary = Data.HEROES.data[i]
 		var id: int = int(spec.id)
 		var h: Dictionary = state.hero(id)
 		var tier: String = h.get("rarity",spec.rarity)
-		var b: Button = button(page,"",18+(i%2)*119,124+floori(i/2.0)*116,109,108,_select.bind(id))
+		var b: Button = button(column,"",0,0,231,109,_select.bind(id))
+		b.custom_minimum_size = b.size
 		roster.append(b)
 		var style: StyleBoxTexture = framed(b,id==state.selected,9)
-		_bust(b,id,Vector2(18,3),73,h.is_empty())
-		var badge: Label = label(b,tier,2,3,32,20,13,Color.WHITE)
-		var tone: Color = Color({"SSR":"ae7623","SR":"794799","R":"925132"}[tier])
-		badge.add_theme_stylebox_override("normal",box(tone,tone.lightened(0.33)))
-		label(b,tr("HERO_%d_NAME" % id),3,71,103,22,16,PAPER)
+		_bust(b,id,Vector2(10,11),86,h.is_empty())
+		_badge(b,tier,tier,111,10,98)
+		var title: Label = label(b,tr("HERO_%d_NAME" % id),96,46,126,30,24,PAPER)
+		title.add_theme_font_override("font",Fonts.brush_font())
 		if h.is_empty():
 			var held: int = state.fragments(int(spec.fragment_id))
-			progress(b,11,97,87,held,int(spec.need_fragments))
-			label(b,"%d/%d" % [held,spec.need_fragments],52,50,51,20,13).add_theme_constant_override("outline_size",4)
+			progress(b,106,91,104,held,int(spec.need_fragments))
+			label(b,"%d/%d" % [held,spec.need_fragments],104,74,110,18,14).add_theme_constant_override("outline_size",4)
 			if held>=spec.need_fragments:
 				var gleam: Tween = b.create_tween().set_loops()
 				gleam.tween_property(style,"modulate_color",Color("fff1be"),0.8)
 				gleam.tween_property(style,"modulate_color",Color("c8b99e"),0.8)
 		else:
-			label(b,"★".repeat(h.star),0,89,109,18,14,GOLD)
+			label(b,"★".repeat(h.star),99,77,119,20,16,GOLD)
 
 func _select(id: int) -> void:
 	if busy:
@@ -168,7 +198,15 @@ func _sets(parent: Control) -> void:
 		var spec: Dictionary = Data.find(Data.SETS.data,sid)
 		tags.append("%s  %d/%d" % [tr("SET_%d_NAME" % sid),counts[sid],spec.bonuses.back().pieces])
 	var text: String = "     ·     ".join(tags) if tags else tr("TXT_EQUIP_3_OR_6_PIECES_OF_A_SET_FOR_BONUSES")
-	framed(button(parent,text+"   ▸",44,642,535,50,_set_details))
+	var set_btn: Button = button(parent,text+"   ▸",44,640,535,52,_set_details)
+	var rib: StyleBoxTexture = painted_box("ui_ink_ribbon",28,8,Color("f2ead8"))
+	for mode: String in ["normal","hover","pressed","focus","disabled"]:
+		var st: StyleBoxTexture = rib.duplicate() as StyleBoxTexture
+		if mode=="hover": st.modulate_color = Color("fff6df")
+		elif mode=="pressed": st.modulate_color = Color("d0c6b2")
+		set_btn.add_theme_stylebox_override(mode,st)
+	set_btn.add_theme_color_override("font_color",PAPER)
+	set_btn.add_theme_constant_override("outline_size",3)
 
 func _set_details() -> void:
 	var p: Panel = dialog(tr("TXT_GEAR_SETS"),670,545)
@@ -196,10 +234,10 @@ func _skills(h: Dictionary,owned: bool) -> void:
 		var skill: Dictionary = Data.find(Data.SKILLS.data,state.selected*10+i+1)
 		var ult: bool = i==3
 		var card: Panel = panel(side,14,50+i*102,335,94)
-		card.add_theme_stylebox_override("panel",painted_box("ui_card_crimson" if ult else "ui_card_ink",26,22,Color("f2e0c8" if ult else "ded6c8")))
+		card.add_theme_stylebox_override("panel",painted_box("ui_silk_card",18,16,Color("f5dfa8") if ult else Color("d8d4ca")))
 		skills.append(card)
-		var stamp: Label = label(card,tr("F16_SEAL") if ult else "0"+str(i+1),12,12,44,44,17,PAPER)
-		stamp.add_theme_stylebox_override("normal",painted_box("ui_card_crimson" if ult else "ui_card_ink",10,10,Color("ffccb8" if ult else "d6ccb8")))
+		var stamp: Label = label(card,tr("F16_SEAL") if ult else "0"+str(i+1),10,12,48,48,17,Color("ffdf96") if ult else PAPER)
+		stamp.add_theme_stylebox_override("normal",painted_box("ui_jade_tag",10,10,Color("d86e56") if ult else Color("c8dcd2")))
 		label(card,tr("SKILL_%d" % skill.id),66,4,265,35,20,PAPER,true)
 		var lines: PackedStringArray = Data.skill_text(skill,h).split("\n")
 		for j: int in lines.size():
@@ -298,23 +336,60 @@ func _switch(kind: int) -> void:
 	_formation()
 
 func _draw_formation() -> void:
-	var p: Panel = dialog(tr("UI_FORMATION"),846,610,_close_formation)
+	var scroll_x: int = field.bench.scroll_horizontal if is_instance_valid(field) else 0
+	close_modal()
+	modal = Control.new()
+	overlay.add_child(modal)
+	modal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var backdrop: Icon = Icon.new()
+	modal.add_child(backdrop)
+	backdrop.bind("battle_arena_stage_25d","res://assets/art/env/battle_arena_stage_25d.jpg","")
+	backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	field = Formation.new()
+	modal.add_child(field)
+	field.size = Vector2(1280,720)
+	field.set_anchors_and_offsets_preset(Control.PRESET_CENTER,Control.PRESET_MODE_KEEP_SIZE)
+	field.placed.connect(_place)
+	field.slot_pressed.connect(_pick)
+	field.card_pressed.connect(_quick)
+	var total: int = 0
+	for id: int in draft:
+		total += state.hero(id).get("power",0)
+	framed(button(field,"‹ "+tr("CITY_HERO"),20,16,140,57,_close_formation))
 	for i: int in 2:
-		button(p,[tr("TXT_CAMPAIGN_ALT"),tr("TXT_ARENA_DEFENSE")][i],180+i*193,12,180,49,_switch.bind(i+1),state.formation_type==i+1)
-	label(p,tr("TXT_SELECT_A_SLOT_TO_SWAP_POSITIONS_OR_CHOOSE_A_RESERVE_BELOW"),0,77,846,36,18,MUTED)
-	for i: int in 5:
-		var x: int = 218+211*i if i < 2 else 112+(i-2)*211
-		button(p,"%d  ·  %s\n%s" % [i+1,tr("TXT_FRONT") if i<2 else tr("TXT_BACK"),lang.content(Data.hero(draft[i]).get("name",tr("TXT_EMPTY")))],x,126 if i<2 else 222,195,82,_pick.bind(i),picked==i)
-	for i: int in state.heroes.size():
-		var id: int = state.heroes[i].hero_id
-		var b: Button = button(p,tr("HERO_%d_NAME" % id)+("  ✓" if id in draft else ""),26+i%5*160,337+floori(i/5.0)*62,151,52,_assign.bind(id))
-		if id not in draft:
-			b.modulate = Color("abdbff")
-	button(p,tr("TXT_REMOVE"),133,514,150,57,_assign.bind(0))
-	button(p,tr("TXT_RESET"),306,514,150,57,_formation)
-	button(p,tr("TXT_SAVE_FORMATION"),480,514,226,57,_save,true)
+		var active: bool = state.formation_type==i+1
+		var tab: Button = button(field,tr("F19_PVE" if i==0 else "F19_PVP"),174+i*175,16,168,57,_switch.bind(i+1),active,21,active)
+		if not active:
+			framed(tab)
+		tab.add_theme_font_override("font",Fonts.brush_font())
+	var power: Label = label(field,tr("TXT_POWER_D") % total,536,9,325,72,29,PAPER)
+	power.add_theme_stylebox_override("normal",painted_box("ui_bar_scroll",45,22))
+	power.add_theme_font_override("font",Fonts.brush_font())
+	framed(button(field,tr("TXT_RESET"),897,16,128,57,_formation))
+	button(field,tr("TXT_SAVE_FORMATION"),1037,12,220,65,_save,true,24).add_theme_font_override("font",Fonts.brush_font())
+	var tip: Label = label(field,tr("F19_TIP"),360,85,560,36,19,PAPER)
+	tip.add_theme_constant_override("outline_size",5)
+	field.render(self,draft,picked,scroll_x)
+
+func _place(index: int,id: int) -> void:
+	picked = index
+	_assign(id)
+
+func _quick(id: int) -> void:
+	if picked>=0:
+		_assign(id)
+	elif draft.has(id):
+		_place(draft.find(id),0)
+	elif draft.has(0):
+		_place(draft.find(0),id)
+	else:
+		notice(tr("TXT_SELECT_A_SLOT_FIRST"))
 
 func _pick(index: int) -> void:
+	if picked==index:
+		_assign(0)
+		return
 	if picked < 0:
 		picked = index
 	else:

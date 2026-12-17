@@ -1,5 +1,6 @@
 extends SceneTree
 
+const Campaign = preload("res://scripts/modules/campaign/campaign_panel.gd")
 const Codec = preload("res://scripts/net/codec.gd")
 const PB = preload("res://scripts/net/pb_messages.gd")
 const Net = preload("res://scripts/autoload/net_client.gd")
@@ -22,6 +23,7 @@ func _check(condition: bool, label: String) -> void:
 func _run() -> void:
 	# Use the landscape design viewport even on the 64x64 headless display.
 	root.size = Vector2i(1280,720)
+	Campaign.progress_path = "user://test_ch1_%d.cfg" % Time.get_ticks_usec()
 	net = root.get_node("NetClient")
 	state = root.get_node("GameState")
 	await preload("res://tests/f8.gd").new().run(self,_check)
@@ -40,15 +42,19 @@ func _run() -> void:
 	await preload("res://tests/f16.gd").new().run(self,_check)
 	await preload("res://tests/f17.gd").new().run(self,_check)
 	await preload("res://tests/f18.gd").new().run(self,_check,_press)
+	await preload("res://tests/f19.gd").new().run(self,_check)
 	await _f3()
 	await preload("res://tests/f7.gd").new().run(self,_check)
 	await preload("res://tests/f9.gd").new().run(self,_check)
 	await preload("res://tests/f10.gd").new().run(self,_check)
+	await preload("res://tests/f20.gd").new().run(self,_check)
 	await preload("res://tests/f4.gd").new().run(self,_check,_press)
+	if FileAccess.file_exists(Campaign.progress_path):
+		DirAccess.remove_absolute(Campaign.progress_path)
 	root.get_node("AudioManager").stop_all()
 	# Give the audio mixer time to release pending playback handles.
 	await create_timer(0.15).timeout
-	print("F1 + F2 + F3 + F4 + F5 + F6 + F7 + F8 + F9 + F10 + F11 + F12 + F13 + F15 + F16 + F17 + F18: %d checks, %d failures" % [checks, failures])
+	print("F1 + F2 + F3 + F4 + F5 + F6 + F7 + F8 + F9 + F10 + F11 + F12 + F13 + F15 + F16 + F17 + F18 + F19 + F20: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
 func _codec() -> void:
@@ -422,7 +428,7 @@ func _f3() -> void:
 	ui.go(LobbyPage.LOBBY)
 	await _settle()
 	lobby = current_scene as LobbyPage
-	_check(lobby.town.walkers.size()==1 and lobby.town.walkers[0].hero_id==1007,"saved attack leader on return from defense editor")
+	_check(state.lead_hero()==1007,"saved attack leader on return from defense editor")
 	lobby.leave()
 	await _settle()
 	_check(current_scene is LoginPage and state.player.is_empty(),"logout")
