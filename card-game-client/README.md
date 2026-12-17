@@ -151,13 +151,16 @@ F5 运行登录页。离线「新手启程」从鲁智深和水磨禅杖开始�
 - 登录页选择二区，输入账号和密码。真实模式使用服务器返回的玩家、英雄与装备数据。模块灰态来自 `assets/configs/modules.json`，服务器返回禁用错误时仍会提示。七个入口均可直接进入相应面板。
 - `assets/configs/` 中的 heroes、skills、equips、sets、growth、rarities、modules 是后端同名表的快照，配置变更时需同步。
 
-## F2 离线战场
+## F11 骨骼战场与必杀特写
 
 在主城右上角菜单点击「观战」，或打开 `res://scenes/battle/battle_25d.tscn` 按 F6。默认播放梁山五将迎战九名守寨军的四回合战报。右下角可切换 1× / 2× 或跳过战斗。结算后可重播。无需网络、插件或 Go 服务。
 
 - `scripts/battle/demo_report.gd` 内置由 Go 的 `pkg/battle.Run` 生成的战报（种子 2），连同示例奖励封装为 Protobuf `PveChallengeResp`。回合分母 20 为后端上限。
 - `Battle25D` 场景入树后可调用 `play_response(data)`，传入解码后的响应，含 `report` 以及可选的 `rewards`。正数槽位表示我方，负数表示敌方。播放和跳过都顺序应用日志，直接读取 hp_after、rage_after 和战报结算字段。
-- `assets/configs/skill_vfx.json` 包含十位好汉的四十项演出配置。立绘与首领通过 AssetManager 更新。头像下方的色块区分定位，蓝红光环区分阵营，状态标签显示晕、毒、↑。
+- `assets/configs/skill_vfx.json` 包含十位好汉的四十项演出配置。立绘与首领通过 AssetManager 更新。血条左侧色块区分定位，蓝红光环区分阵营，状态标签显示晕、毒、↑。
+
+- 战斗单位加载 `assets/models/heroes/` 下的 GLB，缺少模型时回退到透明立绘。近战跑步接敌和回位，远程原地施法。阵亡后保持倒地姿态。
+- 普技名随战报轮换。必杀特写使用本地化技能名和可热更的立绘，持续 0.85 秒，2× 时约 0.43 秒。特写期间可以切换倍速或跳过。
 
 ## 验证
 

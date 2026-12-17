@@ -24,8 +24,7 @@ func _refresh_art(updated: String) -> void:
 
 func clear() -> void:
 	if actor != null:
-		actor.position = actor.home
-		actor.body.scale = Vector3.ONE
+		actor.reset_pose()
 	actor = null
 	if camera != null:
 		camera.h_offset = 0
@@ -72,6 +71,27 @@ func begin(event: Dictionary, units: Dictionary, cfg: Dictionary) -> void:
 	_refresh_art("vfx_"+key)
 	update_cast(0.0)
 
+func sample(clock: Director, ultimate: bool) -> void:
+	if not actor:
+		return
+	var now: float = clock.elapsed
+	if clock.dash>0 and not targets.is_empty():
+		var dest: Vector3 = targets[0].home+Vector3.RIGHT*signf(actor.home.x)*1.05
+		var back: bool = now>=clock.recovery
+		var path: Vector3 = dest-actor.home
+		if back or now<clock.strike:
+			var t: float = (now-(clock.recovery if back else clock.intro))/clock.dash
+			actor.face(-path if back else path)
+			actor.motion("run")
+			actor.position = actor.home.lerp(dest,1.0-t if back else t)
+			update_cast(1 if back else 0)
+			return
+		actor.position = dest
+		actor.face(targets[0].home-dest)
+	actor.motion("skill" if ultimate else "attack")
+	var progress: float = 0.5*inverse_lerp(clock.strike,clock.impact,now) if now<clock.impact else 0.5+0.5*inverse_lerp(clock.impact,clock.recovery,now)
+	update_cast(progress)
+
 func update_cast(t: float) -> void:
 	if actor == null or targets.is_empty():
 		return
@@ -79,11 +99,6 @@ func update_cast(t: float) -> void:
 	var hit: float = clampf((t - 0.5) / 0.42, 0, 1)
 	var source: Vector3 = actor.home + Vector3.UP * 0.86
 	var sign_x: float = -signf(source.x)
-	actor.body.scale = Vector3.ONE * (1 + sin(t * PI) * 0.12)
-	if template == "melee_dash":
-		var dest: Vector3 = targets[0].home - Vector3.RIGHT * sign_x * 0.96
-		var travel: float = ease(wind, 2.2) - smoothstep(0.63,0.96,t)
-		actor.position = actor.home.lerp(dest, travel) + Vector3.UP * 0.52 * sin(travel * PI)
 	if hit > 0.0:
 		var force: float = shake * maxf(0,1-hit*2)
 		camera.h_offset = force * sin(hit * 51)

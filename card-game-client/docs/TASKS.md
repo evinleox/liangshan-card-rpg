@@ -229,3 +229,30 @@
    - 验证主城中玩家自有漫步武将数量严格等于 `1`，且其 `hero_id` 等于阵容 1 号位（更改 1 号位后自动切换）；
    - 验证武将节点子树中不存在任何黄色粒子（`CPUParticles2D` / `GPUParticles2D` 数量为 0）；
    - 验证 `HeroRig2D` 包含真实的 `Skeleton2D`（≥ 8 根 `Bone2D`）、带权重的细分 `Polygon2D` 蒙皮网格、以及 `AnimationPlayer` 的 `idle` / `walk` / `flourish` 三套动画均可正常播放且驱动骨骼旋转/位移变化。
+
+
+---
+
+## F11（3D 骨骼战斗与必杀技特写切屏）：真 3D 骨骼动作 + 必杀技全屏立绘与艺术字技能名
+
+### 目标交付物
+美术/技术美术已使用 Blender 5.2 生成全部 12 个带真实 `Skeleton3D` 与 6 套骨骼动画（`idle` / `run` / `attack` / `skill` / `hit` / `die`）的 `.glb` 模型并归档至 `res://assets/models/heroes/`（`hero_1001.glb` ~ `hero_1010.glb`, `enemy_soldier.glb`, `boss_cross_1.glb`）。本里程碑将 `Battle25D` 战斗演出全面升级为 **真 3D 骨骼战斗 + 必杀技全屏特写切屏**：
+1. **3D 骨骼战斗单位（升级 `scripts/battle/battle_unit_3d.gd`）**：
+   - 将战场单位从 2D `Sprite3D` 升级为加载对应 3D 骨骼模型（我方加载 `hero_<id>.glb` 朝向 `+X` 敌阵，敌方普通怪加载 `enemy_soldier.glb` 朝向 `-X`，跨服 BOSS 加载 `boss_cross_1.glb` 朝向 `-X`；保留无模型时安全回退）。
+   - 接入模型自带的 `AnimationPlayer`（设置 `playback_default_blend_time = 0.15` 并随战斗 `1x / 2x` 倍速同步调节 `speed_scale`）：
+     - 待机循环播放 `idle`；
+     - 近战冲锋移动时播放 `run`（彻底告别僵硬平移碰一下！）→ 到达目标前播放真实挥砍骨骼动画 `attack`（大招播放 `skill`）→ 命中点触发受击特效与飘字 → 回位播放 `run` 并切回 `idle`；
+     - 远程/全屏技能原地播放 `attack` 或 `skill` 骨骼动作并同步发射弹道/天降 VFX；
+     - 受击单位播放 `hit` 后仰受击骨骼动画；
+     - 死亡单位播放 `die` 倒地骨骼动画（播完停留倒地姿态并轻微淡暗）。
+2. **必杀技全屏立绘特写切屏 + 艺术字技能名（`scripts/battle/skill_cutin.gd`）**：
+   - 当任意单位释放 **终极技能（`ULTIMATE`）** 时，在 3D 骨骼动作释放前，于屏幕中央弹出极具冲击力的**必杀技特写切屏层（`CanvasLayer`）**：
+     - 暗色水墨斜切速度线背景横贯屏幕中央 + 金红流光边框；
+     - 施法者高清国风 2D 透明立绘（`AssetManager.get_texture("hero_%d")` 或 `boss_cross_1`）从侧翼猛然冲入屏幕中央，配合爆发缩放（怒吼特写冲击感）+ 轻微震屏；
+     - 立绘正下方/斜跨位置弹出**超大号国风艺术字技能名**（粗墨描边 + 鎏金高光 + 朱红投影 + 重击砸入弹跳动效，如「**倒拔垂杨**」「**风雪山神破**」「**五雷天心法**」「**替天行道**」，自动走三语 `I18n` 翻译！）；
+     - 切屏持续约 `0.85s`（`2x` 倍速下自动缩短至 `0.45s`，点击「跳过战斗」立即关闭不卡顿），随后立刻衔接 3D 骨骼大招 `skill` 与全屏特效！
+   - 普通技能（`NORMAL`）释放时，在屏幕上方/施法者头顶弹出紧凑优雅的**国风小技能名飘条**（不打断节奏），让玩家清晰看到 3 普技轮换的每一个招式名！
+3. **无头测试（`tests/f11.gd` 接入 `tests/run_tests.gd`）**：
+   - 校验全部 12 个 `.glb` 均可加载且包含 `Skeleton3D` 与 `idle/run/attack/skill/hit/die` 全部 6 套动画；
+   - 校验 `BattleUnit3D` 在攻击/受击/死亡/大招事件中正确切换到对应 3D 骨骼动画；
+   - 校验释放 `ULTIMATE` 时触发 `SkillCutin` 显示施法者立绘与正确本地化技能名，且跳过战斗时立即清理特写层。

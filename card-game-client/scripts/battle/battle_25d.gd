@@ -3,6 +3,8 @@ extends Node3D
 const Director = preload("res://scripts/battle/battle_director.gd")
 const Unit = preload("res://scripts/battle/battle_unit_3d.gd")
 const VFX = preload("res://scripts/battle/skill_vfx_player.gd")
+const Cutin = preload("res://scripts/battle/skill_cutin.gd")
+var cutin: Cutin
 const HUD = preload("res://scripts/battle/battle_hud.gd")
 const Demo = preload("res://scripts/battle/demo_report.gd")
 const CONFIG = preload("res://assets/configs/skill_vfx.json")
@@ -23,10 +25,15 @@ func _ready() -> void:
 	add_child(vfx)
 	vfx.camera = $Camera3D
 	var layer: CanvasLayer = CanvasLayer.new()
+	cutin = Cutin.new()
+	add_child(cutin)
+	layer.layer = 2
 	add_child(layer)
 	layer.add_child(hud)
 	hud.setup(director,font)
 	hud.replay.connect(_replay)
+	director.speed_changed.connect(_speed)
+	director.stepped.connect(_step)
 	director.started.connect(_start)
 	director.applied.connect(_apply)
 	director.ended.connect(_end)
@@ -49,7 +56,7 @@ func _art_key(id: int,slot: int) -> String:
 	if slot<0:
 		if hud.boss_mode or id==9001:
 			return "boss_cross_1"
-		if hud.return_path.contains("/campaign/"):
+		if hud.return_path.is_empty() or hud.return_path.contains("/campaign/"):
 			if id in [1003,1010]:
 				return "enemy_captain"
 			return "enemy_archer" if id in [1001,1004,1005,1008] else "enemy_shield"
@@ -60,6 +67,8 @@ func _texture(key: String) -> Texture2D:
 	return assets.get_texture(key,"res://assets/art/%s/%s.png" % [folder,key])
 
 func _update_art(key: String) -> void:
+	if cutin.visible and key==cutin.key:
+		cutin.portrait.texture = _texture(key)
 	for slot: int in units:
 		if _art_key(director.units[slot].hero,slot)==key:
 			units[slot].update_art(_texture(key))
@@ -81,6 +90,9 @@ func _translate() -> void:
 	if active in units and not director.done:
 		hud.caster = units[active].title
 		hud.skill = _skill(director.events[director.index])
+		if cutin.visible:
+			cutin.title.text = hud.skill
+			cutin._layout()
 	hud.queue_redraw()
 
 func _skill(event: Dictionary) -> String:
@@ -103,7 +115,9 @@ func _replay() -> void:
 		var data: Dictionary = director.units[id]
 		var unit: Unit = Unit.new()
 		add_child(unit)
-		unit.setup(id,data,font,_texture(_art_key(data.hero,id)))
+		var key: String = _art_key(data.hero,id)
+		var model: String = "enemy_soldier" if key.begins_with("enemy_") else key
+		unit.setup(id,data,font,_texture(key),model)
 		units[id] = unit
 		_name_unit(id)
 	hud.reset()
@@ -119,7 +133,21 @@ func _start(event: Dictionary) -> void:
 	hud.queue_redraw()
 	if event.kind == "SKIP_STUNNED":
 		_float(units[active],tr("TXT_STUN"),Color("ffca63"),0)
-	vfx.begin(event,units,cfg)
+	if event.kind in ["NORMAL","ULTIMATE"]:
+		var id: int = director.units[active].hero
+		var key: String = "boss_cross_1" if _art_key(id,active)=="boss_cross_1" else "hero_%d" % id
+		cutin.begin(hud.skill,key if hud.ultimate else "",_texture(key) if hud.ultimate else null,active>0)
+		if not hud.ultimate:
+			_release(event)
+
+func _release(event: Dictionary) -> void:
+	vfx.begin(event,units,CONFIG.data.get(str(event.skill_id),{}))
+	vfx.sample(director,hud.ultimate)
+
+func _speed(value: float) -> void:
+	for unit: Unit in units.values():
+		if unit.player:
+			unit.player.speed_scale = value
 
 func _apply(effect: Dictionary, instant: bool) -> void:
 	if instant:
@@ -129,6 +157,7 @@ func _apply(effect: Dictionary, instant: bool) -> void:
 	unit.sync(director.units[id])
 	match effect.kind:
 		"DAMAGE", "CRIT":
+			unit.motion("hit")
 			unit.flash = 0.14
 			var crit: bool = effect.kind == "CRIT"
 			var shade: Color = Color("ffa06b") if id > 0 else Color("fff3d2")
@@ -156,6 +185,7 @@ func _float(unit: Unit, text: String, tint: Color, offset: float) -> void:
 
 func _end() -> void:
 	active = 0
+	cutin.clear()
 	vfx.clear()
 
 func _clear_floats() -> void:
@@ -168,13 +198,21 @@ func _finish() -> void:
 	_clear_floats()
 	for id: int in units:
 		units[id].sync(director.units[id])
-		units[id].tick(1.0,false)
+		if director.skipped:
+			units[id].settle()
+		else:
+			units[id].tick(0,false)
 	hud.settle()
 
 func _process(delta: float) -> void:
-	if director.done:
-		return
-	var dt: float = delta * director.speed
+	if not director.done:
+		director.advance(delta)
+	else:
+		for unit: Unit in units.values():
+			if unit.fall>=0 and unit.fall<1:
+				unit.tick(delta*director.speed,false)
+
+func _step(dt: float) -> void:
 	for i: int in range(floats.size()-1,-1,-1):
 		var label: Label3D = floats[i]
 		label.position.y += dt*0.95
@@ -184,6 +222,9 @@ func _process(delta: float) -> void:
 			floats.remove_at(i)
 	for id: int in units:
 		units[id].tick(dt,id == active)
-	director.advance(delta)
-	if not director.done:
-		vfx.update_cast(director.elapsed/director.duration)
+	if cutin.visible:
+		cutin.sample(director.elapsed/(director.intro if hud.ultimate else 0.83))
+		if hud.ultimate and not cutin.visible:
+			_release(director.events[director.index])
+	if vfx.actor:
+		vfx.sample(director,hud.ultimate)

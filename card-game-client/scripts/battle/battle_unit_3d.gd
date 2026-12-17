@@ -16,7 +16,13 @@ const HEROES: Dictionary = {
 const ICONS: Dictionary = {"STUN":"TXT_STUN_ALT", "POISON":"TXT_POISON_ALT", "ATK_UP":"↑"}
 var home: Vector3
 var title: String
+const CLIPS: Array[String] = ["idle","run","attack","skill","hit","die"]
+var model: Node3D
+var player: AnimationPlayer
+var skeleton: Skeleton3D
 var body: Sprite3D
+var facing: float
+var paints: Dictionary[StandardMaterial3D,Color] = {}
 var halo: MeshInstance3D
 var nametag: Label3D
 var status: Label3D
@@ -26,7 +32,73 @@ var role: Color
 var fall: float = -1.0
 var flash: float = 0.0
 
+func _load_model(key: String) -> bool:
+	var path: String = "res://assets/models/heroes/%s.glb" % key
+	if not ResourceLoader.exists(path):
+		return false
+	var scene: PackedScene = load(path) as PackedScene
+	if not scene:
+		return false
+	var node: Node3D = scene.instantiate() as Node3D
+	var players: Array[Node] = node.find_children("*","AnimationPlayer",true,false)
+	var rigs: Array[Node] = node.find_children("*","Skeleton3D",true,false)
+	if players.is_empty() or rigs.is_empty():
+		node.free()
+		return false
+	var anim: AnimationPlayer = players[0] as AnimationPlayer
+	for clip: String in CLIPS:
+		if not anim.has_animation(clip):
+			node.free()
+			return false
+	model = node
+	player = anim
+	skeleton = rigs[0] as Skeleton3D
+	model.scale = Vector3.ONE*(0.84 if key=="boss_cross_1" else 0.68)
+	add_child(model)
+	face(Vector3.RIGHT*facing)
+	# Each unit owns its flash and death tint, including repeated soldier instances.
+	var copies: Dictionary = {}
+	for part: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
+		for i: int in part.mesh.get_surface_count():
+			var source: StandardMaterial3D = part.get_active_material(i) as StandardMaterial3D
+			if source:
+				if not copies.has(source):
+					var local: StandardMaterial3D = source.duplicate() as StandardMaterial3D
+					copies[source] = local
+					paints[local] = local.albedo_color
+				part.set_surface_override_material(i,copies[source])
+	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	player.playback_default_blend_time = 0.15
+	for clip: String in CLIPS:
+		player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR if clip in ["idle","run"] else Animation.LOOP_NONE
+	player.animation_finished.connect(_finished)
+	motion("idle")
+	player.advance(0)
+	return true
+
+func face(direction: Vector3) -> void:
+	if model:
+		model.rotation.y = atan2(-direction.x,-direction.z)
+	elif body:
+		body.flip_h = direction.x<0
+
+func motion(clip: StringName) -> void:
+	if player and fall<0 and player.current_animation!=clip:
+		player.play(clip)
+
+func _finished(clip: StringName) -> void:
+	if clip=="hit":
+		motion("idle")
+
+func reset_pose() -> void:
+	position = home
+	face(Vector3.RIGHT*facing)
+	if fall<0:
+		motion("idle")
+
 func update_art(art: Texture2D) -> void:
+	if not body:
+		return
 	body.texture = art
 	body.pixel_size = 1.45 / maxf(art.get_width(),art.get_height())
 
@@ -52,7 +124,7 @@ func _label(font: Font, y: float) -> Label3D:
 	add_child(node)
 	return node
 
-func setup(id: int, data: Dictionary, font: Font, art: Texture2D) -> void:
+func setup(id: int, data: Dictionary, font: Font, art: Texture2D, model_key: String = "") -> void:
 	var pos: int = absi(id)
 	var ally: bool = id > 0
 	if ally:
@@ -89,20 +161,22 @@ func setup(id: int, data: Dictionary, font: Font, art: Texture2D) -> void:
 	shadow.material_override = shade
 	shadow.position.y = 0.017
 	add_child(shadow)
-	body = _sprite(0.69, 0.0066)
-	update_art(art)
-	body.flip_h = not ally
-	body.transparent = true
-	body.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-	body.alpha_scissor_threshold = 0.23
-	body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
-	nametag = _label(font, 1.78)
+	facing = 1.0 if ally else -1.0
+	if model_key.is_empty():
+		model_key = "hero_%d" % data.hero if ally else ("boss_cross_1" if data.hero==9001 else "enemy_soldier")
+	if not _load_model(model_key):
+		body = _sprite(0.69,0.0066)
+		update_art(art)
+		body.flip_h = not ally
+		body.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	var top: float = 2.24 if model_key=="boss_cross_1" else 1.65
+	nametag = _label(font,top+0.25)
 	nametag.text = title
 	nametag.modulate = Color("fff1cc") if ally else Color("ffcab9")
-	status = _label(font, 1.47)
+	status = _label(font,top-0.06)
 	status.position.x = -0.56 if ally else 0.56
 	status.modulate = Color("ffe06f")
-	bars = _sprite(1.53, 0.011)
+	bars = _sprite(top, 0.011)
 	bars.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	bars.no_depth_test = true
 	bars.render_priority = 4
@@ -120,21 +194,51 @@ func sync(data: Dictionary) -> void:
 		status.text += tr(ICONS.get(buff, ""))
 	if data.dead and fall < 0.0:
 		fall = 0.0
-		body.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+		flash = 0
+		if player:
+			player.play("die")
 		nametag.hide()
 		status.hide()
 		bars.hide()
 		halo.hide()
 
+func _tint(value: float) -> void:
+	for paint: StandardMaterial3D in paints:
+		var base: Color = paints[paint]
+		paint.albedo_color = Color(base.r*value,base.g*value,base.b*value,base.a)
+	if body:
+		body.modulate = Color(value,value,value)
+
+func settle() -> void:
+	reset_pose()
+	if player:
+		player.clear_queue()
+		player.stop(true)
+		player.play("die" if fall>=0 else "idle",0)
+		player.seek(player.current_animation_length if fall>=0 else 0.0,true)
+		if fall>=0:
+			player.pause()
+	flash = 0
+	if fall>=0:
+		fall = 1
+	_tint(0.58 if fall>=0 else 1.0)
+	tick(0,false)
+
 func tick(dt: float, active: bool) -> void:
-	flash = maxf(0, flash - dt)
-	body.modulate = Color(3,3,3,1) if flash > 0 else Color.WHITE
+	if player and dt>0 and player.is_playing():
+		# Keep the first blend sample short even after a hitch or a 2x frame.
+		var steps: int = maxi(1,ceili(dt*30.0))
+		for i: int in steps:
+			player.advance(dt/(steps*player.speed_scale))
+	if flash>0:
+		flash = maxf(0,flash-dt)
+		_tint(1.8 if flash>0 else 1.0)
 	halo.scale = Vector3.ONE * (1.22 if active else 1.0)
 	halo.material_override.albedo_color = Color("ffdc63") if active else team
-	if fall >= 0:
-		fall = minf(1.0, fall + dt * 2.7)
-		body.rotation.z = fall * 1.5
-		body.billboard = BaseMaterial3D.BILLBOARD_DISABLED
-		body.position.y = 0.69 - fall * 0.52
-		body.modulate.a = 1.0 - fall
-		visible = fall < 1.0
+	if fall>=0:
+		fall = minf(1.0,fall+dt)
+		_tint(1.0-0.42*smoothstep(0.5,1.0,fall))
+		if body:
+			body.rotation.z = fall*1.5
+			body.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+			body.position.y = 0.69-fall*0.52

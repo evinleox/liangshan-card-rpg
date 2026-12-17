@@ -117,13 +117,10 @@ func _draw() -> void:
 		_plate(x,22,206,46,tint)
 		_text((tr("TXT_LIANGSHAN") if side < 0 else tr("TXT_GUARDS")) + "   %d / %d" % [alive,count],x,53,21,tint,180)
 	if not director.done:
-		if skill != "":
+		if skill != "" and not director.events[director.index].kind in ["NORMAL","ULTIMATE"]:
 			_plate(274,size.y-87,512,63,accent)
 			_text(caster,111,size.y-48,19,Color.WHITE,148)
 			_text(skill,352,size.y-46,26,accent,301)
-			if ultimate:
-				_plate(cx,80,500,57,accent)
-				_text(tr("TXT_ULTIMATE") + skill,cx,119,28,accent,468)
 		return
 	draw_rect(Rect2(Vector2.ZERO,size),Color(0.025,0.035,0.08,0.66))
 	draw_style_box(theme.get_stylebox("panel","Panel"),Rect2(cx-253,cy-178,506,356))

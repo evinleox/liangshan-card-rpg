@@ -1,5 +1,10 @@
 extends RefCounted
 
+const CONFIG = preload("res://assets/configs/skill_vfx.json")
+const INTRO: float = 0.85
+const DASH: float = 0.40
+signal stepped(dt: float)
+signal speed_changed(value: float)
 signal started(event: Dictionary)
 signal applied(effect: Dictionary, instant: bool)
 signal ended()
@@ -9,7 +14,16 @@ var units: Dictionary[int, Dictionary] = {}
 var events: Array[Dictionary] = []
 var rounds: Array[int] = []
 var result: Dictionary
-var speed: float = 1.0
+var speed: float = 1.0:
+	set(value):
+		speed = value
+		speed_changed.emit(value)
+var intro: float
+var dash: float
+var strike: float
+var impact: float
+var recovery: float
+var skipped: bool
 var index: int = -1
 var current_round: int = 0
 var duration: float = 0.0
@@ -27,6 +41,7 @@ func prepare(report: Dictionary, rewards: Array = []) -> void:
 	index = -1
 	impacted = false
 	done = false
+	skipped = false
 	current_round = 0
 	speed = 1.0
 	for side: String in ["attacker", "defender"]:
@@ -49,12 +64,22 @@ func _next() -> void:
 		return
 	current_round = rounds[index]
 	var event: Dictionary = events[index]
+	var ultimate: bool = event.kind=="ULTIMATE"
+	intro = INTRO if ultimate else 0
+	dash = 0
 	match event.kind:
-		"ULTIMATE": duration = 1.85
-		"NORMAL": duration = 1.12
+		"ULTIMATE","NORMAL":
+			var cfg: Dictionary = CONFIG.data.get(str(event.skill_id),{})
+			if cfg.get("anim_type","")=="melee_dash":
+				dash = DASH
+			# Supplied clips run for 36 and 26 frames at 24 fps.
+			duration = intro+dash*2+(36.0 if ultimate else 26.0)/24.0
 		"BUFF_REMOVE": duration = 0.06
 		"POISON": duration = 0.34
 		_: duration = 0.65
+	strike = intro+dash
+	recovery = duration-dash
+	impact = strike+(recovery-strike)*(0.60 if ultimate else 0.5)
 	elapsed = 0.0
 	impacted = false
 	started.emit(event)
@@ -79,10 +104,18 @@ func advance(delta: float) -> void:
 		_next()
 	var left: float = delta * speed
 	while left > 0.0 and not done:
-		var step: float = minf(duration - elapsed, left)
-		elapsed += step
-		left -= step
-		if not impacted and elapsed >= duration * 0.5:
+		# Split slow frames at phase changes before delivering the next report effect.
+		var boundary: float = duration
+		for at: float in [intro,strike,impact,recovery]:
+			if at>elapsed:
+				boundary = at
+				break
+		var next: float = minf(boundary,elapsed+left)
+		var step: float = next-elapsed
+		elapsed = next
+		left = 0 if next<boundary else left-step
+		stepped.emit(step)
+		if not impacted and elapsed >= impact:
 			_impact(false)
 		if elapsed >= duration:
 			ended.emit()
@@ -91,6 +124,7 @@ func advance(delta: float) -> void:
 func skip() -> void:
 	if done:
 		return
+	skipped = true
 	if index < 0:
 		index = 0
 	while index < events.size():

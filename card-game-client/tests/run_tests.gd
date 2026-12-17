@@ -33,12 +33,13 @@ func _run() -> void:
 	await _real()
 	net.logout()
 	_battle()
+	preload("res://tests/f11.gd").new().run(self,_check)
 	await _f3()
 	await preload("res://tests/f7.gd").new().run(self,_check)
 	await preload("res://tests/f9.gd").new().run(self,_check)
 	await preload("res://tests/f10.gd").new().run(self,_check)
 	await preload("res://tests/f4.gd").new().run(self,_check,_press)
-	print("F1 + F2 + F3 + F4 + F5 + F6 + F7 + F8 + F9 + F10: %d checks, %d failures" % [checks, failures])
+	print("F1 + F2 + F3 + F4 + F5 + F6 + F7 + F8 + F9 + F10 + F11: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
 func _codec() -> void:
@@ -242,10 +243,10 @@ func _battle() -> void:
 	_check(scene.director.speed == 1, "1x")
 	scene.hud.skip_button.pressed.emit()
 	_check(scene.director.done and scene.hud.replay_button.visible and scene.vfx.cast == null and scene.floats.is_empty(), "immediate settlement")
-	_check(not scene.units[-1].visible and scene.units[1].position == scene.units[1].home, "skip clears motion")
+	_check(scene.units[-1].fall==1 and scene.units[-1].visible and scene.units[1].position == scene.units[1].home, "skip clears motion")
 	scene.hud.replay_button.pressed.emit()
 	_check(not scene.director.done and scene.units[-1].visible, "replay")
-	for i: int in 1000:
+	for i: int in 1800:
 		scene._process(0.09)
 		if scene.director.done:
 			break
