@@ -2,46 +2,35 @@
 
 [ext_resource type="Script" path="res://scripts/battle/battle_25d.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/battle/stage.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/battle/sky.gd" id="3"]
 
 [sub_resource type="Environment" id="Env"]
 background_mode = 3
 background_canvas_max_layer = -1
-ambient_light_source = 2
-ambient_light_color = Color(0.83, 0.85, 1, 1)
-ambient_light_energy = 0.68
 
 [node name="Battle25D" type="Node3D"]
 script = ExtResource("1")
 
-[node name="Sky" type="CanvasLayer" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 6.45, 10.8)
+rotation_degrees = Vector3(-14.5, 0, 0)
+current = true
+fov = 51.0
+
+[node name="Backdrop" type="CanvasLayer" parent="."]
 layer = -1
 
-[node name="Mountains" type="Control" parent="Sky"]
+[node name="Arena" type="TextureRect" parent="Backdrop"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("3")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Env")
-
-[node name="Camera3D" type="Camera3D" parent="."]
-position = Vector3(0.45, 8.49, 11.14)
-rotation_degrees = Vector3(-35, 0, 0)
-current = true
-fov = 38.0
-
-[node name="Sun" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-53, -35, 0)
-light_color = Color(1, 0.84, 0.68, 1)
-light_energy = 1.05
-shadow_enabled = true
-shadow_blur = 1.8
-directional_shadow_max_distance = 30.0
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Stage" type="Node3D" parent="."]
 script = ExtResource("2")

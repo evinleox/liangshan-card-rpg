@@ -308,3 +308,11 @@ CITY_LINE_1007,风雪虽急，挡不住归山路。,No storm can keep me from ho
 CITY_LINE_1008,百步之外，且看箭去！,Watch the arrow fly!,この矢の行方を見よ！
 CITY_LINE_1009,快取三碗好酒来！,Three bowls of your best wine!,美酒を三杯持って来い！
 CITY_LINE_1010,哥哥，几时下山快活去？,Brother! When do we ride?,兄貴！いつ山を下りるんだ？
+BATTLE_NEXT,继续,Continue,次へ
+BATTLE_SKIP,跳过,Skip,スキップ
+BATTLE_SEAL,必杀,ULT,奥義
+BATTLE_ROUND,第 %d / 20 回合,Round %d / 20,第 %d / 20 ターン
+BATTLE_SHARE,伤害占比,Damage share,与ダメージ割合
+BATTLE_LIANGSHAN,梁山,Liangshan,梁山
+BATTLE_ARMY,官军,Imperial Army,官軍
+BATTLE_FANG,方腊,Fang La,方臘

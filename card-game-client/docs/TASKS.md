@@ -256,3 +256,114 @@
    - 校验全部 12 个 `.glb` 均可加载且包含 `Skeleton3D` 与 `idle/run/attack/skill/hit/die` 全部 6 套动画；
    - 校验 `BattleUnit3D` 在攻击/受击/死亡/大招事件中正确切换到对应 3D 骨骼动画；
    - 校验释放 `ULTIMATE` 时触发 `SkillCutin` 显示施法者立绘与正确本地化技能名，且跳过战斗时立即清理特写层。
+
+
+---
+
+## F12（商业级 2.5D 骨骼战斗定版）：国风水墨 2D 原画 + `HeroRig2D` 真骨骼战斗动画 + 擂台去积木化
+
+### 目标交付物
+已彻底移除低模乐高 3D 小人（`assets/models/heroes/*.glb`）。本里程碑将战场全面升级为商业 2.5D 国风卡牌标准方案（**高颜值国风水墨 2D 透明原画 + Godot 原生 `Skeleton2D` 细分蒙皮真骨骼动作 + 必杀技全屏立绘切屏**）：
+1. **扩展 `HeroRig2D`（`scripts/hero/hero_rig_2d.gd`）支持全套战斗骨骼动画与敌军/BOSS**：
+   - 支持 10 位梁山好汉（`1001~1010`）、PVE 3 兵种敌军（`enemy_shield`, `enemy_archer`, `enemy_captain`）与跨服大 BOSS（`boss_cross_1`）透明立绘（根据朝向自动翻转，敌方朝左、我方朝右）。
+   - 在已有 `idle`、`walk`、`flourish` 基础上，新增 **5 套真实 9 骨骼关键帧战斗动画**（带 `0.15s` 平滑混合与倍速 `speed_scale` 同步）：
+     - `run`：大步幅交替迈腿冲锋 + 躯干前倾 + 兵器后蓄；
+     - `attack`：真实蓄力后仰抬臂 → 爆发前倾挥砍/刺出 → 收招归位（绝不再是僵硬平移碰一下！）；
+     - `skill`：下蹲蓄势 → 高举兵器/令旗向天释放 → 强力下劈/前推；
+     - `hit`：受击瞬间躯干与头部后仰受挫 + 轻微闪白受击反馈；
+     - `die`：膝盖弯折、身体倾倒落地并轻微暗化。
+2. **升级 `BattleUnit3D`（`scripts/battle/battle_unit_3d.gd`）使用 `SubViewport` + `HeroRig2D` 投影至 3D 擂台**：
+   - 每个单位通过独立透明 `SubViewport` 实时渲染自己的 `HeroRig2D` 骨骼动画并贴至 3D `Sprite3D`（脚底精准贴地 + 柔和地面接触阴影 + 真实 3D 景深遮挡），100% 展现高颜值国风水墨厚涂立绘！
+   - 完整衔接 F11 的 **必杀技全屏怒吼立绘切屏（`skill_cutin.gd`）**、普技小招式横幅与 4 套透明技能特效（`vfx_slash / vfx_lightning / vfx_whirlwind / vfx_pillar`）。
+3. **擂台去积木化美化（`scripts/battle/stage.gd`）**：
+   - 移除截图里违和的纯色三角锥火盆与粗糙方块旗杆，保留 `arena_floor.jpg` 高精青石板擂台地面 + 精致暗金石台边缘 + 柔和暖色氛围光与微弱漂浮火星，把视觉焦点 100% 留给高颜值的水墨好汉与华丽技能特效！
+4. **无头测试（`tests/f12.gd` 接入 `tests/run_tests.gd`）**：
+   - 验证 `HeroRig2D` 对 10 好汉 + 3 敌兵 + 1 BOSS 均能正常构建 `Skeleton2D` 并播放全部 8 套动画（`idle/walk/flourish/run/attack/skill/hit/die`）；
+   - 验证 `BattleUnit3D` 使用 `HeroRig2D` + 2D 透明原画渲染、零乐高 GLB 依赖，且攻击/大招/受击/死亡/切屏/跳过流程全部通过。
+
+
+---
+
+## F13（商业级战斗 UI 全面换代）：精雕三层缓动血条 + 鎏金渐变艺术字切屏 + 底部 5 人实时战况栏 + 战绩结算页
+
+### 目标交付物
+美术总监已完成商业级战斗 UI 五大核心资产并归档至 `res://assets/art/ui/`：
+- `battle_bar_frame.png`（精雕鎏金血条/怒气外框）
+- `battle_round_banner.png`（顶部龙云鎏金回合牌匾）
+- `battle_ctrl_btn.png`（右上角圆形鎏金倍速/跳过按钮底框）
+- `battle_hero_frame.png`（底部 5 人实时状态头像战框）
+- `cutin_banner_bg.png`（必杀技朱红水墨鎏金斜切横幅）
+
+全面替换现有简陋战斗 UI，达到**商业一线国风卡牌手游标准**：
+1. **角色头顶商业级「三层缓动血条 + 流光怒气条」（重构 `battle_unit_3d.gd` 头顶 HUD）**：
+   - 彻底移除粗糙纯色方框，改用 `battle_bar_frame.png` 精雕鎏金外框。
+   - **三层动态血条**：深墨底槽 → **白色延迟缓动扣血条（受击先瞬间扣真实绿/红血，白条延迟 `0.28s` 平滑缩进，打击感拉满！）** → 前景渐变翡翠绿（我方）/ 暗朱红（敌方）真实血条（含分段刻度线）。
+   - 下方纤细鎏金怒气条：满 100 怒气时整条怒气槽金色脉冲发光提示大招就绪；下方精致小巧 Buff 徽章（眩晕/中毒/加攻 + 剩余回合数）。
+2. **必杀技特写切屏与商业级艺术字技能名（重构 `scripts/battle/skill_cutin.gd`）**：
+   - 切屏底图采用 `ui/cutin_banner_bg.png` 横贯屏幕中央（配合暗角压暗与轻微镜头震动）。
+   - **彻底重做艺术字技能名（编写 `scripts/shaders/gold_calligraphy.gdshader`）**：
+     - 对超大号技能名施加**金属鎏金垂直渐变 Shader**（顶部亮香槟金 `#FFF5C0` → 中部赤金 `#E6A825` → 底部古铜 `#7C4308` + 动态扫光高光条）+ 厚重水墨黑描边 + 深朱红立体投影 + 右侧配一枚精致朱红方印章（「必杀」/「绝技」），配合重击砸入弹性缩放与消散淡出！
+   - 普通技能（`NORMAL`）释放时，在施法者上方弹出紧凑水墨金边小招式横幅，绝不生硬丑陋。
+3. **商业级战斗全局 HUD（重构 `scripts/battle/battle_hud.gd`）**：
+   - **顶部中央**：`battle_round_banner.png` 龙云牌匾展示「第 X / 20 回合」与双方存活人数对比（我方蓝玉点 vs 敌方朱红点）。
+   - **右上角**：`battle_ctrl_btn.png` 圆形鎏金按钮展示 `1x/2x` 倍速与 `跳过`。
+   - **底部中央（商业回合制卡牌灵魂）**：5 位我方出战好汉的**实时半身头像战况栏**（套用 `battle_hero_frame.png`，实时显示每人的血条 + 怒气条 + 满怒金框发光微上浮 + 阵亡灰态，大招释放瞬间对应头像高亮闪烁）。
+4. **商业级伤害飘字与战绩结算面板**：
+   - 伤害飘字区分普通（白金抛物线）、大招重击（超大赤金渐变 + 弹跳）、治疗（翠绿上浮）、护盾（冰蓝）、中毒（暗紫）。
+   - 结算弹窗升级为商业水墨鎏金大横幅（胜利金光 / 惜败冷墨）+ **5 位好汉本场输出统计条（伤害数值与占比进度条）** + 战利品图标网格 + 鎏金「继续」按钮。
+5. **无头测试（`tests/f13.gd` 接入 `tests/run_tests.gd`）**：
+   - 验证 5 张新战斗 UI 资产与 `gold_calligraphy.gdshader` 全部加载/编译通过；
+   - 验证受击时三层血条白条延迟缓动触发、底部 5 人头像栏实时同步血量/怒气/死亡态、必杀技切屏使用 `cutin_banner_bg.png` 与鎏金渐变艺术字、结算页正确展示输出占比统计。
+
+---
+
+## F14：战斗场景全 3D 实景化（宋代梁山演武擂台 + 体积暮色雾效 + 动态灯光）
+
+美术总监已使用 Blender 5.2 建模完成统一 PBR 材质的 3D 宋代梁山演武实景擂台 `res://assets/models/battle_arena_3d.glb`（已通过 Godot 4.7.2 导入校验）：
+- 包含前景青石板擂台（`y = 0` 战斗平面，宽 `15.6m` × 深 `9.0m`）、雕花望柱石栏杆、石阶、4 座宋代石灯笼；
+- 中景二层飞檐聚义厅、左右箭楼、城垣战旗、宋画古松；
+- 远景 3 层环形 3D 梁山山峦（`Mtn_Near` / `Mtn_Mid` / `Mtn_Far`）。
+
+彻底移除此前「裸地板 + 扁平 2D 背景图」的割裂方案，升级为全 3D 实景演武战场：
+1. **接入 3D 实景演武擂台（重构 `scripts/battle/stage.gd` 与 `scenes/battle/battle_25d.tscn`）**：
+   - 在 `stage.gd` 中实例化 `res://assets/models/battle_arena_3d.glb` 作为主战场容器（命名为 `Arena3D`），移除旧版程序化堆叠方盒子地台与裸 `PlaneMesh`（保留 `AssetManager` 对 `arena_floor` 贴图的热替换能力：若线上热更了 `arena_floor`，动态覆盖 `Arena_FightDeck` 网格的 `albedo_texture`）。
+   - 彻底移除 `scenes/battle/battle_25d.tscn` 中的 2D `Sky/Mountains`（`CanvasLayer` 扁平背景图），改用真正的 3D 天空与远山景深。
+2. **商业级 3D 环境光、暮色天空盒与指数深度雾效（`WorldEnvironment`）**：
+   - 将 `WorldEnvironment` 升级为 `background_mode = BG_SKY`，配置 `ProceduralSkyMaterial` 打造宋画暮色渐层天穹（天顶深青墨 `#182230` → 地平线暖赭金 `#704b38`）。
+   - 开启 **指数深度雾效（`fog_enabled = true`，`fog_mode = FOG_MODE_EXPONENTIAL`）**，雾色与地平线暮色衔接（`#2a303c`），雾密度 `0.016–0.022`、`fog_sky_affect = 0.45`，让中景聚义厅与 3 层 3D 远山自然呈现国画空气透视与远景消融感。
+   - 开启柔和 `glow_enabled = true`（仅作用于灯笼自发光与技能特效的高亮泛光），开启 `tonemap_mode = TONE_MAPPER_ACES` 提升整体电影级质感。
+3. **动态灯笼暖光与落日方向阴影**：
+   - 在 4 座 3D 石灯笼位置（Godot 坐标系：`(-7.5, 2.0, -4.45)`、`(7.5, 2.0, -4.45)`、`(-2.2, 2.1, -4.65)`、`(2.2, 2.1, -4.65)`）放置 4 盏暖橘色 `OmniLight3D`（带轻微随机摇曳呼吸动画，模拟真实烛火摇曳），照亮擂台边缘与角色背光轮廓。
+   - 保留并微调漂浮火星粒子 `CPUParticles3D`，与暖橘灯笼和暮色方向光 `Sun`（开启阴影 `shadow_enabled = true`）融为一体。
+4. **镜头构图与 5vN 站位微调（确保前景战阵 + 中景聚义厅 + 远景群山同框）**：
+   - 微调 `Camera3D` 视角（建议 `position = Vector3(0.0, 6.2, 12.8)`、`rotation_degrees = Vector3(-23.5, 0, 0)`、`fov = 36.0`），既保证 5v9 双方全部武将/血条清晰无遮挡，又能完整展现石栏杆、石灯笼、聚义厅飞檐、箭楼与 3D 远山轮廓！
+   - 同步校验 `battle_unit_3d.gd` 的脚底接触阴影紧贴 `y = 0.02` 青石板表面，不穿模不悬空。
+5. **无头测试（`tests/f14.gd` 接入 `tests/run_tests.gd`）**：
+   - 验证 `battle_arena_3d.glb` 成功实例化且包含关键 3D 节点（`Arena_FightDeck`、`Mid_JuyiHall`、`Mtn_Near`/`Mtn_Mid`/`Mtn_Far` 等）；
+   - 验证旧 2D `Sky/Mountains` 扁平背景已移除、`WorldEnvironment` 已启用 `BG_SKY` 与深度雾效 `fog_enabled == true`；
+   - 验证 4 盏灯笼 `OmniLight3D` 存在且与 5vN 战斗流程、F1–F13 全部既有测试 0 回归。
+
+---
+
+## F15：战斗场景旗舰级 2.5D 手绘实景化 + 顶栏商业级阵营总血槽（彻底消灭低模与圆点）
+
+美术总监已绘制商业一线水准的**一体化透视 2.5D 宋代梁山演武全景图** `res://assets/art/env/battle_arena_stage_25d.jpg`（下半幅为开阔青石板演武石台与铜鼎火光倒影，中景为雕花石栏、4 座燃烧青铜火盆、朱漆飞檐聚义厅、古松与战旗，远景为水墨暮色群山），并已从工程彻底删除低精度 `battle_arena_3d.glb` 与 `tools/build_battle_arena.py`。
+
+彻底重构战斗场景渲染与顶部 HUD，全面对齐一线商业国风回合制卡牌手游标准：
+1. **一体化 2.5D 商业手绘战场（重构 `scenes/battle/battle_25d.tscn` 与 `scripts/battle/stage.gd`）**：
+   - 彻底移除对 `battle_arena_3d.glb` 的加载与任何低模 3D 地板/建筑网格，杜绝低精度建模穿帮。
+   - 在 `Battle25D` 底层 `CanvasLayer`（`layer = -1`）铺设全屏 `TextureRect` 加载 `battle_arena_stage_25d.jpg`（通过 `AssetManager.get_texture("battle_arena_stage_25d", "res://assets/art/env/battle_arena_stage_25d.jpg")` 支持线上热替换，`expand_mode = EXPAND_IGNORE_SIZE`，`stretch_mode = STRETCH_KEEP_ASPECT_COVERED`）；`WorldEnvironment` 设为 `background_mode = BG_CANVAS`（`background_canvas_max_layer = -1`），让 3D 角色层无缝叠合在 2.5D 手绘青石板擂台之上。
+   - **严密透视对位与活体氛围**：
+     - 微调 `Camera3D` 俯仰角与 5vN 站位投影区域，确保全部我方 5 人与敌方 1–9 人**精准脚踏画面下半幅青石板演武区内**（绝不踩上石栏杆、石阶或火盆），脚底保留柔和椭圆接触阴影紧贴地面。
+     - 在画面 4 座手绘青铜火盆对应位置叠加柔和动态**暖橘火光呼吸光晕 + 漂浮火星粒子（`CPUParticles3D`）**，并保持角色受击/大招时的轻微镜头震动与背景微联动（无穿帮黑边，背景预留约 `4%` 缩放安全边距以配合震屏）。
+2. **商业级战斗顶栏「双翼阵营总血量条」（重构 `scripts/battle/battle_hud.gd`）**：
+   - **彻底删除 `_dots()` 及所有圆形点数（`draw_circle`）！**
+   - 保留中央 `battle_round_banner.png` 鎏金龙云牌匾与书法「第 X / 20 回合」。
+   - 在中央牌匾左右两侧对称绘制**商业级斜切鎏金边框「阵营总血量对比条」**：
+     - 左侧（我方「梁山」）：深墨底槽 + 白色延迟缓动扣血条 + 翡翠青绿渐变总血量条（向右汇向中央牌匾），条上方精致呈现阵营名「梁山」与简洁存活数 `5/5`（纯数字文本，绝无圆点！）。
+     - 右侧（敌方「官军」/ 跨服 BOSS 战显示「方腊」）：镜像对称的暗朱红渐变总血量条 + 延迟白条缓动，条上方呈现阵营名与简洁存活数（或 BOSS 血量百分比）。
+   - 实时根据 `director.units` 双方当前总血量与最大总血量平滑更新，战斗态势一目了然。
+3. **测试更新（新增 `tests/f15.gd` 并更新 `tests/run_tests.gd`）**：
+   - 将 `tests/run_tests.gd` 中依赖已删除 `battle_arena_3d.glb` 的旧 F14 断言替换为 `tests/f15.gd`；
+   - `tests/f15.gd` 验证：`battle_arena_stage_25d.jpg` 正常加载且支持 `AssetManager` 热替换、场景中无低模 `Arena3D` 网格、5v9 全部单位屏幕投影落在下半幅青石板安全区内、`battle_hud.gd` 中无圆点绘制且左右阵营总血条随战斗实时扣减；
+   - 运行 Godot 4.7.2 无头全量测试确保 0 报错通过。

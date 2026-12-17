@@ -10,6 +10,9 @@ signal applied(effect: Dictionary, instant: bool)
 signal ended()
 signal finished()
 
+var acted: Dictionary = {}
+var expiry: Dictionary = {}
+var damage: Dictionary[int,int] = {}
 var units: Dictionary[int, Dictionary] = {}
 var events: Array[Dictionary] = []
 var rounds: Array[int] = []
@@ -35,6 +38,9 @@ static func key(ref: Dictionary) -> int:
 	return ref.pos if ref.attacker else -ref.pos
 
 func prepare(report: Dictionary, rewards: Array = []) -> void:
+	acted.clear()
+	expiry.clear()
+	damage.clear()
 	units.clear()
 	events.clear()
 	rounds.clear()
@@ -47,6 +53,8 @@ func prepare(report: Dictionary, rewards: Array = []) -> void:
 	for side: String in ["attacker", "defender"]:
 		for snap: Dictionary in report[side].units:
 			var id: int = snap.pos if side == "attacker" else -snap.pos
+			if id>0:
+				damage[id] = 0
 			units[id] = {"hero": snap.hero_id, "max_hp": snap.attr.hp, "hp": snap.attr.hp,
 				"rage": snap.rage, "buffs": {}, "dead": false}
 	for log: Dictionary in report.rounds:
@@ -62,7 +70,7 @@ func _next() -> void:
 		done = true
 		finished.emit()
 		return
-	current_round = rounds[index]
+	_round()
 	var event: Dictionary = events[index]
 	var ultimate: bool = event.kind=="ULTIMATE"
 	intro = INTRO if ultimate else 0
@@ -72,7 +80,7 @@ func _next() -> void:
 			var cfg: Dictionary = CONFIG.data.get(str(event.skill_id),{})
 			if cfg.get("anim_type","")=="melee_dash":
 				dash = DASH
-			# Supplied clips run for 36 and 26 frames at 24 fps.
+			# HeroRig2D skill and attack run for 36 and 26 frames at 24 fps.
 			duration = intro+dash*2+(36.0 if ultimate else 26.0)/24.0
 		"BUFF_REMOVE": duration = 0.06
 		"POISON": duration = 0.34
@@ -84,17 +92,36 @@ func _next() -> void:
 	impacted = false
 	started.emit(event)
 
+func _round() -> void:
+	if current_round!=rounds[index]:
+		acted.clear()
+		current_round = rounds[index]
+		for slot: int in expiry:
+			for buff: String in units[slot].buffs:
+				units[slot].buffs[buff] = maxi(1,expiry[slot][buff]-current_round)
+
 func _impact(instant: bool) -> void:
 	impacted = true
+	var source: int = key(events[index].actor)
 	for effect: Dictionary in events[index].effects:
-		var unit: Dictionary = units[key(effect.target)]
+		var target: int = key(effect.target)
+		if source>0 and target<0 and effect.kind=="DAMAGE":
+			damage[source] += effect.amount
+		var unit: Dictionary = units[target]
 		unit.hp = effect.hp_after
 		unit.rage = effect.rage_after
 		match effect.kind:
-			"BUFF_APPLY": unit.buffs[effect.buff] = effect.duration
+			"BUFF_APPLY":
+				unit.buffs[effect.buff] = effect.duration
+				if not expiry.has(target):
+					expiry[target] = {}
+				var deferred: bool = effect.buff=="POISON" or (effect.buff=="STUN" and acted.has(target))
+				expiry[target][effect.buff] = current_round+effect.duration+int(deferred)
 			"BUFF_REMOVE": unit.buffs.erase(effect.buff)
 			"DEATH": unit.dead = true
 		applied.emit(effect, instant)
+	if events[index].kind in ["NORMAL","ULTIMATE","SKIP_STUNNED"]:
+		acted[source] = true
 
 # The same scaled clock drives movement, the impact frame and recovery.
 func advance(delta: float) -> void:
@@ -128,7 +155,7 @@ func skip() -> void:
 	if index < 0:
 		index = 0
 	while index < events.size():
-		current_round = rounds[index]
+		_round()
 		if not impacted:
 			_impact(true)
 		index += 1

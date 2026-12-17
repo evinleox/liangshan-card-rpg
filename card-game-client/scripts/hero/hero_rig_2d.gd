@@ -6,7 +6,12 @@ const ROWS: int = 22
 const HEIGHT: float = 400.0
 # Head, active hand, opposite hand and feet in the untrimmed source canvas.
 # Weapon arms can be on either side of the picture.
+const LEFT_FACING: Array[String] = ["hero_1002","enemy_shield","enemy_archer","enemy_captain","boss_cross_1"]
 const GUIDES: Dictionary = {
+	"enemy_shield":[Vector2(.51,.22),Vector2(.77,.55),Vector2(.32,.46),Vector2(.35,.87),Vector2(.8,.89)],
+	"enemy_archer":[Vector2(.52,.24),Vector2(.19,.36),Vector2(.52,.33),Vector2(.31,.89),Vector2(.76,.85)],
+	"enemy_captain":[Vector2(.47,.24),Vector2(.2,.36),Vector2(.7,.54),Vector2(.24,.87),Vector2(.72,.89)],
+	"boss_cross_1":[Vector2(.51,.21),Vector2(.72,.51),Vector2(.23,.37),Vector2(.3,.87),Vector2(.77,.91)],
 	1001:[Vector2(.52,.31),Vector2(.25,.34),Vector2(.62,.57),Vector2(.44,.94),Vector2(.66,.98)],
 	1002:[Vector2(.52,.18),Vector2(.25,.30),Vector2(.68,.55),Vector2(.38,.92),Vector2(.71,.95)],
 	1003:[Vector2(.57,.19),Vector2(.73,.54),Vector2(.39,.53),Vector2(.39,.98),Vector2(.72,.93)],
@@ -29,7 +34,14 @@ var dimensions: Vector2
 var arm_sign: float
 var walking: bool = false
 
-func setup(id: int,art: Texture2D) -> void:
+var forward: float = 1.0
+var flash: float = 0.0:
+	set(value):
+		flash = value
+		if mesh.material:
+			(mesh.material as ShaderMaterial).set_shader_parameter("flash",value)
+
+func setup(id: int,art: Texture2D,art_key: String = "") -> void:
 	name = "HeroRig2D"
 	skeleton.name = "Skeleton2D"
 	mesh.name = "Skin"
@@ -39,9 +51,15 @@ func setup(id: int,art: Texture2D) -> void:
 	add_child(player)
 	region = _bounds(art)
 	dimensions = region.size*HEIGHT/region.size.y
-	_build_skeleton(GUIDES.get(id,GUIDES[1002]),art.get_size())
+	forward = -1.0 if art_key in LEFT_FACING else 1.0
+	_build_skeleton(GUIDES.get(art_key,GUIDES.get(id,GUIDES[1002])),art.get_size())
 	_build_skin(art)
 	_animations()
+	if not art_key.is_empty():
+		var feedback: ShaderMaterial = ShaderMaterial.new()
+		feedback.shader = preload("res://scripts/shaders/rig_feedback.gdshader")
+		mesh.material = feedback
+		player.playback_default_blend_time = 0.15
 	player.animation_finished.connect(_finished)
 	player.play("idle")
 	player.advance(0)
@@ -163,8 +181,78 @@ func _track(clip: Animation,key: String,property: String,values: Array) -> void:
 		if property=="rotation":
 			value = deg_to_rad(float(value))
 		else:
-			value = bone.rest.origin+Vector2.DOWN*float(value)
+			value = bone.rest.origin+(value if value is Vector2 else Vector2.DOWN*float(value))
 		clip.track_insert_key(track,clip.length*i/(values.size()-1),value)
+
+func _combat(lib: AnimationLibrary) -> void:
+	var f: float = forward
+	var a: float = arm_sign
+	var run: Animation = Animation.new()
+	run.length = 0.4
+	run.loop_mode = Animation.LOOP_LINEAR
+	_track(run,"Pelvis","position",[0,-9,0,-9,0])
+	_track(run,"Torso","rotation",[8*f,12*f,8*f,12*f,8*f])
+	_track(run,"Head","rotation",[-4*f,-6*f,-4*f,-6*f,-4*f])
+	_track(run,"LegL","rotation",[-14,0,14,0,-14])
+	_track(run,"LegR","rotation",[14,0,-14,0,14])
+	_track(run,"LegL","position",[0,-21,0,8,0])
+	_track(run,"LegR","position",[0,8,0,-21,0])
+	_track(run,"ArmL","rotation",[10,0,-10,0,10])
+	_track(run,"ArmR","rotation",[-8,1,8,1,-8])
+	_track(run,"HandR","rotation",[-6*a,-9*a,-6*a,-4*a,-6*a])
+	lib.add_animation("run",run)
+
+	# The fourth key is the contact frame at 50% of the attack.
+	var attack: Animation = Animation.new()
+	attack.length = 26.0/24.0
+	_track(attack,"Pelvis","position",[0,5,10,4,8,2,0])
+	_track(attack,"Torso","rotation",[0,-6*f,-12*f,16*f,11*f,2*f,0])
+	_track(attack,"Head","rotation",[0,2*f,6*f,-6*f,-3*f,0,0])
+	_track(attack,"ArmR","position",[0,-9,Vector2(-14*f,-22),Vector2(30*f,-3),Vector2(12*f,6),2,0])
+	_track(attack,"ArmR","rotation",[0,-8*a,-18*a,13*a,16*a,5*a,0])
+	_track(attack,"HandR","rotation",[0,-4*a,-7*a,10*a,5*a,1*a,0])
+	_track(attack,"ArmL","rotation",[0,4*f,9*f,-9*f,-6*f,-2*f,0])
+	_track(attack,"LegL","rotation",[0,2,4,-4,-3,0,0])
+	_track(attack,"LegR","rotation",[0,-2,-4,4,3,0,0])
+	lib.add_animation("attack",attack)
+
+	# Crouch, lift, then drive forward at 60% of the skill.
+	var skill: Animation = Animation.new()
+	skill.length = 1.5
+	_track(skill,"Pelvis","position",[0,13,21,8,-7,-8,7,12,7,2,0])
+	_track(skill,"Torso","rotation",[0,5*f,9*f,0,-10*f,-12*f,15*f,12*f,6*f,2*f,0])
+	_track(skill,"Head","rotation",[0,3*f,6*f,-3*f,-7*f,-6*f,4*f,3*f,0,0,0])
+	_track(skill,"ArmR","position",[0,6,8,-12,-25,-27,Vector2(28*f,-6),6,4,0,0])
+	_track(skill,"ArmR","rotation",[0,6*a,9*a,-10*a,-21*a,-23*a,9*a,13*a,5*a,1*a,0])
+	_track(skill,"ArmL","rotation",[0,-3*a,-6*a,5*a,12*a,13*a,-7*a,-8*a,-3*a,0,0])
+	_track(skill,"HandR","rotation",[0,3*a,5*a,-4*a,-8*a,-9*a,7*a,9*a,3*a,0,0])
+	for leg: String in ["LegL","LegR"]:
+		var sign_leg: float = 1 if leg=="LegL" else -1
+		_track(skill,leg,"rotation",[0,7*sign_leg,0,4*sign_leg,2*sign_leg,0])
+		_track(skill,leg,"position",[0,-18,6,-5,-5,0])
+	lib.add_animation("skill",skill)
+
+	var hit: Animation = Animation.new()
+	hit.length = 0.52
+	_track(hit,"Pelvis","position",[0,4,7,3,0])
+	_track(hit,"Torso","rotation",[0,-15*f,-10*f,-3*f,0])
+	_track(hit,"Head","rotation",[0,-9*f,-5*f,2*f,0])
+	_track(hit,"ArmL","rotation",[0,-8*f,-5*f,0,0])
+	_track(hit,"ArmR","rotation",[0,10*f,5*f,0,0])
+	lib.add_animation("hit",hit)
+
+	var die: Animation = Animation.new()
+	die.length = 1.0
+	_track(die,"Root","rotation",[0,-4*f,-13*f,-39*f,-72*f,-68*f,-71*f])
+	_track(die,"Root","position",[0,0,-4,-27,-53,-56,-54])
+	_track(die,"Pelvis","position",[0,11,36,48,57,54,55])
+	_track(die,"Torso","rotation",[0,8*f,16*f,4*f,-8*f,-4*f,-6*f])
+	_track(die,"Head","rotation",[0,8*f,15*f,13*f,8*f,11*f,10*f])
+	_track(die,"ArmR","rotation",[0,3*a,8*a,12*a,18*a,15*a,17*a])
+	_track(die,"ArmL","rotation",[0,-3*a,-6*a,-9*a,-11*a,-8*a,-10*a])
+	_track(die,"LegL","rotation",[0,6,13,17,12,9,10])
+	_track(die,"LegR","rotation",[0,-5,-11,-15,-10,-7,-8])
+	lib.add_animation("die",die)
 
 func _animations() -> void:
 	var lib: AnimationLibrary = AnimationLibrary.new()
@@ -198,12 +286,11 @@ func _animations() -> void:
 	_track(flourish,"ArmR","position",[0,3,-10,-13,-7,0,0])
 	_track(flourish,"HandR","rotation",[0,0,-4*arm_sign,-5*arm_sign,0,0,0])
 	lib.add_animation("flourish",flourish)
+	_combat(lib)
 	# Key the rest pose for channels absent in a clip so no walking offsets survive a blend.
 	for anim: StringName in lib.get_animation_list():
 		var clip: Animation = lib.get_animation(anim)
 		for key: String in bones:
-			if key=="Root":
-				continue
 			for property: String in ["rotation","position"]:
 				var path: NodePath = NodePath(str(get_path_to(bones[key]))+":"+property)
 				if clip.find_track(path,Animation.TYPE_VALUE)<0:

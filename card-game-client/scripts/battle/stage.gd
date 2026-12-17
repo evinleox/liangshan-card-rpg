@@ -1,84 +1,103 @@
 extends Node3D
 
-var flames: Array[MeshInstance3D] = []
-var floor_material: StandardMaterial3D
+const Assets = preload("res://scripts/autoload/asset_manager.gd")
+const KEY: String = "battle_arena_stage_25d"
+const PATH: String = "res://assets/art/env/battle_arena_stage_25d.jpg"
+# Flame centers measured on the uncropped artwork in 1280 x 720 design units.
+const FLAMES: Array[float] = [275,463,817,1004]
+var assets: Assets
+@onready var arena: TextureRect = $"../Backdrop/Arena"
+@onready var camera: Camera3D = $"../Camera3D"
+var halos: Array[TextureRect] = []
+var fires: Array[CPUParticles3D] = []
 var clock: float = 0.0
 
-func _mesh(shape: PrimitiveMesh, at: Vector3, color: String, glow: bool = false) -> MeshInstance3D:
-	var node: MeshInstance3D = MeshInstance3D.new()
-	node.mesh = shape
-	node.position = at
-	var mat: StandardMaterial3D = StandardMaterial3D.new()
-	mat.albedo_color = Color(color)
-	if glow:
-		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	node.material_override = mat
-	add_child(node)
-	return node
-
-func _box(at: Vector3, size: Vector3, paint: String) -> MeshInstance3D:
-	var shape: BoxMesh = BoxMesh.new()
-	shape.size = size
-	return _mesh(shape, at, paint)
-
 func _ready() -> void:
-	_box(Vector3(0,-0.45,0.4), Vector3(16.8,0.65,11.4), "301e28")
-	var ground: PlaneMesh = PlaneMesh.new()
-	ground.size = Vector2(16.8,11.4)
-	var surface: MeshInstance3D = _mesh(ground,Vector3(0,0,0.4),"ffffff")
-	floor_material = surface.material_override
-	floor_material.uv1_scale = Vector3(3,2,1)
-	floor_material.texture_repeat = true
-	floor_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-	get_node("/root/AssetManager").asset_updated.connect(_refresh_floor)
-	_refresh_floor("arena_floor")
-	for side: int in [-1,1]:
-		for x: float in [6.73,6.86]:
-			_box(Vector3(x * side,0.008,0),Vector3(0.04,0.015,10.3),"ce9557")
-		for z: float in [-4.22,4.22]:
-			_box(Vector3(3.35 * side,0.008,z),Vector3(6.72,0.015,0.037),"daaa64")
-		for z: float in [-4.8,4.88]:
-			_box(Vector3(4 * side,0.06,z),Vector3(8,0.16,0.38),"803d28")
-		_box(Vector3(side * 7.25,0.35,0.0),Vector3(0.16,0.17,10.4),"873c26")
-		for z: float in [-4.7,-1.6,1.6,4.7]:
-			_box(Vector3(side * 7.25,0.32,z),Vector3(0.32,0.82,0.32),"502a26")
-			_box(Vector3(side * 7.25,0.77,z),Vector3(0.38,0.11,0.38),"db9945")
-		for x: float in [1.65,6.35]:
-			_torch(Vector3(side * x,0,-4.7))
-		_torch(Vector3(side * 5.85,0,4.52))
-		for i: int in 2:
-			var p: Vector3 = Vector3(side*(4.7+i*2.8),0,-5.35)
-			_box(p+Vector3.UP*1.55,Vector3(0.09,3.1,0.09),"472931")
-			_box(p+Vector3.UP*3,Vector3(1.06,0.07,0.08),"d19f59")
-			_box(p+Vector3.UP*2,Vector3(0.87,1.96,0.05),"1c5863" if side<0 else "8d2025")
-			_box(p+Vector3(0,2.13,0.04),Vector3(0.5,0.5,0.025),"ebb95e").rotation.z = PI/4
-			_box(p+Vector3(0,2.13,0.06),Vector3(0.34,0.34,0.025),"692635").rotation.z = PI/4
-	# Small hammered studs along the outer timbers.
-	for x: int in range(-7,8):
-		for z: float in [-4.8,4.88]:
-			_box(Vector3(x,0.16,z),Vector3(0.085,0.04,0.085),"dfac62").rotation.y = PI/4
+	if not assets:
+		assets = get_node("/root/AssetManager")
+	assets.asset_updated.connect(_refresh_art)
+	var light: GradientTexture2D = GradientTexture2D.new()
+	light.fill = GradientTexture2D.FILL_RADIAL
+	light.fill_from = Vector2(0.5,0.5)
+	light.fill_to = Vector2(1,0.5)
+	light.gradient = Gradient.new()
+	light.gradient.offsets = PackedFloat32Array([0,0.38,1])
+	light.gradient.colors = PackedColorArray([Color("ffac43bb"),Color("ff711754"),Color("ff610000")])
+	var glow: CanvasItemMaterial = CanvasItemMaterial.new()
+	glow.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	for i: int in FLAMES.size():
+		var halo: TextureRect = TextureRect.new()
+		halo.texture = light
+		halo.material = glow
+		halo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		halo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		arena.add_child(halo)
+		halos.append(halo)
+		_embers()
+	_refresh_art(KEY)
+	arena.resized.connect(_layout)
 
-func _refresh_floor(key: String) -> void:
-	if key=="arena_floor":
-		floor_material.albedo_texture = get_node("/root/AssetManager").get_texture(key,"res://assets/art/env/arena_floor.jpg")
+func _refresh_art(key: String) -> void:
+	if key==KEY:
+		arena.texture = assets.get_texture(KEY,PATH)
+		_layout()
 
-func _torch(at: Vector3) -> void:
-	_box(at+Vector3.UP*0.52,Vector3(0.18,1.04,0.18),"371c1c")
-	_box(at+Vector3.UP*1.02,Vector3(0.44,0.25,0.44),"5c3730")
-	for i: int in 3:
-		var fire: PrismMesh = PrismMesh.new()
-		fire.size = Vector3(0.26,0.56-i*0.09,0.22)
-		var tip: MeshInstance3D = _mesh(fire,at+Vector3((i-1)*0.1,1.35,0.07*i),["ff7229","ffb12d","fff396"][i],true)
-		flames.append(tip)
-	var light: OmniLight3D = OmniLight3D.new()
-	light.position = at+Vector3.UP*1.5
-	light.light_color = Color("ff883e")
-	light.light_energy = 4.2
-	light.omni_range = 4.6
-	add_child(light)
+func _layout() -> void:
+	var view: Vector2 = arena.size
+	if view.y<=0 or view.x<=0:
+		return
+	# Preserve the 16:9 formation width on narrower tablets.
+	var extra: float = maxf(1.0,view.y*16.0/(view.x*9.0))
+	camera.fov = rad_to_deg(2*atan(tan(deg_to_rad(25.5))*extra))
+	camera.rotation_degrees.x = -14.5+minf(5,9*(extra-1))
+	var source: Vector2 = arena.texture.get_size()
+	var cover: Vector2 = source*maxf(view.x/source.x,view.y/source.y)
+	arena.pivot_offset = view*0.5
+	arena.scale = Vector2.ONE*1.04
+	var offset: Vector2 = (view-cover)*0.5
+	for i: int in halos.size():
+		var halo: TextureRect = halos[i]
+		halo.size = Vector2.ONE*cover.x*0.104
+		halo.position = offset+cover*Vector2(FLAMES[i]/1280.0,367.0/720.0)-halo.size*0.5
+	_process(0)
 
 func _process(delta: float) -> void:
 	clock += delta
-	for i: int in flames.size():
-		flames[i].scale.y = 1.0 + sin(clock * 15 + i * 7) * 0.25
-		flames[i].rotation.z = 0.21 * cos(clock * 8 + i * 3)
+	var margin: Vector2 = arena.size*0.018
+	var shift: Vector2 = Vector2(-camera.h_offset,camera.v_offset)*arena.size.y*0.055
+	arena.position = shift.clamp(-margin,margin)
+	for i: int in halos.size():
+		var halo: TextureRect = halos[i]
+		halo.modulate.a = 0.69+0.16*sin(clock*3.8+i*2)+0.07*sin(clock*10.7+i)
+		var point: Vector2 = halo.get_global_rect().get_center()
+		fires[i].global_position = camera.project_position(point,16.0)
+
+func _embers() -> void:
+	var sparks: CPUParticles3D = CPUParticles3D.new()
+	sparks.local_coords = true
+	sparks.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	sparks.emission_box_extents = Vector3(0.28,0.06,0.04)
+	sparks.amount = 14
+	sparks.lifetime = 2.6
+	sparks.preprocess = 2
+	sparks.direction = Vector3.UP
+	sparks.gravity = Vector3(0.035,0.04,0)
+	sparks.initial_velocity_min = 0.22
+	sparks.initial_velocity_max = 0.78
+	sparks.scale_amount_min = 0.35
+	var ember: QuadMesh = QuadMesh.new()
+	ember.size = Vector2(0.027,0.043)
+	var gold: StandardMaterial3D = StandardMaterial3D.new()
+	gold.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	gold.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	gold.albedo_color = Color("ffc686")
+	ember.material = gold
+	gold.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var fade: Gradient = Gradient.new()
+	fade.offsets = PackedFloat32Array([0,0.15,0.62,1])
+	fade.colors = PackedColorArray([Color.TRANSPARENT,Color.WHITE,Color("ffd282b0"),Color.TRANSPARENT])
+	sparks.color_ramp = fade
+	gold.vertex_color_use_as_albedo = true
+	sparks.mesh = ember
+	add_child(sparks)
+	fires.append(sparks)

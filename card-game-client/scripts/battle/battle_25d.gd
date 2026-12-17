@@ -14,7 +14,8 @@ var units: Dictionary[int, Unit] = {}
 var vfx: VFX = VFX.new()
 var hud: HUD = HUD.new()
 var font: SystemFont = SystemFont.new()
-var floats: Array[Label3D] = []
+const FloatText = preload("res://scripts/battle/battle_float.gd")
+var floats: Array[FloatText] = []
 @onready var assets: Node = get_node("/root/AssetManager")
 var response: Dictionary
 var active: int = 0
@@ -45,7 +46,6 @@ func _ready() -> void:
 	session.pending_battle = {}
 	if not data.is_empty():
 		hud.return_path = session.battle_return
-		hud.return_button.text = tr("TXT_RETURN")
 		hud.boss_mode = data.has("weekly_damage")
 		hud.score = data.get("score",-1)
 	play_response(Demo.load_response() if data.is_empty() else data)
@@ -78,17 +78,15 @@ func _name_unit(slot: int) -> void:
 	var id: int = director.units[slot].hero
 	var art: String = _art_key(id,slot)
 	unit.title = tr(ENEMY_LABELS[art]) if ENEMY_LABELS.has(art) else (tr("TXT_FOE") if slot<0 else "")+tr("HERO_%d_NAME" % id)
-	unit.nametag.text = unit.title
+	unit.bars.caption = unit.title
+	unit.bars.queue_redraw()
 
 func _translate() -> void:
-	hud.return_button.text = tr("TXT_TOWN") if hud.return_path.is_empty() else tr("TXT_RETURN")
-	hud.skip_button.text = tr("UI_SKIP")
-	hud.replay_button.text = tr("TXT_REPLAY")
+	hud.translate()
 	for slot: int in units:
 		_name_unit(slot)
 		units[slot].sync(director.units[slot])
 	if active in units and not director.done:
-		hud.caster = units[active].title
 		hud.skill = _skill(director.events[director.index])
 		if cutin.visible:
 			cutin.title.text = hud.skill
@@ -116,8 +114,7 @@ func _replay() -> void:
 		var unit: Unit = Unit.new()
 		add_child(unit)
 		var key: String = _art_key(data.hero,id)
-		var model: String = "enemy_soldier" if key.begins_with("enemy_") else key
-		unit.setup(id,data,font,_texture(key),model)
+		unit.setup(id,data,font,_texture(key),key)
 		units[id] = unit
 		_name_unit(id)
 	hud.reset()
@@ -125,22 +122,23 @@ func _replay() -> void:
 
 func _start(event: Dictionary) -> void:
 	active = Director.key(event.actor)
-	var cfg: Dictionary = CONFIG.data.get(str(event.skill_id),{})
 	hud.ultimate = event.kind == "ULTIMATE"
-	hud.caster = units[active].title
-	hud.accent = Color(cfg.get("color","#cfacff"))
 	hud.skill = _skill(event)
 	hud.queue_redraw()
 	if event.kind == "SKIP_STUNNED":
-		_float(units[active],tr("TXT_STUN"),Color("ffca63"),0)
+		_float(units[active],tr("TXT_STUN"),"status",0)
 	if event.kind in ["NORMAL","ULTIMATE"]:
 		var id: int = director.units[active].hero
-		var key: String = "boss_cross_1" if _art_key(id,active)=="boss_cross_1" else "hero_%d" % id
+		var key: String = _art_key(id,active)
+		cutin.anchor = units[active].bars.position+Vector2(46,-40)
+		if hud.ultimate:
+			hud.focus_cast(active)
 		cutin.begin(hud.skill,key if hud.ultimate else "",_texture(key) if hud.ultimate else null,active>0)
 		if not hud.ultimate:
 			_release(event)
 
 func _release(event: Dictionary) -> void:
+	hud.focus_cast(0)
 	vfx.begin(event,units,CONFIG.data.get(str(event.skill_id),{}))
 	vfx.sample(director,hud.ultimate)
 
@@ -155,41 +153,43 @@ func _apply(effect: Dictionary, instant: bool) -> void:
 	var id: int = Director.key(effect.target)
 	var unit: Unit = units[id]
 	unit.sync(director.units[id])
+	var side: HUD.Wing = hud.allies if id>0 else hud.enemies
+	side.sync(director.units,id>0,false)
+	if id in hud.cards:
+		hud.cards[id].sync(director.units[id])
 	match effect.kind:
 		"DAMAGE", "CRIT":
 			unit.motion("hit")
 			unit.flash = 0.14
 			var crit: bool = effect.kind == "CRIT"
-			var shade: Color = Color("ffa06b") if id > 0 else Color("fff3d2")
-			_float(unit,(tr("TXT_CRIT") if crit else "−") + str(effect.amount),Color("dba0ff") if effect.buff == "POISON" else shade,0)
+			var kind: String = "ultimate" if hud.ultimate else "normal"
+			if effect.get("buff","")=="POISON" or director.events[director.index].kind=="POISON":
+				kind = "poison"
+			_float(unit,(tr("TXT_CRIT") if crit else "−")+str(effect.amount),kind,0)
+		"SHIELD":
+			_float(unit,"+"+str(effect.amount),"shield",0.32)
 		"HEAL":
-			_float(unit,"+" + str(effect.amount),Color("74ffc3"),0)
+			_float(unit,"+" + str(effect.amount),"heal",0)
 		"BUFF_APPLY":
-			_float(unit,{"POISON":tr("TXT_POISON"),"ATK_UP":tr("TXT_ATK_BOOST"),"STUN":tr("TXT_STUN")}.get(effect.buff,effect.buff),Color("ffda68"),0.39)
+			_float(unit,{"POISON":tr("TXT_POISON"),"ATK_UP":tr("TXT_ATK_BOOST"),"STUN":tr("TXT_STUN")}.get(effect.buff,effect.buff),"status",0.0)
 	hud.queue_redraw()
 
-func _float(unit: Unit, text: String, tint: Color, offset: float) -> void:
-	var label: Label3D = Label3D.new()
-	label.font = font
-	label.font_size = 52
-	label.outline_size = 14
-	label.text = text
-	label.no_depth_test = true
-	label.render_priority = 10
-	label.modulate = tint
-	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	label.pixel_size = 0.0063
-	label.position = unit.position + Vector3(0,1.0+offset,0.23)
+func _float(unit: Unit,text: String,kind: String,offset: float) -> void:
+	var label: FloatText = FloatText.new()
 	add_child(label)
+	label.z_index = 100
+	var at: Vector2 = vfx.camera.unproject_position(unit.global_position+Vector3.UP*(1.0+offset))
+	label.setup(font,text,kind,at,-unit.facing)
 	floats.append(label)
 
 func _end() -> void:
 	active = 0
+	hud.focus_cast(0)
 	cutin.clear()
 	vfx.clear()
 
 func _clear_floats() -> void:
-	for label: Label3D in floats:
+	for label: FloatText in floats:
 		label.free()
 	floats.clear()
 
@@ -199,6 +199,7 @@ func _finish() -> void:
 	for id: int in units:
 		units[id].sync(director.units[id])
 		if director.skipped:
+			units[id].bars.sync(director.units[id],true)
 			units[id].settle()
 		else:
 			units[id].tick(0,false)
@@ -207,6 +208,10 @@ func _finish() -> void:
 func _process(delta: float) -> void:
 	if not director.done:
 		director.advance(delta)
+		for unit: Unit in units.values():
+			unit.project()
+		if active in units:
+			_place_cast()
 	else:
 		for unit: Unit in units.values():
 			if unit.fall>=0 and unit.fall<1:
@@ -214,17 +219,36 @@ func _process(delta: float) -> void:
 
 func _step(dt: float) -> void:
 	for i: int in range(floats.size()-1,-1,-1):
-		var label: Label3D = floats[i]
-		label.position.y += dt*0.95
-		label.modulate.a = maxf(0,label.modulate.a-dt*1.22)
-		if label.modulate.a <= 0:
+		var label: FloatText = floats[i]
+		if label.tick(dt):
 			label.free()
 			floats.remove_at(i)
 	for id: int in units:
 		units[id].tick(dt,id == active)
+	hud.tick(dt)
 	if cutin.visible:
-		cutin.sample(director.elapsed/(director.intro if hud.ultimate else 0.83))
+		if hud.ultimate:
+			cutin.sample(director.elapsed/director.intro)
 		if hud.ultimate and not cutin.visible:
 			_release(director.events[director.index])
 	if vfx.actor:
 		vfx.sample(director,hud.ultimate)
+
+# The lower viewing angle can bring the attacker's plate over the target's.
+# Resolve in screen space after projection, without changing the attack path.
+func _place_cast() -> void:
+	var actor: Unit = units[active]
+	var plate: Control = actor.bars
+	var small: bool = cutin.visible and not hud.ultimate
+	var ceiling: float = plate.position.y-46
+	for other: Unit in units.values():
+		if actor==other or not other.bars.visible:
+			continue
+		var diff: Vector2 = plate.position-other.bars.position
+		if director.dash>0 and absf(diff.x)<92 and absf(diff.y)<40:
+			plate.position.y = other.bars.position.y-42
+		if small and absf(diff.x)<46+cutin.strip.size.x/2 and diff.y<110:
+			ceiling = minf(ceiling,other.bars.position.y-60)
+	if small:
+		cutin.anchor = Vector2(plate.position.x+46,maxf(143,minf(ceiling,plate.position.y-46)))
+		cutin.sample(director.elapsed/0.83)
