@@ -14,6 +14,7 @@ import (
 	"syscall"
 	"time"
 
+	"card-game-server/internal/admin"
 	"card-game-server/internal/cross"
 	"card-game-server/internal/game/actor"
 	"card-game-server/internal/game/module"
@@ -121,6 +122,7 @@ func Run(ctx context.Context, role string) error {
 		}
 		g = gate.NewRemote(tokens, game, timeout)
 		mux.Handle("/ws", g.WebSocket())
+		bindPush(mux, g, key)
 		handler = mux
 		tcp, err = net.Listen("tcp", tcpAddr)
 		if err != nil {
@@ -149,7 +151,8 @@ func Run(ctx context.Context, role string) error {
 				bind(internal, "consume", func(_ context.Context, q ticket) (errcode.Code, error) { return svc.Consume(q.UID, q.Token), nil })
 				mux.Handle("/internal/", http.StripPrefix("/internal", protect(internal, key)))
 			}
-			mux.Handle("/", svc.Handler(store, flags, dir, os.Getenv("ADMIN_TOKEN")))
+			secret := os.Getenv("ADMIN_TOKEN")
+			mux.Handle("/", admin.Wrap(svc.Handler(store, flags, dir, secret), secret, game.ops()))
 			handler = mux
 		case "game":
 			addr = gameAddr
@@ -164,7 +167,16 @@ func Run(ctx context.Context, role string) error {
 			}
 			actors := actor.NewManager(d.players, zone, store)
 			r := router.New(flags, actors)
-			module.RegisterWithCross(r, store, zone, cross.SystemClock{})
+			var social repo.Social = new(memory.Social)
+			if d.redis != nil {
+				social = d.redis
+			}
+			push := newPeer(wsAddr+"/internal", key)
+			defer push.client.CloseIdleConnections()
+			reg := module.RegisterServices(r, store, zone, cross.SystemClock{}, social, push)
+			bindOps(mux, reg.Ops())
+			handler = admin.Wrap(handler, os.Getenv("ADMIN_TOKEN"), reg.Ops())
+			bind(mux, "ready", func(_ context.Context, id int64) (empty, error) { r.Ready(id); return empty{}, nil })
 			bindGame(mux, gate.LocalGame{Router: r, Actors: actors})
 			stop = func(ctx context.Context) error {
 				if err := actors.Shutdown(ctx); err != nil {

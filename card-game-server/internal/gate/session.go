@@ -32,6 +32,7 @@ var binaryPacket = websocket.Codec{Unmarshal: func(data []byte, kind byte, dst a
 }}
 
 type session struct {
+	ready bool // protected by Server.mu
 	net.Conn
 	uid     int64
 	writeMu sync.Mutex

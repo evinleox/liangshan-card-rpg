@@ -175,7 +175,11 @@ func _receive(frame: PackedByteArray, generation: int) -> void:
 			return
 		var cmd: int = packet.cmd
 		var seq: int = packet.seq
-		if cmd != Cmd.CMD_KICK_NOTIFY and _pending.get(seq, -1) != cmd:
+		var push: bool = cmd in [Cmd.CMD_MAIL_NOTIFY,Cmd.CMD_CHAT_NOTIFY]
+		if push and (phase!=Phase.ONLINE or seq!=0):
+			_fail(Codes.ERR_INVALID_PACKET)
+			return
+		if not push and cmd != Cmd.CMD_KICK_NOTIFY and _pending.get(seq, -1) != cmd:
 			_fail(Codes.ERR_INVALID_PACKET)
 			return
 		var data: Dictionary = PB.decode(PB.COMMANDS[cmd], packet.payload)
@@ -186,6 +190,9 @@ func _receive(frame: PackedByteArray, generation: int) -> void:
 			logout()
 			kicked.emit(data.reason)
 			return
+		if push:
+			get_node("/root/GameState").apply_response(cmd,data)
+			continue
 		_pending.erase(seq)
 		if cmd == Cmd.CMD_AUTH_RESP:
 			if data.code != 0:

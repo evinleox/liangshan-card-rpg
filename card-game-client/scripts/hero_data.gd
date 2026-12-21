@@ -92,3 +92,44 @@ static func formation_error(members: Array, owned: Array) -> int:
 		positions.append(m.pos)
 		ids.append(m.hero_id)
 	return 0
+
+const FORGE = preload("res://assets/configs/forge.json")
+const BONDS = preload("res://assets/configs/bonds.json")
+
+static func main_stats(e: Dictionary,level: int) -> Dictionary:
+	var spec: Dictionary = find(EQUIPS.data,e.cfg_id)
+	var result: Dictionary = {"flat":{},"pct":{}}
+	for kind: String in result:
+		for stat: String in spec.get(kind,{}):
+			result[kind][stat] = int(spec[kind][stat])*(10000+level*int(GROWTH.data.enhance_pct))/10000
+	return result
+
+static func evaluate(team: Array,definitions: Array) -> Array[Dictionary]:
+	var rows: Array[Dictionary] = []
+	for spec: Dictionary in definitions:
+		var bond: Dictionary = spec.duplicate(true)
+		bond.bond_id = int(spec.get("bond_id",spec.get("id",0)))
+		bond.progress = 0
+		for id: Variant in spec.hero_ids:
+			if int(id) in team:
+				bond.progress += 1
+		bond.active = bond.progress==spec.hero_ids.size()
+		rows.append(bond)
+	return rows
+
+static func team_power(team: Array,heroes: Array,bonds: Array) -> int:
+	var weights: Dictionary = {"hp":1,"atk":10,"def":8,"spd":5}
+	var total: int = 0
+	for id: int in team:
+		if not id:
+			continue
+		var h: Dictionary = find(heroes,id,"hero_id")
+		if h.is_empty():
+			continue
+		for stat: String in weights:
+			var pct: int = 10000
+			for bond: Dictionary in bonds:
+				if bond.active:
+					pct += int(bond.get("pct",{}).get(stat,0))
+			total += (int(h.attr[stat])*pct/10000)*int(weights[stat])
+	return total

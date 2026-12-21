@@ -12,6 +12,10 @@ const Pass = preload("res://assets/configs/battlepass.json")
 const Arena = preload("res://assets/configs/arena.json")
 const Boss = preload("res://assets/configs/cross_boss.json")
 const Reports = preload("res://assets/configs/demo_reports.json")
+const Social = preload("res://scripts/net/mock_social.gd")
+const Tower = preload("res://scripts/net/mock_tower.gd")
+var tower: Tower = Tower.new()
+var social: Social
 var owner_ref: WeakRef
 var player: RefCounted:
 	get: return owner_ref.get_ref()
@@ -35,6 +39,7 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 func _init(session: RefCounted, starter: bool) -> void:
 	owner_ref = weakref(session)
+	social = Social.new(self)
 	if starter:
 		diamond = int(Data.GROWTH.data.diamond)
 	else:
@@ -50,6 +55,8 @@ func _rollover() -> void:
 	var today: int = (int(Time.get_unix_time_from_system())+28800)/86400
 	if day != today:
 		day = today
+		social.reset_day()
+		tower.swept = false
 		attempts = 0
 		for row: Dictionary in Shop.data:
 			if row.limit_type == "daily":
@@ -74,6 +81,7 @@ func _grant(rewards: Array) -> Array:
 		var id: int = int(r.get("id",0))
 		var count: int = int(r.count)
 		match r.kind:
+			"pass_exp": pass_state.exp += count
 			"gold": player.gold += count
 			"diamond": diamond += count
 			"arena_coin": arena_coin += count
@@ -297,6 +305,16 @@ func _boss_rank(rows: Array) -> int:
 
 func handle(cmd: int,q: Dictionary) -> Dictionary:
 	_rollover()
+	if cmd>=C.CMD_TOWER_INFO_REQ and cmd<=C.CMD_TOWER_RANK_REQ:
+		return tower.handle(self,cmd,q)
+	if cmd>=C.CMD_QUEST_LIST_REQ:
+		return social.handle(cmd,q)
+	var result: Dictionary = _dispatch(cmd,q)
+	if not result.get("code",0):
+		social.record(cmd,q,result)
+	return result
+
+func _dispatch(cmd: int,q: Dictionary) -> Dictionary:
 	match cmd:
 		C.CMD_PVE_CHALLENGE_REQ: return _campaign(q.stage_id)
 		C.CMD_GACHA_DRAW_REQ: return _draw(q.pool_id,q.count)

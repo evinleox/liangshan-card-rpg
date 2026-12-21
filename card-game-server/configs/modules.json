@@ -5,5 +5,9 @@
   "battlepass": true,
   "monthlycard": true,
   "shop": true,
-  "cross_boss": true
+  "cross_boss": true,
+  "quest": true,
+  "mail": true,
+  "chat": true,
+  "tower": true
 }

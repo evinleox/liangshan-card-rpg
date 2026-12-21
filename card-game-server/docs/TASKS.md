@@ -249,3 +249,118 @@ M7 验收已通过（23 个测试包 100% PASS）！现在进入 V1.1 升级里�
 3. configs/shop.json 与 pkg/config、shop 模块支持 tab（general / arena / crossboss）与 4 种 currency（gold / diamond / arena_coin / boss_coin）校验与扣款，并为演武兑换与征剿兑换各补充 4-6 件商品（同时清理掉裸编号道具 501001）。
 4. 补齐对应单元测试，运行 `go vet ./...` 与 `go test -race -count=1 ./...`（启用 CGO）确保全部通过后汇报结果。
 ```
+
+
+---
+
+## M10（V1.3 社交与留存闭环）：每日任务（活跃度宝箱）+ 飞鸽传书邮件 + 世界聊天/跑马灯 + 战报分享回放
+
+### 锁定协议契约（前后端 100% 强一致，严禁更改 CmdID 与字段 tag 号！）
+在 `api/proto/client.proto` 新增以下 `CmdID` 与消息（不改动已有编号）：
+
+1. **每日任务（`quest` 模块，受 `FeatureGate` 控制）**：
+   - `CMD_QUEST_LIST_REQ = 8001` / `CMD_QUEST_LIST_RESP = 8002`
+     - `QuestProgress { int32 quest_id = 1; int32 progress = 2; int32 target = 3; bool claimed = 4; }`
+     - `QuestListResp { ErrorCode code = 1; string day_key = 2; int32 activity = 3; repeated QuestProgress quests = 4; repeated int32 claimed_chests = 5; }`
+   - `CMD_QUEST_CLAIM_REQ = 8003` (`{ int32 quest_id = 1; }`) / `CMD_QUEST_CLAIM_RESP = 8004` (`{ ErrorCode code = 1; int32 activity = 2; repeated Reward rewards = 3; }`)
+   - `CMD_QUEST_CHEST_CLAIM_REQ = 8005` (`{ int32 threshold = 1; }`) / `CMD_QUEST_CHEST_CLAIM_RESP = 8006` (`{ ErrorCode code = 1; repeated Reward rewards = 2; }`)
+2. **飞鸽传书邮件（`mail` 模块，受 `FeatureGate` 控制）**：
+   - `CMD_MAIL_LIST_REQ = 8101` / `CMD_MAIL_LIST_RESP = 8102`
+     - `MailItem { int64 mail_id = 1; string title = 2; string content = 3; string sender = 4; int64 created_at = 5; int64 expire_at = 6; bool read = 7; bool claimed = 8; repeated Reward attachments = 9; }`
+     - `MailListResp { ErrorCode code = 1; repeated MailItem mails = 2; int32 unread_count = 3; }`
+   - `CMD_MAIL_CLAIM_REQ = 8103` (`{ int64 mail_id = 1; }`，`0` 表示一键全领) / `CMD_MAIL_CLAIM_RESP = 8104` (`{ ErrorCode code = 1; repeated int64 claimed_ids = 2; repeated Reward rewards = 3; }`)
+   - `CMD_MAIL_DELETE_REQ = 8105` (`{ int64 mail_id = 1; }`，`0` 表示一键清理已读且无未领附件邮件) / `CMD_MAIL_DELETE_RESP = 8106` (`{ ErrorCode code = 1; repeated int64 deleted_ids = 2; }`)
+   - `CMD_MAIL_NOTIFY = 8107` (`{ int32 unread_count = 1; MailItem latest = 2; }` — 在线玩家收到新邮件时由 Gate 实时推送红点)
+3. **世界聊天、系统跑马灯与战报分享回放（`chat` 模块，受 `FeatureGate` 控制）**：
+   - `CMD_CHAT_HISTORY_REQ = 9001` (`{ int32 limit = 1; }`) / `CMD_CHAT_HISTORY_RESP = 9002` (`{ ErrorCode code = 1; repeated ChatMessage messages = 2; }`)
+   - `CMD_CHAT_SEND_REQ = 9003` (`{ string content = 1; string replay_id = 2; }`) / `CMD_CHAT_SEND_RESP = 9004` (`{ ErrorCode code = 1; ChatMessage message = 2; }`)
+   - `CMD_CHAT_NOTIFY = 9005` (`{ ChatMessage message = 1; }` — Gate 全服广播推送)
+     - `ChatMessage { int64 msg_id = 1; string channel = 2; int64 sender_uid = 3; string sender_name = 4; int32 sender_avatar = 5; int32 sender_title_id = 6; string content = 7; string replay_id = 8; string replay_summary = 9; int64 sent_at = 10; }`
+       - `channel`: `"world"`（玩家世界发言）或 `"system"`（系统跑马灯：抽卡大奖、竞技场登顶、GM 全服公告）
+   - `CMD_REPLAY_GET_REQ = 9013` (`{ string replay_id = 1; }`) / `CMD_REPLAY_GET_RESP = 9014` (`{ ErrorCode code = 1; string replay_id = 2; string summary = 3; BattleReport report = 4; }`)
+   - **战报自动归档**：在 `PveChallengeResp`（tag `10`）、`ArenaChallengeResp`（tag `10`）、`CrossBossChallengeResp`（tag `10`）中均新增 `string replay_id = 10;`，每次战斗结束后端将 `BattleReport` 存入内存/Redis 有界缓存（如保留最近 500 条，TTL 7 天），返回唯一 `replay_id`，玩家即可一键分享到世界聊天，其他玩家点击凭 `replay_id` 拉取完整确定性战报原样回放！
+
+### 目标交付物
+1. **配置表与热更新（`configs/quests.json` + `pkg/config`）**：
+   - 新增 `configs/quests.json`：定义 6 个每日任务（登录打卡、主线挑战、演武切磋、讨伐跨服 BOSS、聚义招贤、商行采购）及 4 档活跃度宝箱（`20 / 50 / 80 / 100`，宝箱奖励含铜钱、金锭及 **通行证经验 `pass_exp`**，直接联动 `battlepass` 升级！）。
+2. **每日任务钩子与自动跨日重置（`internal/game/module/quest`）**：
+   - 登录、主线、竞技场、跨服 BOSS、抽卡、商行等业务完成时自动递增当日对应任务进度（按 `YYYY-MM-DD` 跨日自动清零）。
+3. **飞鸽传书邮件系统 + GM 后台发奖接口（`internal/game/module/mail` + `internal/repo` + `admin` HTTP）**：
+   - 支持单人定向邮件与全服邮件（新老离线玩家上线自动同步未过期的全服邮件，7 天过期自动过滤）；
+   - 新建号自动送一封「梁山聚义迎新礼」迎新邮件（附铜钱+金锭，方便玩家立即可见红点并测试一键领取）；
+   - Admin HTTP 新增 `POST /admin/mail/send`（支持 `target_uid = 0` 全服发邮件或指定 UID，带 `title`/`content`/`attachments`）与 `POST /admin/broadcast`（发一条 `channel = "system"` 全服跑马灯），供 `card-game-ops` GM 平台直接调用！
+4. **Gate 全服广播推送 + 世界聊天 + 战报回放（`internal/gate` + `internal/game/module/chat`）**：
+   - Gate 支持 `Broadcast(cmd, payload)` 与 `PushToUID(uid, cmd, payload)`，实现在线玩家实时收到新邮件通知（`CMD_MAIL_NOTIFY`）与世界聊天/跑马灯（`CMD_CHAT_NOTIFY`）；
+   - 聊天支持频率限流（防刷屏，如 2 秒 1 条）与长度校验（≤ 120 字符），保留最近 50 条历史消息；
+   - 玩家在竞技场夺得第 1 名或抽中保底大奖时，服务端自动推送一条 `channel = "system"` 跑马灯广播。
+5. **单元测试与竞态检查**：
+   - 覆盖每日任务进度递增/跨日重置/活跃度宝箱联动通行证经验、邮件定向与全服发放/一键领取/清理/在线推送、世界聊天限流/历史/广播、战报归档与 `CMD_REPLAY_GET_REQ` 原样回放；
+   - 运行 `go vet ./...` 与 `go test -race -count=1 ./...`（启用 CGO）100% PASS。
+
+### 可直接发给后端 Codex 的指令
+```text
+请阅读 docs/TASKS.md 中的「M10（V1.3 社交与留存闭环）：每日任务 + 飞鸽传书邮件 + 世界聊天/跑马灯 + 战报分享回放」，严格按照文中锁定的 Protobuf CmdID（8001-8006, 8101-8107, 9001-9005, 9013-9014）与字段 tag 号完成全部开发：
+1. 更新 api/proto/client.proto 与 pkg/pb，在 PveChallengeResp / ArenaChallengeResp / CrossBossChallengeResp 新增 string replay_id = 10。
+2. 新增 configs/quests.json 与 pkg/config 校验，实现 internal/game/module/quest（每日 6 任务自动埋点计数 + 20/50/80/100 活跃度宝箱 + 联动 battlepass 经验 + 跨日重置）。
+3. 实现 internal/game/module/mail 与持久化（单人/全服邮件、迎新邮件、一键领取、一键清理、在线 Push 通知）及 Admin HTTP 接口 POST /admin/mail/send 与 POST /admin/broadcast。
+4. 实现 Gate 全服广播与定向推送、internal/game/module/chat（世界聊天限流/历史/广播、系统跑马灯自动播报）与战报有界归档回放（CMD_REPLAY_GET_REQ）。
+5. 所有新模块接入 FeatureGate，补齐完整单元测试与 E2E 测试，运行 `go vet ./...` 与 `go test -race -count=1 ./...`（启用 CGO）全部通过后汇报结果。
+```
+
+
+---
+
+## M11：水浒好汉羁绊 + 装备强化/词条洗练 + 天罡演武塔（Proposal B + C）
+
+### 1. 锁定协议（`api/proto/common.proto` & `api/proto/client.proto`）
+- **新增 `ErrorCode`**（紧接 `ERR_REPLAY_NOT_FOUND = 54`）：
+  - `ERR_EQUIP_MAX_LEVEL = 55`
+  - `ERR_EQUIP_NO_AFFIX = 56`
+  - `ERR_TOWER_FLOOR_LOCKED = 57`
+  - `ERR_TOWER_ALREADY_SWEPT = 58`
+  - `ERR_TOWER_NO_CLEAR_FLOOR = 59`
+- **新增 `CmdID`**：
+  - 装备强化：`CMD_EQUIP_ENHANCE_REQ = 3017` / `CMD_EQUIP_ENHANCE_RESP = 3018`
+  - 词条洗练：`CMD_EQUIP_REFORGE_REQ = 3019` / `CMD_EQUIP_REFORGE_RESP = 3020`
+  - 好汉羁绊：`CMD_BOND_LIST_REQ = 3021` / `CMD_BOND_LIST_RESP = 3022`
+  - 天罡演武塔：`CMD_TOWER_INFO_REQ = 7101` / `CMD_TOWER_INFO_RESP = 7102`、`CMD_TOWER_CHALLENGE_REQ = 7103` / `CMD_TOWER_CHALLENGE_RESP = 7104`、`CMD_TOWER_SWEEP_REQ = 7105` / `CMD_TOWER_SWEEP_RESP = 7106`、`CMD_TOWER_RANK_REQ = 7107` / `CMD_TOWER_RANK_RESP = 7108`
+- **核心 Message 字段编号锁定**：
+  - `EquipEnhanceReq { int64 equip_uid = 1; }`
+  - `EquipEnhanceResp { ErrorCode code = 1; Equip equip = 2; Hero hero = 3; int64 gold = 4; }`
+  - `EquipReforgeReq { int64 equip_uid = 1; repeated int32 lock_indices = 2; }`
+  - `EquipReforgeResp { ErrorCode code = 1; Equip equip = 2; Hero hero = 3; int64 gold = 4; int64 diamond = 5; }`
+  - `BondInfo { int32 bond_id = 1; string name = 2; repeated int32 hero_ids = 3; Attr pct = 4; int32 start_rage = 5; bool active = 6; }`
+  - `BondListReq {}` / `BondListResp { ErrorCode code = 1; repeated BondInfo bonds = 2; }`
+  - `TowerFloorPreview { int32 floor = 1; string name = 2; bool is_boss = 3; int32 boss_hero_id = 4; int64 recommend_power = 5; repeated Reward first_rewards = 6; repeated Reward sweep_rewards = 7; }`
+  - `TowerInfoReq {}` / `TowerInfoResp { ErrorCode code = 1; int32 max_floor = 2; int32 total_floors = 3; bool swept_today = 4; TowerFloorPreview next_floor = 5; repeated Reward sweep_preview = 6; int32 my_rank = 7; }`
+  - `TowerChallengeReq { int32 floor = 1; }` / `TowerChallengeResp { ErrorCode code = 1; BattleReport report = 2; repeated Reward rewards = 3; int32 max_floor = 4; string replay_id = 10; }`
+  - `TowerSweepReq {}` / `TowerSweepResp { ErrorCode code = 1; int32 swept_floors = 2; repeated Reward rewards = 3; bool swept_today = 4; }`
+  - `TowerRankReq { int32 limit = 1; }` / `TowerRankResp { ErrorCode code = 1; repeated RankEntry entries = 2; int32 my_rank = 3; }`
+
+### 2. 数据表与热更新（`configs/`）
+- 新增 `configs/bonds.json`（接入 `pkg/config` 热更新校验）：定义 6 组经典水浒羁绊：
+  1. `替天行道`（1001 宋江 + 1004 吴用 + 1005 公孙胜）：全队攻击 +10%、生命 +8%、开场怒气 +15
+  2. `豹子与神射`（1007 林冲 + 1008 花荣）：全队攻击 +12%、速度 +8%
+  3. `烈酒豪侠`（1002 鲁智深 + 1009 武松 + 1010 李逵）：全队生命 +14%、攻击 +10%
+  4. `梁山双柱`（1003 卢俊义 + 1006 关胜）：全队防御 +15%、生命 +10%
+  5. `忠义两全`（1001 宋江 + 1010 李逵）：全队攻击 +8%、开场怒气 +10
+  6. `景阳义聚`（1001 宋江 + 1002 鲁智深 + 1007 林冲）：全队生命 +10%、防御 +10%
+- 新增 `configs/tower.json`（接入 `pkg/config` 热更新校验）：30 层递增难度配置，每 5 层（5/10/15/20/25/30）为水浒名将守关 Boss（`is_boss: true`），含首通奖励（金锭 + 专属神兵碎片/武将碎片 + 铜钱）与每日扫荡奖励。
+- 更新 `configs/modules.json`：增加 `"tower": true`。
+
+### 3. 核心业务实现
+1. **水浒好汉羁绊**：
+   - 在生成战斗出战快照（`FormationSnap`：主线、竞技场攻防、跨服BOSS、天罡演武塔）时，自动匹配上阵武将满足的全部羁绊，叠加全队百分比属性（`hp/atk/def/spd`）与开场怒气（`UnitSnap.rage += start_rage`）。
+   - `CMD_BOND_LIST_REQ(3021)` 返回全部羁绊配置及基于当前 `FORMATION_PVE` 实时计算的 `active` 状态。
+2. **装备强化（+1 ~ +15）与词条洗练**：
+   - 装备强化上限为 `15` 级（达上限返回 `ERR_EQUIP_MAX_LEVEL`）；每次强化消耗递增铜钱（如 `level * 500 + 500`），升级后在 `internal/game/attr` 中按等级线性提升该装备主属性（如每级 `+8%` 主属性），若装备已穿戴则同步重算对应武将属性与战力并落库。
+   - 词条洗练仅对带词条的防具/首饰生效（无词条返回 `ERR_EQUIP_NO_AFFIX`）；基础消耗铜钱（如 `1500`），每锁定 1 条词条额外消耗金锭（如 `50`），未锁定词条重新按装备词条池随机生成，穿戴中同样即时重算武将属性与战力。
+3. **天罡演武塔（`internal/game/module/tower`）**：
+   - 作为独立可插拔模块注册至 `FeatureGate`（`tower` 关闭时返回 `ERR_MODULE_DISABLED`）。
+   - 只能逐层挑战（`floor == max_floor + 1`，否则返回 `ERR_TOWER_FLOOR_LOCKED`）；胜利后更新 `max_floor`、发放首通奖励、写入本服爬塔榜（按 `max_floor` 降序，同层按达成时间先到先得）、并调用战报归档返回 `replay_id`（支持分享到江湖聊天回放）。
+   - 每日一键扫荡（`CMD_TOWER_SWEEP_REQ`）：需 `max_floor >= 1`（否则 `ERR_TOWER_NO_CLEAR_FLOOR`），每日按 UTC/本地自然日限 1 次（重复返回 `ERR_TOWER_ALREADY_SWEPT`），汇总发放 `1..max_floor` 的扫荡奖励。
+   - 联动每日功课（如有 `tower` 或通用挑战计数可安全推进）。
+
+### 4. 验收要求
+- 补齐 `internal/game/module/tower`、`internal/game/module/hero`（强化/洗练/羁绊）、`pkg/config` 及全链路集成测试。
+- 全量 `go vet ./...` 与 `go test -race -count=1 ./...` 100% 通过。

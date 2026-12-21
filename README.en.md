@@ -13,8 +13,8 @@
   <img src="https://img.shields.io/badge/Go-1.22+-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go 1.22+" />
   <img src="https://img.shields.io/badge/Godot-4.7.2-478CBF?style=flat-square&logo=godotengine&logoColor=white" alt="Godot 4.7.2" />
   <img src="https://img.shields.io/badge/Protocol-WebSocket%20%2B%20Protobuf-10B981?style=flat-square" alt="WebSocket + Protobuf" />
-  <img src="https://img.shields.io/badge/Go%20Tests-23%2F23%20-race%20PASS-22C55E?style=flat-square" alt="Go Race Tests" />
-  <img src="https://img.shields.io/badge/Client%20Checks-2920%20PASS-22C55E?style=flat-square" alt="Client Checks" />
+  <img src="https://img.shields.io/badge/Go%20Tests-27%2F27%20-race%20PASS-22C55E?style=flat-square" alt="Go Race Tests" />
+  <img src="https://img.shields.io/badge/Client%20Checks-3249%20PASS-22C55E?style=flat-square" alt="Client Checks" />
   <img src="https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
 
@@ -32,10 +32,9 @@
 | :---: | :---: |
 | <img src="docs/images/battle_25d.png" alt="2.5D Battle Arena" /> | <img src="docs/images/lobby_town.png" alt="Song Dynasty Town Lobby" /> |
 
-<p align="center">
-  <img src="docs/images/formation_drag.png" alt="Immersive 2.5D Drag-and-Drop Formation" width="72%" /><br/>
-  <sub>Immersive 2.5D Drag-and-Drop Formation (Mouse &amp; Touch Drag Placement, Swapping, and PVE/PVP Presets)</sub>
-</p>
+| 2.5D Drag-and-Drop Formation & Real-Time Hero Bonds | 30-Floor Heavenly Star Tower (Bosses, Sweep & Ranking) |
+| :---: | :---: |
+| <img src="docs/images/formation_drag.png" alt="Immersive 2.5D Drag-and-Drop Formation with Hero Bonds" /> | <img src="docs/images/tower_pagoda.png" alt="30-Floor Heavenly Star Martial Pagoda" /> |
 
 ---
 
@@ -54,7 +53,7 @@
 
 ### 1. Distributed Multi-Node Topology + Single-Binary `allinone`
 - **Stateless Edge & Auth (`cmd/login` + `cmd/gate`)**: `login` handles HTTP/JSON authentication and session token issuance; stateless `gate` clusters terminate WebSocket connections, handle binary Protobuf framing, heartbeats, and duplicate-login kick-outs for horizontal scale.
-- **Sharded Single-Writer Actor Model (`cmd/game`)**: Every player UID maps to a single-writer Actor mailbox so state mutations execute serially without cross-goroutine lock contention or item-duplication races. Verified with **`go test -race` passing across all 23 Go packages**.
+- **Sharded Single-Writer Actor Model (`cmd/game`)**: Every player UID maps to a single-writer Actor mailbox so state mutations execute serially without cross-goroutine lock contention or item-duplication races. Verified with **`go test -race` passing across all 27 Go packages**.
 - **Cross-Server Service (`cmd/cross`)**: Hosts the weekly Cross-Server World Boss (Lord Fang La), global Top-50 damage rankings, Monday resets, and 7-day expiring titles.
 - **Persistence (`internal/repo/sqlredis` & `internal/repo/memory`)**: Production MySQL + Redis write-through caching alongside an in-memory repository for zero-dependency local dev and CI.
 
@@ -63,14 +62,14 @@
 - **Composable Atomic Effect Pipeline**: 7 built-in pure effect handlers (`DAMAGE`, `HEAL`, `SHIELD`, `LIFESTEAL`, `CLEANSE`, `ADD_RAGE`, `BUFF`) let designers author complex multi-effect hero ultimates purely in JSON with zero engine code changes.
 - **Deep RPG Progression**: 10 iconic Liangshan heroes (no-waste R → SR → SSR rarity ascension, 1–5 stars, 3 normal skills + 1 ultimate scaling with rarity/stars), 10 equipment slots (exclusive weapon + 6 armor pieces + 3 accessories with rolled affixes and 3/6-piece set bonuses), and 20-turn timeout resolution.
 
-### 3. Pluggable Modules, Runtime `FeatureGate`, and Zero-Downtime Hot-Reload
-- **8 Pluggable Gameplay Modules**: `hero`, `campaign`, `arena`, `gacha`, `shop`, `battlepass`, `monthlycard`, and `crossboss` all implement a uniform module contract for fast, maintainable feature expansion.
+### 3. 12 Pluggable Modules, Runtime `FeatureGate`, and Zero-Downtime Hot-Reload
+- **12 Pluggable Gameplay Modules**: `hero` (progression, formation, Water Margin hero bonds, `+1~+15` equipment enhancement & affix lock/reforge), `campaign`, `tower` (30-floor PVE pagoda, named Boss every 5 floors, daily one-click sweep & server leaderboard), `arena`, `gacha`, `shop`, `battlepass`, `monthlycard`, `crossboss`, `quest` (daily missions & 20/50/80/100 activity chests), `mail` (single/global inbox with live push badges), and `chat` (world chat, system marquee broadcasts & deterministic battle replay archive/sharing).
 - **Runtime `FeatureGate`**: Any gameplay module can be toggled off live without redeploying, returning `ERR_MODULE_DISABLED` gracefully.
 - **Zero-Downtime JSON Config Hot-Reload**: Config edits are validated atomically before swapping live in-memory snapshots (with automatic rollback on validation error) without dropping active WebSocket sessions.
 - **4-Currency Song-Dynasty Economy**: Copper Cash (`gold`), Gold Ingot (`diamond`), Arena Token (`arena_coin`), and Loyalty Crest (`boss_coin`) wired end-to-end across rewards and a 3-tab exchange shop.
 
 ### 4. Physically Isolated Ops Control Planes (`card-game-ops`, Pure Go stdlib)
-- **Designer GM Panel (`cmd/gm-panel`, `:9090`)**: Web console (mobile + desktop) for live JSON table editing, atomic validation, zero-downtime hot-reloads, backup rollback, and `FeatureGate` toggles.
+- **Designer GM Panel (`cmd/gm-panel`, `:9090`)**: Web console (mobile + desktop) for live JSON table editing, atomic validation, zero-downtime hot-reloads, backup rollback, `FeatureGate` toggles, **single/all-server mail reward delivery, and live world marquee broadcasts**.
 - **DevOps Release Panel (`cmd/release-panel`, `:9091`) + `deploy-agent`**: Separate binary & port for node health probing, SHA256-verified package distribution, and whitelisted rolling node updates/rollbacks.
 
 ---
@@ -83,8 +82,8 @@
   - Full-screen 2.5D drag-and-drop formation editor reusing the live battle stage.
 - **Live Asset Hot-Replacement (`AssetManager`)**: All character art, equipment icons, UI frames, and stage backdrops load through a unified key-based registry supporting runtime hot-swapping.
 - **Adaptive Audio (`AudioManager`)**: 5 original Song-style pentatonic looping BGMs (Login, Town, Hero/Gear, Cross-Server Boss, Battle) with 0.55s dual-player crossfading + 9 battle/UI SFX over a 6-voice concurrent pool and persistent mute/volume settings.
-- **Trilingual Localization (`zh_CN`, `en_US`, `ja_JP`) & Chapter 1 Story**: 590+ localized keys plus an 11-scene *Water Margin* Chapter 1 visual-novel dialogue system with typewriter playback, skip, persistence, and replay.
-- **Automated Verification**: **2,920 headless Godot 4.7.2 checks passing with 0 failures** across all 20 frontend milestones.
+- **Trilingual Localization (`zh_CN`, `en_US`, `ja_JP`) & Chapter 1 Story**: 696 × 3 localized keys plus an 11-scene *Water Margin* Chapter 1 visual-novel dialogue system with typewriter playback, skip, persistence, and replay.
+- **Automated Verification**: **3,249 headless Godot 4.7.2 checks passing with 0 failures** across all 22 frontend milestones.
 
 ---
 

@@ -74,6 +74,16 @@ const (
 	ErrorCode_ERR_TITLE_EXPIRED          ErrorCode = 47
 	ErrorCode_ERR_NO_WEEKLY_REWARD       ErrorCode = 48
 	ErrorCode_ERR_BOSS_PERIOD_CHANGED    ErrorCode = 49
+	ErrorCode_ERR_QUEST_INCOMPLETE       ErrorCode = 50
+	ErrorCode_ERR_MAIL_NOT_FOUND         ErrorCode = 51
+	ErrorCode_ERR_MAIL_UNCLAIMED         ErrorCode = 52
+	ErrorCode_ERR_CHAT_COOLDOWN          ErrorCode = 53
+	ErrorCode_ERR_REPLAY_NOT_FOUND       ErrorCode = 54
+	ErrorCode_ERR_EQUIP_MAX_LEVEL        ErrorCode = 55
+	ErrorCode_ERR_EQUIP_NO_AFFIX         ErrorCode = 56
+	ErrorCode_ERR_TOWER_FLOOR_LOCKED     ErrorCode = 57
+	ErrorCode_ERR_TOWER_ALREADY_SWEPT    ErrorCode = 58
+	ErrorCode_ERR_TOWER_NO_CLEAR_FLOOR   ErrorCode = 59
 )
 
 // Enum value maps for ErrorCode.
@@ -129,6 +139,16 @@ var (
 		47: "ERR_TITLE_EXPIRED",
 		48: "ERR_NO_WEEKLY_REWARD",
 		49: "ERR_BOSS_PERIOD_CHANGED",
+		50: "ERR_QUEST_INCOMPLETE",
+		51: "ERR_MAIL_NOT_FOUND",
+		52: "ERR_MAIL_UNCLAIMED",
+		53: "ERR_CHAT_COOLDOWN",
+		54: "ERR_REPLAY_NOT_FOUND",
+		55: "ERR_EQUIP_MAX_LEVEL",
+		56: "ERR_EQUIP_NO_AFFIX",
+		57: "ERR_TOWER_FLOOR_LOCKED",
+		58: "ERR_TOWER_ALREADY_SWEPT",
+		59: "ERR_TOWER_NO_CLEAR_FLOOR",
 	}
 	ErrorCode_value = map[string]int32{
 		"OK":                         0,
@@ -181,6 +201,16 @@ var (
 		"ERR_TITLE_EXPIRED":          47,
 		"ERR_NO_WEEKLY_REWARD":       48,
 		"ERR_BOSS_PERIOD_CHANGED":    49,
+		"ERR_QUEST_INCOMPLETE":       50,
+		"ERR_MAIL_NOT_FOUND":         51,
+		"ERR_MAIL_UNCLAIMED":         52,
+		"ERR_CHAT_COOLDOWN":          53,
+		"ERR_REPLAY_NOT_FOUND":       54,
+		"ERR_EQUIP_MAX_LEVEL":        55,
+		"ERR_EQUIP_NO_AFFIX":         56,
+		"ERR_TOWER_FLOOR_LOCKED":     57,
+		"ERR_TOWER_ALREADY_SWEPT":    58,
+		"ERR_TOWER_NO_CLEAR_FLOOR":   59,
 	}
 )
 
@@ -1790,7 +1820,7 @@ const file_common_proto_rawDesc = "" +
 	"\rBossRankEntry\x12\x10\n" +
 	"\x03uid\x18\x01 \x01(\x03R\x03uid\x12\x16\n" +
 	"\x06damage\x18\x02 \x01(\x03R\x06damage\x12\x12\n" +
-	"\x04rank\x18\x03 \x01(\x05R\x04rank*\xe4\t\n" +
+	"\x04rank\x18\x03 \x01(\x05R\x04rank*\xe7\v\n" +
 	"\tErrorCode\x12\x06\n" +
 	"\x02OK\x10\x00\x12\x10\n" +
 	"\fERR_INTERNAL\x10\x01\x12\x18\n" +
@@ -1842,7 +1872,17 @@ const file_common_proto_rawDesc = "" +
 	"\x13ERR_TITLE_NOT_OWNED\x10.\x12\x15\n" +
 	"\x11ERR_TITLE_EXPIRED\x10/\x12\x18\n" +
 	"\x14ERR_NO_WEEKLY_REWARD\x100\x12\x1b\n" +
-	"\x17ERR_BOSS_PERIOD_CHANGED\x101*T\n" +
+	"\x17ERR_BOSS_PERIOD_CHANGED\x101\x12\x18\n" +
+	"\x14ERR_QUEST_INCOMPLETE\x102\x12\x16\n" +
+	"\x12ERR_MAIL_NOT_FOUND\x103\x12\x16\n" +
+	"\x12ERR_MAIL_UNCLAIMED\x104\x12\x15\n" +
+	"\x11ERR_CHAT_COOLDOWN\x105\x12\x18\n" +
+	"\x14ERR_REPLAY_NOT_FOUND\x106\x12\x17\n" +
+	"\x13ERR_EQUIP_MAX_LEVEL\x107\x12\x16\n" +
+	"\x12ERR_EQUIP_NO_AFFIX\x108\x12\x1a\n" +
+	"\x16ERR_TOWER_FLOOR_LOCKED\x109\x12\x1b\n" +
+	"\x17ERR_TOWER_ALREADY_SWEPT\x10:\x12\x1c\n" +
+	"\x18ERR_TOWER_NO_CLEAR_FLOOR\x10;*T\n" +
 	"\rFormationType\x12\x19\n" +
 	"\x15FORMATION_UNSPECIFIED\x10\x00\x12\x11\n" +
 	"\rFORMATION_PVE\x10\x01\x12\x15\n" +

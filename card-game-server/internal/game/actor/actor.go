@@ -34,6 +34,7 @@ type envelope struct {
 	reply   chan result
 	offline bool
 	query   bool
+	durable bool
 }
 
 type PlayerActor struct {
@@ -108,6 +109,16 @@ func (a *PlayerActor) submit(e envelope) result {
 func (a *PlayerActor) Send(ctx context.Context, run Handler) (proto.Message, errcode.Code) {
 	r := a.submit(envelope{ctx: ctx, run: run})
 	return r.msg, r.code
+}
+
+func (a *PlayerActor) SendDurable(ctx context.Context, run Handler) (proto.Message, errcode.Code) {
+	r := a.submit(envelope{ctx: ctx, run: run, durable: true})
+	return r.msg, r.code
+}
+
+func (m *ActorManager) TowerBoard() repo.TowerBoard {
+	board, _ := m.players.(repo.TowerBoard)
+	return board
 }
 
 // Query runs against a detached snapshot and never commits its changes.
@@ -207,7 +218,22 @@ func (a *PlayerActor) handle(e envelope) (out result) {
 		return result{msg: msg}
 	}
 	def := attr.Defense(next, cfg)
-	if ranked, ok := msg.(RankedResponse); ok {
+	if e.durable {
+		// Commit assets, progression and audits before publishing derived defenses.
+		if err := m.players.Save(e.ctx, next); err != nil {
+			if errors.Is(err, repo.ErrVersionConflict) {
+				a.conflicted = true
+			}
+			return result{code: errcode.ERR_INTERNAL}
+		}
+		next.Pending = nil
+		if !proto.Equal(attr.Defense(a.state, cfg), def) {
+			if err := m.cross.SaveSnapshot(e.ctx, def); err != nil {
+				// Player save already committed. Retry projection on the next turn.
+				a.applied = nil
+			}
+		}
+	} else if ranked, ok := msg.(RankedResponse); ok {
 		store, ok := m.cross.(repo.RankedSnapshots)
 		if !ok {
 			return result{code: errcode.ERR_INTERNAL}
@@ -228,7 +254,7 @@ func (a *PlayerActor) handle(e envelope) (out result) {
 		msg = proto.Clone(msg)
 	}
 	a.state = next
-	a.dirty = true
+	a.dirty = !e.durable
 	return result{msg: msg}
 }
 

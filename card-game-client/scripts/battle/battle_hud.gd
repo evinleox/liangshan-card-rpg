@@ -10,6 +10,15 @@ var skip_button: Button
 var return_path: String = ""
 var boss_mode: bool = false
 var score: int = -1
+const PB = preload("res://scripts/net/pb_messages.gd")
+const Gate = preload("res://scripts/lobby/feature_gate.gd")
+var replay_id: String = ""
+var view_only: bool = false
+var share_seq: int
+var shared: bool = false
+var share: Button
+var exit_replay: Button
+var replay_tag: Label
 var replay_button: Button
 var return_button: Button
 var skill: String = ""
@@ -88,6 +97,20 @@ func setup(playback: Director,face: Font) -> void:
 	skip_button = _button(tr("BATTLE_SKIP"),74)
 	replay_button = _button(tr("TXT_REPLAY"),180)
 	return_button = _button(tr("BATTLE_NEXT"),180)
+	share = _button(tr("F21_SHARE"),218)
+	share.add_theme_font_override("font",brush_font)
+	share.pressed.connect(_share)
+	exit_replay = _button(tr("F21_EXIT"),160)
+	exit_replay.pressed.connect(_return_to_lobby)
+	replay_tag = Label.new()
+	replay_tag.position = Vector2(32,19)
+	replay_tag.size = Vector2(200,48)
+	replay_tag.add_theme_font_override("font",brush_font)
+	replay_tag.add_theme_font_size_override("font_size",26)
+	replay_tag.add_theme_color_override("font_color",gold)
+	replay_tag.add_theme_constant_override("outline_size",5)
+	add_child(replay_tag)
+	get_node("/root/NetClient").response.connect(_shared)
 	speed_button.pressed.connect(_toggle)
 	skip_button.pressed.connect(director.skip)
 	replay_button.pressed.connect(replay.emit)
@@ -160,6 +183,28 @@ func _button(caption: String,width: int) -> Button:
 	add_child(b)
 	return b
 
+func _share() -> void:
+	if view_only or replay_id.is_empty() or share_seq or shared:
+		return
+	if not Gate.allow(get_node("/root/GameState").modules,"chat",get_node("/root/UIManager")):
+		return
+	share_seq = get_node("/root/NetClient").request(PB.CmdID.CMD_CHAT_SEND_REQ,{"replay_id":replay_id,"content":tr("F21_REPLAY")})
+	share.disabled = share_seq!=0
+	if not share_seq:
+		share.text = tr("TXT_NOT_CONNECTED")
+
+func _shared(cmd: int,seq: int,data: Dictionary) -> void:
+	if cmd!=PB.CmdID.CMD_CHAT_SEND_RESP or seq!=share_seq:
+		return
+	share_seq = 0
+	shared = data.code==0
+	share.disabled = shared
+	share.text = tr("F21_SHARED" if shared else ("F21_WAIT" if data.code==PB.ErrorCode.ERR_CHAT_COOLDOWN else "F21_SHARE"))
+	if data.code==PB.ErrorCode.ERR_REPLAY_NOT_FOUND:
+		share.text = tr("F21_EXPIRED")
+		share.disabled = true
+	share.add_theme_font_size_override("font_size",14 if share.text.length()>18 else 19)
+
 func _return_to_lobby() -> void:
 	var logged_in: bool = not get_node("/root/GameState").player.is_empty()
 	if logged_in and not return_path.is_empty():
@@ -172,8 +217,10 @@ func _layout() -> void:
 	sound_button.position = Vector2(size.x-262,14)
 	speed_button.position = Vector2(size.x-178,14)
 	skip_button.position = Vector2(size.x-94,14)
-	replay_button.position = size/2+Vector2(-198,199)
-	return_button.position = size/2+Vector2(18,199)
+	exit_replay.position = Vector2(24,77)
+	share.position = size/2+Vector2(-109,199)
+	replay_button.position = size/2+Vector2(-320 if share.visible else -198,199)
+	return_button.position = size/2+Vector2(140 if share.visible else 18,199)
 	brush.size = Vector2(size.x,197)
 	brush.position = Vector2(0,size.y/2-327)
 	outcome.position = size/2-outcome.size/2-Vector2(0,229)
@@ -215,6 +262,8 @@ func _result_title() -> void:
 	var caption: String = tr("TXT_BOSS_RESULTS") if boss_mode else tr("UI_VICTORY" if victory else "UI_DEFEAT")
 	if director.result.timeout and not boss_mode:
 		caption += tr("TXT_TIMEOUT")
+	if view_only:
+		caption = tr("F21_END")
 	outcome.text = caption
 	var width: float = brush_font.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,74).x
 	var px: int = mini(74,floori(74*730/maxf(width,1)))
@@ -230,7 +279,10 @@ func _result_title() -> void:
 func translate() -> void:
 	if outcome.visible:
 		_result_title()
-	return_button.text = tr("BATTLE_NEXT")
+	replay_tag.text = tr("F21_REPLAY")
+	exit_replay.text = tr("F21_EXIT")
+	share.text = tr("F21_SHARED" if shared else "F21_SHARE")
+	return_button.text = tr("F21_RETURN" if view_only else "BATTLE_NEXT")
 	skip_button.text = tr("BATTLE_SKIP")
 	skip_button.add_theme_font_size_override("font_size",13 if skip_button.text.length()>3 else 19)
 	replay_button.text = tr("TXT_REPLAY")
@@ -254,6 +306,9 @@ func reset() -> void:
 	speed_button.text = "1×"
 	speed_button.show()
 	skip_button.show()
+	share.hide()
+	replay_tag.visible = view_only
+	exit_replay.visible = view_only
 	replay_button.hide()
 	return_button.hide()
 	loot.hide()
@@ -309,6 +364,8 @@ func settle() -> void:
 	enemies.sync(director.units,false,true)
 	speed_button.hide()
 	skip_button.hide()
+	share.visible = not view_only and not replay_id.is_empty()
+	exit_replay.hide()
 	replay_button.show()
 	return_button.show()
 	loot.show()

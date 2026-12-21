@@ -13,6 +13,10 @@ flowchart LR
     Cross --> CrossRepo
 ```
 
+## V1.3 每日功课、邮件与世界传音
+
+[社交与留存接口说明](docs/SOCIAL.md) 涵盖每日任务、邮件发奖、系统跑马灯、世界聊天、战报分享和回放。升级时请同步发布 `configs/quests.json` 和 `configs/modules.json`，并更新客户端对异步推送的处理。
+
 ## V1.2 四货币与兑换商行
 
 `PlayerInfoResp` 中的 `gold`、`diamond`、`arena_coin` 和 `boss_coin` 分别表示铜钱、金锭、演武令和忠义勋，均为 int64。竞技场胜负奖励见 `configs/arena.json`。讨伐按基础奖励加最高命中的单个伤害档计算，周榜沿用周一冻结的奖励，详见 `configs/cross_boss.json`。

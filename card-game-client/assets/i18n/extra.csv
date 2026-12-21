@@ -444,3 +444,107 @@ STORY_REPLAY,重温剧情,Story archive,物語回想
 STORY_PRE,战前,Before battle,戦闘前
 STORY_POST,战后,After battle,戦闘後
 STORY_NEXT,轻触继续 ▸,Tap to continue ▸,タップで進む ▸
+CITY_QUEST,功课,Quests,日課
+CITY_MAIL,飞鸽,Mail,飛鳩
+F21_QUEST,每日功课,Daily quests,日々の務め
+F21_MAIL,飞鸽传书,Pigeon post,飛鳩伝書
+F21_ACTIVITY,今日活跃,Activity,本日の活躍
+F21_LOGIN,登录打卡,Daily check-in,毎日ログイン
+F21_CAMPAIGN,主线挑战,Story challenge,物語に挑戦
+F21_ARENA,演武切磋,Arena duel,演武場で手合わせ
+F21_CROSS_BOSS,讨伐跨服首领,Raid the world boss,越境討伐
+F21_GACHA,聚义招贤,Recruit a hero,好漢を募る
+F21_SHOP,商行采购,Buy from the market,商店で購入
+F21_GO,前往,Go,移動
+F21_GET,领取,Claim,受取
+F21_DONE,已完成,Complete,達成済み
+F21_EXP,通行证经验,Pass XP,通行証経験値
+F21_POINTS,活跃度 +%d,+%d activity,活躍度 +%d
+F21_CHEST,活跃宝箱,Activity chest,活躍の宝箱
+F21_WELCOME,梁山聚义迎新礼,Welcome to Liangshan,梁山泊への招待状
+F21_SENDER,梁山聚义厅,Hall of Brotherhood,梁山泊・聚義庁
+F21_LETTER,好汉亲启：\n\n八百里水泊，今日又添一位知己。堂前已备薄酒，随信奉上铜钱与金锭，权作路上盘缠。\n\n待兄弟们齐聚，咱们再痛饮三大碗！,"Dear friend,\n\nThe marshes of Liangshan have gained another kindred spirit. Wine awaits you in the hall. May these coins and ingots ease your journey.\n\nWhen the brothers gather, we shall drink three bowls together!",好漢殿へ\n\n八百里の水泊に、また一人心の友を迎えられた。広間に酒を用意して待っている。銅銭と金錠を同封したので道中の路銀にしてほしい。\n\n皆がそろったら大碗で三杯やろう！
+F21_INBOX,收件箱,Inbox,受信箱
+F21_UNREAD,未读 %d,%d unread,未読 %d
+F21_EXPIRY,剩余 %d 天,%d days left,残り%d日
+F21_HOURS,剩余 %d 小时,%d h left,残り%d時間
+F21_ITEMS,附件,Attachments,添付品
+F21_TAKE,领取附件,Collect items,添付品を受取
+F21_READ,标为已读,Mark read,既読にする
+F21_RECEIVED,已领取,Collected,受取済み
+F21_DELETE,删除,Delete,削除
+F21_ALL,一键全部领取,Collect all,一括受取
+F21_CLEAN,一键清理已读,Clear read mail,既読を一括削除
+F21_EMPTY,暂无来信,No letters yet,手紙はありません
+F21_CHAT,江湖传音,Marshland chat,江湖の便り
+F21_WORLD,世界,World,世界
+F21_SYSTEM,系统,System,お知らせ
+F21_REPORTS,战报,Replays,戦報
+F21_INPUT,与天下好汉说两句…,Say something to the heroes…,好漢たちにひと言…
+F21_SEND,发送,Send,送信
+F21_SILENT,江湖静候佳音,No messages yet,まだ便りはありません
+F21_WATCH,查看战报 ▸,Watch replay ▸,戦報を見る ▸
+F21_SHARE,分享至江湖,Share replay,戦報を共有
+F21_SHARED,已分享,Shared,共有済み
+F21_REPLAY,战报回放,Battle replay,戦報再生
+F21_EXIT,退出回放,Exit replay,再生終了
+F21_END,战报回放结束,Replay ended,戦報再生終了
+F21_RETURN,返回主城,Return to town,街に戻る
+F21_WIN,在%s大获全胜,Victory at %s,%sで大勝利
+F21_FIGHT,鏖战%s,Battle at %s,%sで激闘
+F21_NOTICE,聚义厅开宴，诸位好汉莫忘领取今日功课赏赐！,The feast is ready! Remember to claim your daily rewards.,聚義庁で宴が始まります。日課の報酬をお忘れなく！
+F21_LEADER,演武场新魁首诞生，快去英雄榜一睹风采！,A new arena champion has risen! Check the rankings.,演武場に新たな王者が誕生しました！
+F21_CHAT_0,今日聚义厅设宴，诸位兄弟都来喝一碗！,Join us for a bowl of wine in the hall tonight!,今宵は聚義庁で一杯やろう！
+F21_CHAT_1,已在演武场候教，谁来切磋？,Who will meet me in the arena?,演武場で手合わせ願おうか。
+F21_CHAT_2,山口有伏兵，我先去探路。,An ambush at the pass. Let me scout ahead.,峠に伏兵だ。先に様子を見てくる。
+F21_CHAT_3,东风将起，正是破阵之时。,The east wind rises. Time to break their ranks.,東風が吹く。今こそ敵陣を破る時です。
+F21_INCOMPLETE,尚未达成领取条件,Requirements not met,受取条件を満たしていません
+F21_MISSING,邮件已过期或不存在,Letter expired or missing,手紙の期限が切れたか存在しません
+F21_UNCLAIMED,请先领取附件,Collect attachments first,先に添付品を受け取ってください
+F21_WAIT,发言过快，请稍候,Please wait before sending again,少し待ってから送信してください
+F21_EXPIRED,战报已过期或不存在,Replay expired or unavailable,戦報の期限が切れたか存在しません
+F21_GREETING,好汉远道而来，请收下这份见面礼。,Please accept this gift after your long journey.,遠路はるばるようこそ。ささやかな贈り物をお受け取りください。
+F21_BOX,宝箱,Chest,宝箱
+F21_TIMEOUT,超时,Timeout,時間切れ
+F21_ROUNDS,%d回合,%d rounds,%dターン
+CITY_TOWER,演武塔,Tower,演武塔
+F22_TITLE,天罡演武塔,Celestial Tower,天罡演武塔
+F22_BONDS,好汉羁绊,Bonds,好漢の絆
+F22_B1,替天行道,Heaven’s Justice,替天行道
+F22_B2,豹子与神射,Panther & Archer,豹子頭と神弓
+F22_B3,烈酒豪侠,Drinking Brothers,酒豪三傑
+F22_B4,梁山双柱,Twin Pillars,梁山の双柱
+F22_B5,忠义两全,True Allegiance,忠義両全
+F22_B6,景阳义聚,Jingyang Oath,景陽の誓い
+F22_RAGE,开场怒气,Starting rage,初期怒気
+F22_TEAM,全队,Team,味方全体
+F22_ON,生效,Active,発動
+F22_FORGE,装备锻造,Forge,装備鍛冶
+F22_ENTER,锻造,Forge,鍛冶
+F22_UP,强化,Enhance,強化
+F22_ROLL,洗练词条,Reroll,再錬成
+F22_LOCK,锁定,Lock,固定
+F22_FREE,已锁定 · 解锁,Unlock,固定解除
+F22_CAP,已满级,Max level,上限到達
+F22_NONE,该装备没有可洗练的词条,No affixes to reroll,再錬成できる効果がありません
+F22_COST,消耗,Cost,消費
+F22_MAIN,主属性,Base stats,基本能力
+F22_AFFIX,附加词条,Affixes,追加効果
+F22_BACK,返回,Back,戻る
+F22_NOW,第 %d / %d 层,Floor %d / %d,第%d層 / 全%d層
+F22_FLOOR,第 %d 层,Floor %d,第%d層
+F22_BOSS,名将镇守,Guardian,名将鎮守
+F22_POWER,推荐战力,Power guide,推奨戦力
+F22_FIRST,首通奖励,First clear,初回報酬
+F22_CHALLENGE,挑战当前层,Challenge,次の層に挑戦
+F22_SWEEP,今日一键扫荡,Sweep cleared floors,一括掃討
+F22_SWEPT,今日已扫荡,Swept today,本日掃討済み
+F22_SWEEP_REWARD,今日扫荡奖励,Daily sweep loot,本日の掃討報酬
+F22_RANK,本服爬塔榜,Server ranking,サーバー順位
+F22_VIEW,登塔试炼,Ascend,塔に挑む
+F22_CLEAR,已通关,Cleared,突破済み
+F22_TOP,已登顶,All floors cleared,全層突破
+F22_LOCKED,请按顺序挑战塔层,Clear floors in order,順番に挑戦してください
+F22_ZERO,通关首层后可扫荡,Clear the first floor to sweep,第1層突破で掃討解放
+F22_ME,我的排名,My rank,自分の順位
+F22_TIP,选择塔阶查看守将和奖励,Select a floor to preview its rewards,階層を選ぶと守将と報酬を確認できます

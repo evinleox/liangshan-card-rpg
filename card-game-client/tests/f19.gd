@@ -107,7 +107,8 @@ func _heroes() -> void:
 	check.call(ui.draft[0]==second and ui.draft.count(second)==1,"touch deploy")
 	var saved_power: int = 0
 	for id: int in ui.draft:
-		saved_power += ui.state.hero(id).power
+		var stats: Dictionary = ui.state.hero(id).attr
+		saved_power += stats.hp*110/100+stats.atk*112/100*10+stats.def*110/100*8+stats.spd*108/100*5
 	var power_ok: bool = false
 	for line: Label in ui.field.find_children("*","Label",true,false):
 		if line.text==ui.tr("TXT_POWER_D") % saved_power:

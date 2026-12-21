@@ -8,6 +8,8 @@ import (
 	"net/http"
 	"time"
 
+	"card-game-server/internal/admin"
+	"card-game-server/internal/cross"
 	"card-game-server/internal/game/actor"
 	"card-game-server/internal/game/attr"
 	"card-game-server/internal/game/module"
@@ -26,6 +28,7 @@ type Options struct {
 	HeartbeatTimeout                     time.Duration
 }
 type Server struct {
+	zone                      *cross.Service
 	HTTPAddr, TCPAddr, WSAddr string
 	DB                        *memory.Store
 	errors                    chan error
@@ -83,13 +86,17 @@ func Start(o Options) (*Server, error) {
 		})
 	})
 	game := router.New(flags, actors)
-	module.RegisterAll(game, store)
 
 	s := &Server{HTTPAddr: "http://" + api.Addr().String(), TCPAddr: tcp.Addr().String(), WSAddr: "ws://" + ws.Addr().String() + "/ws",
 		DB: db, errors: make(chan error, 3), tcp: tcp, actors: actors}
 	auth := login.New(db, s.TCPAddr, s.WSAddr)
-	s.login = web(auth.Handler(store, flags, o.ConfigDir, o.AdminToken))
+
 	s.gate = gate.New(auth, game, actors, o.HeartbeatTimeout)
+	clock := cross.SystemClock{}
+	zone := cross.New(store, clock)
+	s.zone = zone
+	reg := module.RegisterServices(game, store, zone, clock, new(memory.Social), s.gate)
+	s.login = web(admin.Wrap(auth.Handler(store, flags, o.ConfigDir, o.AdminToken), o.AdminToken, reg.Ops()))
 	mux := http.NewServeMux()
 	mux.Handle("GET /ws", s.gate.WebSocket())
 	s.ws = web(mux)
@@ -106,6 +113,7 @@ func (s *Server) serve(run func(net.Listener) error, l net.Listener) {
 func (s *Server) Errors() <-chan error { return s.errors }
 
 func (s *Server) Shutdown(ctx context.Context) error {
+	defer s.zone.Close()
 	_ = s.tcp.Close()
 	pending := make(chan error, 2)
 	for _, srv := range []*http.Server{s.login, s.ws} {

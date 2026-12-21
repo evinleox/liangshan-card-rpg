@@ -11,6 +11,10 @@ import (
 )
 
 type Growth struct {
+	EnhanceStep   int64 `json:"enhance_step"`
+	EnhancePct    int64 `json:"enhance_pct"`
+	ReforgeGold   int64 `json:"reforge_gold"`
+	LockDiamond   int64 `json:"lock_diamond"`
 	Diamond, Gold int64
 	StarBonus     int64 `json:"star_bonus"`
 	StarFragments int64 `json:"star_fragments"`
@@ -44,7 +48,7 @@ func (c *Config) loadSettings(dir string) error {
 		}
 	}
 	g := c.growth
-	if g.Diamond < 0 || g.Gold < 0 || g.StarBonus <= 0 || g.StarGold <= 0 || g.StarFragments <= 0 {
+	if g.EnhanceStep <= 0 || g.EnhanceStep > 1e9 || g.EnhancePct <= 0 || g.EnhancePct > 10000 || g.ReforgeGold <= 0 || g.LockDiamond <= 0 || g.LockDiamond > 1e9 || g.Diamond < 0 || g.Gold < 0 || g.StarBonus <= 0 || g.StarGold <= 0 || g.StarFragments <= 0 {
 		return fmt.Errorf("growth.json: invalid growth")
 	}
 	c.modules = make(map[string]bool)
@@ -54,7 +58,7 @@ func (c *Config) loadSettings(dir string) error {
 		}
 		c.modules[k] = *v
 	}
-	for _, k := range []string{"campaign", "arena", "gacha", "battlepass", "monthlycard", "shop", "cross_boss"} {
+	for _, k := range []string{"campaign", "arena", "gacha", "battlepass", "monthlycard", "shop", "cross_boss", "quest", "mail", "chat", "tower"} {
 		if flags[k] == nil {
 			return fmt.Errorf("modules.json: missing %s", k)
 		}

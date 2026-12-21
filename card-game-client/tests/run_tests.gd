@@ -48,13 +48,15 @@ func _run() -> void:
 	await preload("res://tests/f9.gd").new().run(self,_check)
 	await preload("res://tests/f10.gd").new().run(self,_check)
 	await preload("res://tests/f20.gd").new().run(self,_check)
+	await preload("res://tests/f21.gd").new().run(self,_check)
+	await preload("res://tests/f22.gd").new().run(self,_check)
 	await preload("res://tests/f4.gd").new().run(self,_check,_press)
 	if FileAccess.file_exists(Campaign.progress_path):
 		DirAccess.remove_absolute(Campaign.progress_path)
 	root.get_node("AudioManager").stop_all()
 	# Give the audio mixer time to release pending playback handles.
 	await create_timer(0.15).timeout
-	print("F1 + F2 + F3 + F4 + F5 + F6 + F7 + F8 + F9 + F10 + F11 + F12 + F13 + F15 + F16 + F17 + F18 + F19 + F20: %d checks, %d failures" % [checks, failures])
+	print("F1 + F2 + F3 + F4 + F5 + F6 + F7 + F8 + F9 + F10 + F11 + F12 + F13 + F15 + F16 + F17 + F18 + F19 + F20 + F21 + F22: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
 func _codec() -> void:

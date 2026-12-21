@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"card-game-server/internal/repo"
+	"card-game-server/pkg/pb"
 	_ "github.com/go-mysql-org/go-mysql/driver"
 	"github.com/go-mysql-org/go-mysql/mysql"
 )
@@ -67,6 +68,9 @@ func (s *MySQL) GetOrCreate(ctx context.Context, name, hash string) (int64, erro
 
 // Progress is kept separately from inventory and pending audits.
 type progress struct {
+	Tower             repo.TowerState
+	EnhanceLevels     bool
+	Social            repo.SocialState
 	Titles            map[int32]repo.Title
 	EquippedTitleID   int32
 	LastBossClaimWeek int64
@@ -94,13 +98,23 @@ func (s *MySQL) Load(ctx context.Context, id int64) (*repo.PlayerState, error) {
 			return nil, err
 		}
 	}
+	p.Tower = extra.Tower
+	// Before M11 all unenhanced gear was serialized with the placeholder level 1.
+	if !extra.EnhanceLevels {
+		for _, e := range p.Equips {
+			if e.GetLevel() == 1 {
+				e.Level = 0
+			}
+		}
+	}
+	p.SocialState = extra.Social
 	p.Titles, p.EquippedTitleID, p.LastBossClaimWeek = extra.Titles, extra.EquippedTitleID, extra.LastBossClaimWeek
 	p.Purchases, p.Cards, p.Pass, p.LastEquipUID = extra.Purchases, extra.Cards, extra.Pass, extra.LastEquipUID
 	return p, nil
 }
 func (s *MySQL) Save(ctx context.Context, p *repo.PlayerState) error {
 	args := []any{p.Nickname, p.Diamond, p.Gold, p.ArenaCoin, p.BossCoin, p.MaxStageID, p.Score}
-	extra := progress{p.Titles, p.EquippedTitleID, p.LastBossClaimWeek, p.Purchases, p.Cards, p.Pass, p.LastEquipUID}
+	extra := progress{p.Tower, true, p.SocialState, p.Titles, p.EquippedTitleID, p.LastBossClaimWeek, p.Purchases, p.Cards, p.Pass, p.LastEquipUID}
 	for _, v := range []any{p.Heroes, p.Items, p.Equips, p.Formations, p.Pity, extra} {
 		b, err := json.Marshal(v)
 		if err != nil {
@@ -153,4 +167,33 @@ func (s *MySQL) Save(ctx context.Context, p *repo.PlayerState) error {
 	}
 	p.Version++
 	return nil
+}
+
+// Rank the same committed records as player saves, including the caller outside the top N.
+func (s *MySQL) TowerRank(ctx context.Context, uid int64, limit int) ([]*pb.RankEntry, int32, error) {
+	rows, err := s.db.QueryContext(ctx, `WITH clears AS (
+ SELECT uid,nickname,CAST(progress_json->>'$.Tower.MaxFloor' AS UNSIGNED) AS height,
+ CAST(progress_json->>'$.Tower.ReachedAt' AS SIGNED) AS reached FROM players
+ ), board AS (
+ SELECT uid,nickname,height,ROW_NUMBER() OVER(ORDER BY height DESC,reached,uid) AS place_no FROM clears WHERE height>0
+ ) SELECT uid,nickname,height,place_no FROM board WHERE place_no<=? OR uid=? ORDER BY place_no`, limit, uid)
+	if err != nil {
+		return nil, 0, err
+	}
+	defer rows.Close()
+	var entries []*pb.RankEntry
+	var mine int32
+	for rows.Next() {
+		e := new(pb.RankEntry)
+		if err := rows.Scan(&e.Uid, &e.Nickname, &e.Score, &e.Rank); err != nil {
+			return nil, 0, err
+		}
+		if e.Uid == uid {
+			mine = e.Rank
+		}
+		if int(e.Rank) <= limit {
+			entries = append(entries, e)
+		}
+	}
+	return entries, mine, rows.Err()
 }

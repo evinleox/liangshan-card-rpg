@@ -11,7 +11,7 @@ import (
 
 	"card-game-server/internal/game/actor"
 	"card-game-server/internal/game/router"
-	"card-game-server/internal/repo"
+
 	"card-game-server/pkg/codec"
 	"card-game-server/pkg/errcode"
 	"card-game-server/pkg/pb"
@@ -38,9 +38,10 @@ func (g LocalGame) Online(ctx context.Context, uid int64) errcode.Code {
 	if err != nil {
 		return errcode.ERR_SERVER_BUSY
 	}
-	_, code := a.Query(ctx, func(*repo.PlayerState) (proto.Message, errcode.Code) { return nil, errcode.OK })
+	_, code := a.Send(ctx, g.Router.Login)
 	return code
 }
+func (g LocalGame) Ready(uid int64) { g.Router.Ready(uid) }
 func (g LocalGame) Offline(ctx context.Context, uid int64) error {
 	a, err := g.Actors.GetOrLoad(uid)
 	if err != nil {
@@ -156,6 +157,12 @@ func (s *Server) serve(c *session) {
 	code := s.authenticate(c, first)
 	if c.send(pb.CmdID_CMD_AUTH_RESP, first.Seq, &pb.AuthResp{Code: code}) != nil || code != errcode.OK {
 		return
+	}
+	s.mu.Lock()
+	c.ready = true
+	s.mu.Unlock()
+	if g, ok := s.game.(interface{ Ready(int64) }); ok {
+		g.Ready(c.uid)
 	}
 	for {
 		p, err := c.read(s.timeout)

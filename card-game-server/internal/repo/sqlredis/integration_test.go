@@ -60,6 +60,7 @@ func TestMySQLIntegration(t *testing.T) {
 	cfg, err := config.Load("../../../configs")
 	check(t, err)
 	p := attr.NewPlayer(uid, cfg)
+	p.Tower = repo.TowerState{MaxFloor: 1, ReachedAt: time.Now().UnixNano()}
 	p.ArenaCoin, p.BossCoin = 1<<40, 1<<41
 	p.Nickname = "测试"
 	p.Pass = repo.PassState{SeasonID: 1, Free: map[int32]bool{1: true}}
@@ -71,6 +72,11 @@ func TestMySQLIntegration(t *testing.T) {
 	p.Pity[1] = 7
 	first := p.Clone()
 	check(t, s.Save(ctx, p))
+	_, rank, err := s.TowerRank(ctx, uid, 0)
+	check(t, err)
+	if rank < 1 {
+		t.Fatal("missing saved tower progress")
+	}
 	if p.Version != 1 {
 		t.Fatal(p.Version)
 	}

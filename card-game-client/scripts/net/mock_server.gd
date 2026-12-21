@@ -21,7 +21,14 @@ func exchange(frame: PackedByteArray) -> PackedByteArray:
 	var reply_id: int = PB.REPLIES[cmd]
 	var data: Dictionary = PB.decode(PB.COMMANDS[cmd], packet.payload)
 	var reply: Dictionary = _reply(cmd, data)
-	return Codec.encode(reply_id, packet.seq, PB.encode(PB.COMMANDS[reply_id], reply))
+	if cmd in [Cmd.CMD_SYNTHESIZE_HERO_REQ,Cmd.CMD_UPGRADE_HERO_RARITY_REQ,Cmd.CMD_UPGRADE_HERO_STAR_REQ] and not reply.get("code",0):
+		gameplay._rollover()
+		gameplay.social.record(cmd,data,reply)
+	var response: PackedByteArray = Codec.encode(reply_id, packet.seq, PB.encode(PB.COMMANDS[reply_id], reply))
+	for push: Dictionary in gameplay.social.pushes:
+		response.append_array(Codec.encode(push.cmd,0,PB.encode(PB.COMMANDS[push.cmd],push.data)))
+	gameplay.social.pushes.clear()
+	return response
 
 func _reply(cmd: int, data: Dictionary) -> Dictionary:
 	if data.has("_error"):
@@ -32,6 +39,13 @@ func _reply(cmd: int, data: Dictionary) -> Dictionary:
 	if not authenticated:
 		return {"code": PB.ErrorCode.ERR_AUTH_REQUIRED}
 	match cmd:
+		Cmd.CMD_BOND_LIST_REQ:
+			var team: Array[int] = []
+			for member: Dictionary in formations[1].members:
+				team.append(member.hero_id)
+			return {"bonds":Data.evaluate(team,Data.BONDS.data)}
+		Cmd.CMD_EQUIP_ENHANCE_REQ,Cmd.CMD_EQUIP_REFORGE_REQ:
+			return _forge(cmd,data)
 		Cmd.CMD_HEARTBEAT_REQ:
 			return {"server_time": int(Time.get_unix_time_from_system())}
 		Cmd.CMD_PLAYER_INFO_REQ:
@@ -131,7 +145,7 @@ func _grant(id: int) -> Dictionary:
 func _equip_instance(spec: Dictionary) -> Dictionary:
 	var uid: int = gear.size()+1
 	var e: Dictionary = spec.duplicate(true)
-	e.merge({"cfg_id":int(spec.id),"equip_uid":uid,"level":1,"owner_hero_id":0})
+	e.merge({"cfg_id":int(spec.id),"equip_uid":uid,"level":0,"owner_hero_id":0})
 	for field: String in ["slot","set_id","exclusive_hero_id"]:
 		e[field] = int(spec.get(field,0))
 	gear[uid] = e
@@ -208,3 +222,54 @@ func _recalc(h: Dictionary) -> void:
 		a[stat] = raw*pct/10000
 	h.attr = a
 	h.power = a.hp+10*a.atk+8*a.def+5*a.spd
+
+func _forge(cmd: int,q: Dictionary) -> Dictionary:
+	if not gear.has(q.equip_uid):
+		return {"code":Code.ERR_EQUIP_NOT_FOUND}
+	var item: Dictionary = gear[q.equip_uid]
+	var cfg: Dictionary = Data.GROWTH.data
+	var roll: bool = cmd==Cmd.CMD_EQUIP_REFORGE_REQ
+	var price: int = int(cfg.enhance_step)*(item.level+1)
+	var gems: int = 0
+	var pool: Array = []
+	var locks: Array = q.get("lock_indices",[])
+	if roll:
+		if item.slot<=0 or item.get("affixes",[]).is_empty():
+			return {"code":Code.ERR_EQUIP_NO_AFFIX}
+		var group: String = Data.find(Data.SETS.data,item.set_id).group
+		for spec: Dictionary in Data.EQUIPS.data:
+			if Data.find(Data.SETS.data,int(spec.get("set_id",0))).get("group","")==group:
+				for a: Dictionary in spec.affixes:
+					if not pool.has(a):
+						pool.append(a)
+		for i: int in locks:
+			if i<0 or i>=item.affixes.size() or locks.count(i)>1:
+				return {"code":Code.ERR_INVALID_ARGUMENT}
+		if locks.size()>=item.affixes.size():
+			return {"code":Code.ERR_INVALID_ARGUMENT}
+		gems = locks.size()*int(cfg.lock_diamond)
+		price = int(cfg.reforge_gold)
+	elif item.level>=Data.FORGE.data.max_level:
+		return {"code":Code.ERR_EQUIP_MAX_LEVEL}
+	if gold<price or gameplay.diamond<gems:
+		return {"code":Code.ERR_CURRENCY_NOT_ENOUGH}
+	if roll:
+		var rolls: Array = item.affixes.duplicate(true)
+		for i: int in rolls.size():
+			if i not in locks:
+				var choices: Array = pool.duplicate()
+				choices.erase(rolls[i])
+				if choices.is_empty():
+					return {"code":Code.ERR_CONFIG_NOT_FOUND}
+				rolls[i] = choices[gameplay.rng.randi_range(0,choices.size()-1)].duplicate(true)
+		item.affixes = rolls
+	else:
+		item.level += 1
+		item.merge(Data.main_stats(item,item.level),true)
+	gold -= price
+	gameplay.diamond -= gems
+	var out: Dictionary = {"equip":item,"gold":gold,"diamond":gameplay.diamond}
+	if item.owner_hero_id:
+		out.hero = heroes[item.owner_hero_id]
+		_recalc(out.hero)
+	return out

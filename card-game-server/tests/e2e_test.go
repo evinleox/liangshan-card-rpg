@@ -108,6 +108,10 @@ func (p *peer) receive(cmd pb.CmdID, seq uint32, out proto.Message) {
 	must(p.t, p.SetReadDeadline(time.Now().Add(10*time.Second)))
 	v, err := codec.Decode(p.Conn)
 	must(p.t, err)
+	for v.Seq == 0 && v.CmdID != uint16(cmd) && (v.CmdID == uint16(pb.CmdID_CMD_MAIL_NOTIFY) || v.CmdID == uint16(pb.CmdID_CMD_CHAT_NOTIFY)) {
+		v, err = codec.Decode(p.Conn)
+		must(p.t, err)
+	}
 	if v.CmdID != uint16(cmd) || v.Seq != seq {
 		p.t.Fatalf("frame got %d/%d want %d/%d", v.CmdID, v.Seq, cmd, seq)
 	}
@@ -175,6 +179,11 @@ func journey(t *testing.T, dir, key string, srv cluster) {
 	}
 	tcp := connect(t, l, false)
 	tcp.auth(l, 0)
+	welcome := new(pb.MailNotify)
+	tcp.receive(pb.CmdID_CMD_MAIL_NOTIFY, 0, welcome)
+	if welcome.UnreadCount != 1 || welcome.Latest.GetTitle() != "梁山聚义迎新礼" {
+		t.Fatal(welcome)
+	}
 	tcp.call(pb.CmdID_CMD_HEARTBEAT_REQ, new(pb.HeartbeatReq), new(pb.HeartbeatResp), 0)
 	replay := connect(t, l, true)
 	replay.auth(l, errcode.ERR_TOKEN_INVALID)
@@ -206,9 +215,14 @@ func journey(t *testing.T, dir, key string, srv cluster) {
 	ws.call(pb.CmdID_CMD_SHOP_BUY_REQ, &pb.ShopBuyReq{GoodsId: 3, Count: 1}, new(pb.ShopBuyResp), 0)
 	ws.call(pb.CmdID_CMD_MONTHLY_CARD_ACTIVATE_REQ, &pb.MonthlyCardActivateReq{CardId: 1}, new(pb.MonthlyCardActivateResp), 0)
 	ws.call(pb.CmdID_CMD_MONTHLY_CARD_CLAIM_REQ, &pb.MonthlyCardClaimReq{CardId: 1}, new(pb.MonthlyCardClaimResp), 0)
+	var stage *pb.PveChallengeResp
 	for id := int32(1); id <= 5; id++ {
 		v := new(pb.PveChallengeResp)
 		ws.call(pb.CmdID_CMD_PVE_CHALLENGE_REQ, &pb.PveChallengeReq{StageId: id}, v, 0)
+		stage = v
+		if v.ReplayId == "" {
+			t.Fatal("missing campaign replay")
+		}
 		if !v.Report.AttackerWon || v.MaxStageId != id+1 {
 			t.Fatal("stage failed", id)
 		}
@@ -242,6 +256,8 @@ func journey(t *testing.T, dir, key string, srv cluster) {
 	if after := wallet(); after.BossCoin != funds.BossCoin-80 || buy.Balance != after.BossCoin || after.Gold != funds.Gold || after.Diamond != funds.Diamond || after.ArenaCoin != funds.ArenaCoin {
 		t.Fatal("wallet mismatch", after)
 	}
+	towerResult := towerJourney(t, srv, key, ws)
+	socialJourney(t, srv, key, l.UID, ws, stage, arenaResult, boss, towerResult)
 	toggle := srv.HTTPAddr + "/admin/module/toggle"
 	disable := `{"module":"shop","enabled":false}`
 	post(t, toggle, disable, "", 403)
@@ -273,13 +289,18 @@ func journey(t *testing.T, dir, key string, srv cluster) {
 	if srv.DB != nil {
 		defense, err := srv.DB.GetSnapshot(context.Background(), l.UID)
 		must(t, err)
-		if len(defense.Defense.Units) == 0 || defense.Defense.Units[0].Attr.Atk != before+220 {
+		if len(defense.Defense.Units) == 0 || defense.Defense.Units[0].Attr.Atk != (before+220)*112/100 {
 			t.Fatalf("stale defense before owner request: %v", defense)
 		}
 	}
 	ws.call(pb.CmdID_CMD_GACHA_DRAW_REQ, &pb.GachaDrawReq{PoolId: 1, Count: 1}, new(pb.GachaDrawResp), errcode.ERR_MODULE_DISABLED)
 	if got := attack(); got != before+220 {
 		t.Fatalf("ATK %d -> %d", before, got)
+	}
+	savedReplay := new(pb.ReplayGetResp)
+	ws.call(pb.CmdID_CMD_REPLAY_GET_REQ, &pb.ReplayGetReq{ReplayId: boss.ReplayId}, savedReplay, 0)
+	if !proto.Equal(savedReplay.Report, boss.Report) {
+		t.Fatal("hot reload changed archived report")
 	}
 	info := new(pb.CrossBossInfoResp)
 	ws.call(pb.CmdID_CMD_CROSS_BOSS_INFO_REQ, new(pb.CrossBossInfoReq), info, 0)

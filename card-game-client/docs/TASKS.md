@@ -17,7 +17,7 @@
 ```text
 请先完整阅读根目录的 AGENTS.md、docs/FRONTEND_DESIGN.md 与 ../card-game-server/docs/TECH_DESIGN.md（第 3 节协议格式）。
 现在开始执行前端里程碑 F1（Godot 4.7.2 工程骨架 + 二进制编解码 + 纯 GDScript Protobuf + 双模式网络层），严格按 docs/TASKS.md 中 F1 的交付物完成实现。
-要求：所有 GDScript 必须带静态类型标注；完成后用 D:\Godot_v4.7.2\Godot_v4.7.2-stable_win64_console.exe 运行 `--headless --quit` 和 `--headless --script res://tests/run_tests.gd` 验证零报错后汇报结果。
+要求：所有 GDScript 必须带静态类型标注；完成后用 Godot 4.7.2 console 运行 `--headless --quit` 和 `--headless --script res://tests/run_tests.gd` 验证零报错后汇报结果。
 ```
 
 ---
@@ -555,7 +555,7 @@
 
 ## F20：主线第一章《水泊聚义》国风剧情对话演出系统（基于《水浒传》原著剧本）
 
-产品经理已完成忠实《水浒传》原著脉络且与 5 关新手引导严格对齐的完整剧本：[docs/STORY_CHAPTER_1.md](STORY_CHAPTER_1.md)（含楔子《天罡降世》+ 第 `1-1` 至 `1-5` 关战前/战后全套对白）。
+产品经理已完成忠实《水浒传》原著脉络且与 5 关新手引导严格对齐的完整剧本：[docs/STORY_CHAPTER_1.md](file:///d:/Antigravity%20Projects/card-game-client/docs/STORY_CHAPTER_1.md)（含楔子《天罡降世》+ 第 `1-1` 至 `1-5` 关战前/战后全套对白）。
 
 请在客户端完整落地**商业级国风剧情对话演出系统**：
 1. **结构化剧情配置与三语支持（`assets/configs/story_ch1.json` + `assets/i18n/extra.csv`）**：
@@ -574,3 +574,82 @@
 4. **无头测试与截屏终审（`tests/f20.gd` 接入 `tests/run_tests.gd`）**：
    - 校验 `story_ch1.json` 完整覆盖楔子 + 5 关战前/战后共 11 段剧情、三语翻译无缺失、打字机推进与跳过回调正常、已读持久化生效且「重温剧情」可重播；
    - 运行 Godot 4.7.2 无头全量测试确保 **F1–F20 全部 0 报错通过**，并输出 `build/f20-story.png` 供终审！
+
+
+---
+
+## F21：每日功课（活跃度宝箱）+ 飞鸽传书邮件 + 世界聊天/跑马灯 + 战报一键分享与 2.5D 回放（对齐后端 M10）
+
+美术总监已绘制完成并导入 Godot 4.7.2 两枚全新主城圆形入口图标（温润熏墨暖褐底 + 雕金云纹外环，与现有主城 100% 风格统一）：
+- `res://assets/art/ui/icon_mod_quest.png`（每日功课：竹简毛笔朱砂印）
+- `res://assets/art/ui/icon_mod_mail.png`（飞鸽传书：蜡封信札白鸽羽）
+
+请严格对齐后端 **M10** 锁定的 Protobuf 协议（`CmdID 8001–8006, 8101–8107, 9001–9005, 9013–9014` 及战斗响应 `replay_id = 10`），在客户端完整落地以下商业级功能（严格沿用现有轻透温润熏墨 UI 体系与马善政毛笔楷书/思源宋体双字体，严禁回退到纯色深绿 `StyleBoxFlat`）：
+
+1. **网络协议、Push 监听与离线 Mock 闭环（`scripts/net/pb_messages.gd` / `net_client.gd` / `mock_gameplay.gd` / `game_state.gd`）**：
+   - `pb_messages.gd` 注册 M10 全部新 CmdID 与消息字段（tag 号与服务端 100% 一致），`PveChallengeResp` / `ArenaChallengeResp` / `CrossBossChallengeResp` 补齐 `10: ["replay_id", "string", false]`；
+   - `net_client.gd` 支持接收服务端主动推送（`CMD_MAIL_NOTIFY = 8107`、`CMD_CHAT_NOTIFY = 9005`）并向 `GameState` 发射实时信号；
+   - `mock_gameplay.gd` 完整实现离线演示模式：初始送 1 封「梁山聚义迎新礼」未读附件邮件、6 个每日任务自动计数、预置 4 条江湖世界聊天与 1 条可点击回放的示范战报，每次战斗自动生成 `replay_id` 并缓存战报供分享与回放！
+
+2. **主城入口、红点联动、世界聊天条与顶部系统跑马灯（`scripts/lobby.gd`）**：
+   - 主城右上角功能列加入「功课（`icon_mod_quest.png`）」与「飞鸽（`icon_mod_mail.png`）」圆形入口（与月卡/通行证/跨服 BOSS 整齐排列，**当有可领任务/宝箱或未读邮件时亮起醒目朱红红点**！）；
+   - **主城左下角半透明水墨世界聊天缩略条**：固定显示最近 2 条世界发言/战报分享（不遮挡底部功能按钮与街道 NPC），点击展开左侧滑出式「江湖传音」完整聊天抽屉（支持输入发言、查看历史、点击战报分享卡直接进入 2.5D 回放！）；
+   - **顶部半透明水墨系统跑马灯（`scripts/ui/marquee_bar.gd`）**：收到 `channel == "system"` 广播时在屏幕顶部平滑横向滚动播报（如登顶竞技场、GM 公告），播完自动渐隐。
+
+3. **每日功课界面（`scripts/modules/quest/quest_panel.gd`）**：
+   - 顶部鎏金活跃度进度条（`0 → 100`）与 `20 / 50 / 80 / 100` 四座可点击宝箱（达标脉冲金光，领取弹出奖励并同步增加通行证经验）；
+   - 下方单列 6 张每日功课卡（`ui_silk_card` 轻透熏墨底），显示任务名、进度条（如 `1/1`）、活跃度与道具奖励、以及「前往 / 领取 / 已完成」状态按钮。
+
+4. **飞鸽传书邮件弹窗（`scripts/modules/mail/mail_panel.gd`）**：
+   - 商业级左右分栏设计（对齐行囊大面板风格）：左侧邮件列表（清晰区分未读红点、有附件礼盒标、剩余有效期），右侧展示完整书信正文、底部精雕附件格子网格与「领取附件 / 删除」按钮；
+   - 底部提供「一键全部领取」与「一键清理已读」快捷雕金按钮。
+
+5. **战斗结算「分享战报」与 2.5D 原样回放（`scripts/battle/battle_hud.gd` & `battle_25d.gd`）**：
+   - 战斗结算弹窗增加「分享战报」雕金按钮，点击将本次 `replay_id` 发送至世界聊天（附带摘要如「梁山客 在 1-1 景阳初遇 大获全胜」）；
+   - 点击聊天窗内的战报卡片，调用 `CMD_REPLAY_GET_REQ` 拉取 `BattleReport` 并直接跳入 `battle_25d.tscn` 以「回放模式」原样播放整场 2.5D 战斗（结算页显示「战报回放结束 · 返回主城」）。
+
+6. **三语支持与全量无头测试（`assets/i18n/extra.csv` + `tests/f21.gd` 接入 `tests/run_tests.gd`）**：
+   - 所有新增 UI 文案补齐 `zh_CN / en_US / ja_JP` 三语并重编 `.translation`；
+   - `tests/f21.gd` 校验每日任务计数/领奖/活跃宝箱、邮件列表/红点/一键全领/清理、世界聊天发言/跑马灯、战报分享与 2.5D 回放完整闭环，运行 Godot 4.7.2 无头全量测试确保 **F1–F21 全部 0 报错通过**，并输出 `build/f21-quest.png`、`build/f21-mail.png`、`build/f21-chat.png` 供终审！
+
+
+---
+
+## F22：水浒好汉羁绊 + 装备强化/词条洗练 + 天罡演武塔（Proposal B + C）
+
+### 1. 锁定协议与资源
+- 严格对齐后端 M11 协议号与字段编号：
+  - 装备强化：`3017/3018`（`EquipEnhanceReq/Resp`）；词条洗练：`3019/3020`（`EquipReforgeReq/Resp`）
+  - 好汉羁绊：`3021/3022`（`BondListReq/Resp`，含 `BondInfo`）
+  - 天罡演武塔：`7101–7108`（`TowerInfo` / `TowerChallenge(replay_id=10)` / `TowerSweep` / `TowerRank`）
+  - 同步在 Mock 与联机（RealNet）双模式下完整跑通。
+- 新美术资源已就位并导入 Godot 4.7.2：
+  - 演武塔圆形 HUD 图标：`assets/art/ui/icon_mod_tower.png`
+  - 演武塔场景背景图：`assets/art/env/bg_tower_pagoda.jpg`
+
+### 2. 视觉红线（严格延续 F19/F20/F21 商业标准）
+- 全界面统一 **半透明温润熏墨暖褐底色 + 古铜金角框描边 + 开源双字体（`InkTheme.brush_font()` / `InkTheme.body_font()`）**。
+- 严禁出现纯深青色 `StyleBoxFlat`、绿色残留、套娃双边框、生硬大红选中底。
+
+### 3. 四大 UI 与交互实现
+1. **实景拖拽布阵 —— 水浒好汉羁绊栏**：
+   - 在 `formation_stage.gd` 顶部/侧边新增精炼的**好汉羁绊条**：实时根据当前上阵的 5 人阵容点亮已激活的羁绊徽章（古铜金高亮发光 + 悬浮/点击查看加成详情，如「替天行道：全队攻击+10% 生命+8% 开场怒气+15」），未激活羁绊以半透明暗金色显示所需武将进度（如 `2/3`）。
+   - 拖拽换将时羁绊状态**即时刷新**并同步更新界面总战力/提示。
+2. **行囊 & 武将装备详情 —— 装备强化（+1~+15）与词条洗练**：
+   - 在装备详情弹窗/养成面板新增「**强化**」与「**洗练**」两个操作页签/按钮：
+     - **强化**：展示当前强化等级（`+0` ~ `+15`）、强化前后主属性对比、铜钱消耗与一键强化按钮（满级灰显「已满级」）。
+     - **洗练**：展示当前装备词条列表，每条词条右侧提供「锁定/解锁」小印章按钮（锁定消耗金锭，基础洗练消耗铜钱），点击「洗练词条」即时刷新未锁定词条并播放音效反馈。
+3. **天罡演武塔独立场景（`tower_view.gd` / `tower_scene.tscn`）**：
+   - 主城新增「**演武塔**」入口（使用 `assets/art/ui/icon_mod_tower.png`，放在右侧活动栏或底部快捷栏，确保不拥挤、不重叠），同时受 `FeatureGate("tower")` 控制。
+   - 使用 `assets/art/env/bg_tower_pagoda.jpg` 为背景：左侧展示当前进度（如 `第 1 / 30 层`）、逐层塔阶预览（每 5 层标注「名将镇守」金印与 Boss 头像）、推荐战力与首通奖励；右侧展示「挑战当前层」「今日一键扫荡」（已扫荡置灰）与「本服爬塔榜」切换页签。
+   - 演武塔战斗沿用 2.5D 战场表现，胜利结算页同样支持「**分享至江湖**」（复用 F21 `replay_id` 战报分享与点击回放闭环）。
+4. **中日英三语本地化**：
+   - 所有新增羁绊名、强化/洗练文案、演武塔层名与按钮接入三语表。
+
+### 4. 自动化测试与截图导出
+- 新增 `tests/f22.gd` 并接入 `tests/run_tests.gd`，覆盖：羁绊实时点亮与属性加成、装备强化升级与扣费、词条锁定洗练、天罡演武塔挑战/首通/扫荡/排行/战报分享回放、三语切换。
+- 导出 3 张实机验证截图：
+  - `build/f22-bonds.png`（布阵界面的好汉羁绊实时点亮）
+  - `build/f22-forge.png`（装备强化/词条洗练界面）
+  - `build/f22-tower.png`（天罡演武塔主界面）
+- 确保 Godot 4.7.2 全量测试 0 失败。

@@ -13,8 +13,8 @@
   <img src="https://img.shields.io/badge/Go-1.22+-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go 1.22+" />
   <img src="https://img.shields.io/badge/Godot-4.7.2-478CBF?style=flat-square&logo=godotengine&logoColor=white" alt="Godot 4.7.2" />
   <img src="https://img.shields.io/badge/Protocol-WebSocket%20%2B%20Protobuf-10B981?style=flat-square" alt="WebSocket + Protobuf" />
-  <img src="https://img.shields.io/badge/Go%20Tests-23%2F23%20-race%20PASS-22C55E?style=flat-square" alt="Go Race Tests" />
-  <img src="https://img.shields.io/badge/Client%20Checks-2920%20PASS-22C55E?style=flat-square" alt="Client Checks" />
+  <img src="https://img.shields.io/badge/Go%20Tests-27%2F27%20-race%20PASS-22C55E?style=flat-square" alt="Go Race Tests" />
+  <img src="https://img.shields.io/badge/Client%20Checks-3249%20PASS-22C55E?style=flat-square" alt="Client Checks" />
   <img src="https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square" alt="MIT License" />
 </p>
 
@@ -32,10 +32,9 @@
 | :---: | :---: |
 | <img src="docs/images/battle_25d.png" alt="2.5D Battle Arena" /> | <img src="docs/images/lobby_town.png" alt="Song Dynasty Town Lobby" /> |
 
-<p align="center">
-  <img src="docs/images/formation_drag.png" alt="Immersive 2.5D Drag-and-Drop Formation" width="72%" /><br/>
-  <sub>沉浸式 2.5D 实景拖拽布阵（支持鼠标/触屏拖拽上阵、换位、下阵与 PVE/PVP 双阵容）</sub>
-</p>
+| 沉浸式 2.5D 拖拽布阵 + 水浒好汉羁绊 | 天罡演武塔（30 层爬塔 + 名将镇守 + 扫荡榜） |
+| :---: | :---: |
+| <img src="docs/images/formation_drag.png" alt="Immersive 2.5D Drag-and-Drop Formation with Hero Bonds" /> | <img src="docs/images/tower_pagoda.png" alt="30-Floor Heavenly Star Martial Pagoda" /> |
 
 ---
 
@@ -54,7 +53,7 @@
 
 ### 1. 分布式四层节点拓扑 + 本地一键 `allinone`
 - **无状态接入层（`cmd/login` + `cmd/gate`）**：`login` 负责 HTTP/JSON 账号鉴权与 Session Token 签发；`gate` 集群承载海量 WebSocket 长连接、自定义二进制帧编解码、心跳保活与异地顶号踢线，自身无业务状态，可水平扩展。
-- **游戏核心层（`cmd/game`）**：采用 **分片单写 Player Actor 模型**，同一玩家 UID 的所有请求串行投递到专属邮箱执行，从架构层面彻底消除并发锁竞争、刷道具与数据竞态（全仓 23 个 Go 包均通过 `go test -race` 严格竞态测试）。
+- **游戏核心层（`cmd/game`）**：采用 **分片单写 Player Actor 模型**，同一玩家 UID 的所有请求串行投递到专属邮箱执行，从架构层面彻底消除并发锁竞争、刷道具与数据竞态（全仓 27 个 Go 包均通过 `go test -race` 严格竞态测试）。
 - **跨服服务层（`cmd/cross`）**：承载跨服世界 BOSS（方腊）每周一刷新、全服 Top 50 伤害实时排行与 7 日限时称号结算。
 - **持久化层（`internal/repo/sqlredis`）**：MySQL 关系表持久化 + Redis 写穿缓存，并内置内存仓储（`internal/repo/memory`），支持零外部依赖一键启动开发与 CI 自动化测试。
 
@@ -63,14 +62,14 @@
 - **可插拔原子效果管线（Atomic Effect Pipeline）**：内置 `DAMAGE`、`HEAL`、`SHIELD`、`LIFESTEAL`、`CLEANSE`、`ADD_RAGE`、`BUFF` 七大原子处理器，新增任意复合大招只需配置 JSON，无需修改战斗核心循环。
 - **完整数值成长体系**：10 位水浒好汉（初始 R → SR → SSR 不废将升品、1~5 星成长、3 普通技 + 1 终极技按品阶/星级缩放）、10 槽位装备（专属神兵 + 6 件防具 + 3 件饰品随机词条与 3/6 件套套装技）、最高 20 回合判胜规则。
 
-### 3. 插件化 8 大业务模块 + `FeatureGate` + 零停服热更新
-- **统一模块契约**：`hero`（养成/布阵）、`campaign`（主线 5 关新手引导与 5 将 5 神兵解锁）、`arena`（本服竞技场）、`gacha`（好汉/神兵双池保底抽卡）、`shop`（宋代 4 货币三分类商行）、`battlepass`（双轨通行证）、`monthlycard`（双档月卡）、`crossboss`（跨服 BOSS）全部按统一插件接口注册，新模块可照模板快速复制扩展。
+### 3. 插件化 12 大业务模块 + `FeatureGate` + 零停服热更新
+- **统一模块契约**：`hero`（养成/布阵/好汉羁绊/装备+1~+15强化与锁定洗练）、`campaign`（主线 5 关新手引导与 5 将 5 神兵解锁）、`tower`（天罡演武塔 30 层爬塔/每 5 层名将 Boss/每日扫荡/本服爬塔榜）、`arena`（本服竞技场）、`gacha`（好汉/神兵双池保底抽卡）、`shop`（宋代 4 货币三分类商行）、`battlepass`（双轨通行证）、`monthlycard`（双档月卡）、`crossboss`（跨服 BOSS）、`quest`（每日功课与 20/50/80/100 活跃度宝箱）、`mail`（飞鸽传书单人/全服邮件与在线红点推送）、`chat`（世界传音/全服跑马灯/战报存盘分享回放）全部按统一插件接口注册，新模块可照模板快速扩展。
 - **`FeatureGate` 线上热熔断**：任意模块支持不停服在线关闭，关闭后优雅返回 `ERR_MODULE_DISABLED` 提示「暂未开放」。
 - **数据表零停服原子热更新**：修改 `configs/*.json` 后经完整性校验原子替换内存快照，校验失败自动回滚，在线玩家不断线即刻生效。
 - **宋代 4 货币经济闭环**：铜钱（`gold`，免费通用）、金锭（`diamond`，付费高级）、演武令（`arena_coin`，竞技场产出）、忠义勋（`boss_coin`，跨服 BOSS 产出）。
 
 ### 4. 物理隔离的双运维控制面（`card-game-ops`，零第三方依赖）
-- **策划 GM 平台（`cmd/gm-panel`, `:9090`）**：面向策划，提供配置表在线编辑、原子校验、无停服热更新、备份一键回滚与模块热开关。
+- **策划 GM 平台（`cmd/gm-panel`, `:9090`）**：面向策划，提供配置表在线编辑、原子校验、无停服热更新、备份一键回滚、模块热开关，以及**飞鸽传书单人/全服发奖与全服走马灯公告推送**。
 - **运维发布平台（`cmd/release-panel`, `:9091`）+ 节点探针（`cmd/deploy-agent`）**：面向运维，提供集群节点健康探活、SHA256 校验更新包上传、按节点白名单分批灰度/滚动更新与版本回滚；两套平台路由与进程物理隔离。
 
 ---
@@ -83,8 +82,8 @@
   - 沉浸式实景 2.5D 拖拽布阵（沿用演武大殿舞台，支持鼠标/触屏拖拽上阵、互换与下阵）。
 - **线上美术资源热替换（`AssetManager`）**：所有立绘、装备、UI 框与场景背景均通过统一资源管理器按 key 加载，支持线上单文件热替换。
 - **全场景原声音乐与战斗音效（`AudioManager`）**：内置 5 首原创宋风五声调式循环 BGM（登录/主城/武将/跨服BOSS/战斗，双播放器 0.55s 交叉淡入淡出）与 9 个战斗/交互音效（6 声道并发对象池 + 本地静音持久化）。
-- **中 / 英 / 日三语国际化（`I18n`）& 《水浒传》原著第一章剧情**：覆盖 590+ 三语词条与第一章《水泊聚义》11 段战前/战后立绘对话演出。
-- **全链路自动化测试**：Godot 4.7.2 无头自动化测试覆盖全部 20 个里程碑，共 **2,920 项断言 0 失败**。
+- **中 / 英 / 日三语国际化（`I18n`）& 《水浒传》原著第一章剧情**：覆盖 696 × 3 三语词条与第一章《水泊聚义》11 段战前/战后立绘对话演出。
+- **全链路自动化测试**：Godot 4.7.2 无头自动化测试覆盖全部 22 个里程碑，共 **3,249 项断言 0 失败**。
 
 ---
 

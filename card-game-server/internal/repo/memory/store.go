@@ -18,13 +18,15 @@ type account struct {
 }
 
 type Store struct {
-	mu        sync.RWMutex
-	accounts  map[string]account
-	players   map[int64]*repo.PlayerState
-	unsaved   map[int64]*repo.PlayerState
-	snapshots map[int64]*pb.PvpSnapshot
-	ranks     map[int64]int64
-	audits    []repo.Audit
+	towerOrder map[int64]int64
+	sequence   int64
+	mu         sync.RWMutex
+	accounts   map[string]account
+	players    map[int64]*repo.PlayerState
+	unsaved    map[int64]*repo.PlayerState
+	snapshots  map[int64]*pb.PvpSnapshot
+	ranks      map[int64]int64
+	audits     []repo.Audit
 }
 
 func New() *Store {
@@ -74,6 +76,13 @@ func (s *Store) Save(ctx context.Context, p *repo.PlayerState) error {
 	v := p.Clone()
 	s.audits = append(s.audits, v.Pending...)
 	v.Pending = nil
+	if old := s.players[p.UID]; v.Tower.MaxFloor > 0 && (old == nil || old.Tower.MaxFloor < v.Tower.MaxFloor) {
+		if s.towerOrder == nil {
+			s.towerOrder = map[int64]int64{}
+		}
+		s.sequence++
+		s.towerOrder[p.UID] = s.sequence
+	}
 	s.players[p.UID] = v
 	delete(s.unsaved, p.UID)
 	return nil
@@ -239,4 +248,37 @@ func (s *Store) LookupAccount(ctx context.Context, name string) (int64, string, 
 		return 0, "", repo.ErrNotFound
 	}
 	return a.uid, a.hash, nil
+}
+
+func (s *Store) TowerRank(ctx context.Context, uid int64, limit int) ([]*pb.RankEntry, int32, error) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	if err := ctx.Err(); err != nil {
+		return nil, 0, err
+	}
+	var entries []*pb.RankEntry
+	for id, p := range s.players {
+		if p.Tower.MaxFloor > 0 {
+			entries = append(entries, &pb.RankEntry{Uid: id, Nickname: p.Nickname, Score: int64(p.Tower.MaxFloor)})
+		}
+	}
+	sort.Slice(entries, func(i, j int) bool {
+		a, b := entries[i], entries[j]
+		if a.Score != b.Score {
+			return a.Score > b.Score
+		}
+		x, y := s.players[a.Uid].Tower.ReachedAt, s.players[b.Uid].Tower.ReachedAt
+		if x != y {
+			return x < y
+		}
+		return s.towerOrder[a.Uid] < s.towerOrder[b.Uid]
+	})
+	var mine int32
+	for i, e := range entries {
+		e.Rank = int32(i + 1)
+		if e.Uid == uid {
+			mine = e.Rank
+		}
+	}
+	return entries[:min(limit, len(entries))], mine, nil
 }

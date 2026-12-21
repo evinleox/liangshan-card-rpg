@@ -1,0 +1,7 @@
+{
+  "max_level": 15,
+  "step_gold": 500,
+  "step_pct": 800,
+  "reforge_gold": 1500,
+  "lock_diamond": 50
+}

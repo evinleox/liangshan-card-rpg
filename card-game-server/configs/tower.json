@@ -1,0 +1,1432 @@
+[
+  {
+    "floor": 1,
+    "name": "天罡第1层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 1200,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 1800
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 1100
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201001,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 110
+      }
+    ]
+  },
+  {
+    "floor": 2,
+    "name": "天罡第2层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 1600,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 2350
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 1200
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201002,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 120
+      }
+    ]
+  },
+  {
+    "floor": 3,
+    "name": "天罡第3层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 2000,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 2900
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 1300
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201003,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 130
+      }
+    ]
+  },
+  {
+    "floor": 4,
+    "name": "天罡第4层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 2400,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 3450
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 1400
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201004,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 140
+      }
+    ]
+  },
+  {
+    "floor": 5,
+    "name": "天罡第5层 · 花荣",
+    "is_boss": true,
+    "boss_hero_id": 1008,
+    "recommend_power": 2800,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1008,
+        "scale": 4000
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 1500
+      },
+      {
+        "kind": "diamond",
+        "count": 150
+      },
+      {
+        "kind": "fragment",
+        "id": 301008,
+        "count": 5
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 150
+      },
+      {
+        "kind": "fragment",
+        "id": 201008,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "floor": 6,
+    "name": "天罡第6层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 6400,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 4550
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 4550
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 1600
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201006,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 160
+      }
+    ]
+  },
+  {
+    "floor": 7,
+    "name": "天罡第7层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 7200,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 5100
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 5100
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 1700
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201007,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 170
+      }
+    ]
+  },
+  {
+    "floor": 8,
+    "name": "天罡第8层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 8000,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 5650
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 5650
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 1800
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201008,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 180
+      }
+    ]
+  },
+  {
+    "floor": 9,
+    "name": "天罡第9层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 8800,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 6200
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 6200
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 1900
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201009,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 190
+      }
+    ]
+  },
+  {
+    "floor": 10,
+    "name": "天罡第10层 · 林冲",
+    "is_boss": true,
+    "boss_hero_id": 1007,
+    "recommend_power": 9600,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 6750
+      },
+      {
+        "pos": 2,
+        "hero_id": 1007,
+        "scale": 6750
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 2000
+      },
+      {
+        "kind": "diamond",
+        "count": 150
+      },
+      {
+        "kind": "fragment",
+        "id": 301007,
+        "count": 5
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 200
+      },
+      {
+        "kind": "fragment",
+        "id": 201007,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "floor": 11,
+    "name": "天罡第11层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 15600,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 7300
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 7300
+      },
+      {
+        "pos": 3,
+        "hero_id": 1005,
+        "scale": 7300
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 2100
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201001,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 210
+      }
+    ]
+  },
+  {
+    "floor": 12,
+    "name": "天罡第12层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 16800,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 7850
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 7850
+      },
+      {
+        "pos": 3,
+        "hero_id": 1005,
+        "scale": 7850
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 2200
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201002,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 220
+      }
+    ]
+  },
+  {
+    "floor": 13,
+    "name": "天罡第13层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 18000,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 8400
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 8400
+      },
+      {
+        "pos": 3,
+        "hero_id": 1005,
+        "scale": 8400
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 2300
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201003,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 230
+      }
+    ]
+  },
+  {
+    "floor": 14,
+    "name": "天罡第14层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 19200,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 8950
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 8950
+      },
+      {
+        "pos": 3,
+        "hero_id": 1005,
+        "scale": 8950
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 2400
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201004,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 240
+      }
+    ]
+  },
+  {
+    "floor": 15,
+    "name": "天罡第15层 · 武松",
+    "is_boss": true,
+    "boss_hero_id": 1009,
+    "recommend_power": 20400,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 9500
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 9500
+      },
+      {
+        "pos": 3,
+        "hero_id": 1009,
+        "scale": 9500
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 2500
+      },
+      {
+        "kind": "diamond",
+        "count": 150
+      },
+      {
+        "kind": "fragment",
+        "id": 301009,
+        "count": 5
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 250
+      },
+      {
+        "kind": "fragment",
+        "id": 201009,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "floor": 16,
+    "name": "天罡第16层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 28800,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 10050
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 10050
+      },
+      {
+        "pos": 3,
+        "hero_id": 1005,
+        "scale": 10050
+      },
+      {
+        "pos": 4,
+        "hero_id": 1004,
+        "scale": 10050
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 2600
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201006,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 260
+      }
+    ]
+  },
+  {
+    "floor": 17,
+    "name": "天罡第17层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 30400,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 10600
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 10600
+      },
+      {
+        "pos": 3,
+        "hero_id": 1005,
+        "scale": 10600
+      },
+      {
+        "pos": 4,
+        "hero_id": 1004,
+        "scale": 10600
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 2700
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201007,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 270
+      }
+    ]
+  },
+  {
+    "floor": 18,
+    "name": "天罡第18层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 32000,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 11150
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 11150
+      },
+      {
+        "pos": 3,
+        "hero_id": 1005,
+        "scale": 11150
+      },
+      {
+        "pos": 4,
+        "hero_id": 1004,
+        "scale": 11150
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 2800
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201008,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 280
+      }
+    ]
+  },
+  {
+    "floor": 19,
+    "name": "天罡第19层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 33600,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 11700
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 11700
+      },
+      {
+        "pos": 3,
+        "hero_id": 1005,
+        "scale": 11700
+      },
+      {
+        "pos": 4,
+        "hero_id": 1004,
+        "scale": 11700
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 2900
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201009,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 290
+      }
+    ]
+  },
+  {
+    "floor": 20,
+    "name": "天罡第20层 · 关胜",
+    "is_boss": true,
+    "boss_hero_id": 1006,
+    "recommend_power": 35200,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 12250
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 12250
+      },
+      {
+        "pos": 3,
+        "hero_id": 1005,
+        "scale": 12250
+      },
+      {
+        "pos": 4,
+        "hero_id": 1006,
+        "scale": 12250
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 3000
+      },
+      {
+        "kind": "diamond",
+        "count": 150
+      },
+      {
+        "kind": "fragment",
+        "id": 301006,
+        "count": 5
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 300
+      },
+      {
+        "kind": "fragment",
+        "id": 201006,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "floor": 21,
+    "name": "天罡第21层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 46000,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 12800
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 12800
+      },
+      {
+        "pos": 3,
+        "hero_id": 1005,
+        "scale": 12800
+      },
+      {
+        "pos": 4,
+        "hero_id": 1004,
+        "scale": 12800
+      },
+      {
+        "pos": 5,
+        "hero_id": 1008,
+        "scale": 12800
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 3100
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201001,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 310
+      }
+    ]
+  },
+  {
+    "floor": 22,
+    "name": "天罡第22层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 48000,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 13350
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 13350
+      },
+      {
+        "pos": 3,
+        "hero_id": 1005,
+        "scale": 13350
+      },
+      {
+        "pos": 4,
+        "hero_id": 1004,
+        "scale": 13350
+      },
+      {
+        "pos": 5,
+        "hero_id": 1008,
+        "scale": 13350
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 3200
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201002,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 320
+      }
+    ]
+  },
+  {
+    "floor": 23,
+    "name": "天罡第23层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 50000,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 13900
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 13900
+      },
+      {
+        "pos": 3,
+        "hero_id": 1005,
+        "scale": 13900
+      },
+      {
+        "pos": 4,
+        "hero_id": 1004,
+        "scale": 13900
+      },
+      {
+        "pos": 5,
+        "hero_id": 1008,
+        "scale": 13900
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 3300
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201003,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 330
+      }
+    ]
+  },
+  {
+    "floor": 24,
+    "name": "天罡第24层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 52000,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 14450
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 14450
+      },
+      {
+        "pos": 3,
+        "hero_id": 1005,
+        "scale": 14450
+      },
+      {
+        "pos": 4,
+        "hero_id": 1004,
+        "scale": 14450
+      },
+      {
+        "pos": 5,
+        "hero_id": 1008,
+        "scale": 14450
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 3400
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201004,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 340
+      }
+    ]
+  },
+  {
+    "floor": 25,
+    "name": "天罡第25层 · 卢俊义",
+    "is_boss": true,
+    "boss_hero_id": 1003,
+    "recommend_power": 54000,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 15000
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 15000
+      },
+      {
+        "pos": 3,
+        "hero_id": 1005,
+        "scale": 15000
+      },
+      {
+        "pos": 4,
+        "hero_id": 1004,
+        "scale": 15000
+      },
+      {
+        "pos": 5,
+        "hero_id": 1003,
+        "scale": 15000
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 3500
+      },
+      {
+        "kind": "diamond",
+        "count": 150
+      },
+      {
+        "kind": "fragment",
+        "id": 301003,
+        "count": 5
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 350
+      },
+      {
+        "kind": "fragment",
+        "id": 201003,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "floor": 26,
+    "name": "天罡第26层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 67200,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 15550
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 15550
+      },
+      {
+        "pos": 3,
+        "hero_id": 1005,
+        "scale": 15550
+      },
+      {
+        "pos": 4,
+        "hero_id": 1004,
+        "scale": 15550
+      },
+      {
+        "pos": 5,
+        "hero_id": 1008,
+        "scale": 15550
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 3600
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201006,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 360
+      }
+    ]
+  },
+  {
+    "floor": 27,
+    "name": "天罡第27层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 69600,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 16100
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 16100
+      },
+      {
+        "pos": 3,
+        "hero_id": 1005,
+        "scale": 16100
+      },
+      {
+        "pos": 4,
+        "hero_id": 1004,
+        "scale": 16100
+      },
+      {
+        "pos": 5,
+        "hero_id": 1008,
+        "scale": 16100
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 3700
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201007,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 370
+      }
+    ]
+  },
+  {
+    "floor": 28,
+    "name": "天罡第28层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 72000,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 16650
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 16650
+      },
+      {
+        "pos": 3,
+        "hero_id": 1005,
+        "scale": 16650
+      },
+      {
+        "pos": 4,
+        "hero_id": 1004,
+        "scale": 16650
+      },
+      {
+        "pos": 5,
+        "hero_id": 1008,
+        "scale": 16650
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 3800
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201008,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 380
+      }
+    ]
+  },
+  {
+    "floor": 29,
+    "name": "天罡第29层",
+    "is_boss": false,
+    "boss_hero_id": 0,
+    "recommend_power": 74400,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 17200
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 17200
+      },
+      {
+        "pos": 3,
+        "hero_id": 1005,
+        "scale": 17200
+      },
+      {
+        "pos": 4,
+        "hero_id": 1004,
+        "scale": 17200
+      },
+      {
+        "pos": 5,
+        "hero_id": 1008,
+        "scale": 17200
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 3900
+      },
+      {
+        "kind": "diamond",
+        "count": 30
+      },
+      {
+        "kind": "fragment",
+        "id": 201009,
+        "count": 2
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 390
+      }
+    ]
+  },
+  {
+    "floor": 30,
+    "name": "天罡第30层 · 宋江",
+    "is_boss": true,
+    "boss_hero_id": 1001,
+    "recommend_power": 76800,
+    "enemies": [
+      {
+        "pos": 1,
+        "hero_id": 1002,
+        "scale": 17750
+      },
+      {
+        "pos": 2,
+        "hero_id": 1010,
+        "scale": 17750
+      },
+      {
+        "pos": 3,
+        "hero_id": 1005,
+        "scale": 17750
+      },
+      {
+        "pos": 4,
+        "hero_id": 1004,
+        "scale": 17750
+      },
+      {
+        "pos": 5,
+        "hero_id": 1001,
+        "scale": 17750
+      }
+    ],
+    "first_rewards": [
+      {
+        "kind": "gold",
+        "count": 4000
+      },
+      {
+        "kind": "diamond",
+        "count": 150
+      },
+      {
+        "kind": "fragment",
+        "id": 301001,
+        "count": 5
+      }
+    ],
+    "sweep_rewards": [
+      {
+        "kind": "gold",
+        "count": 400
+      },
+      {
+        "kind": "fragment",
+        "id": 201001,
+        "count": 1
+      }
+    ]
+  }
+]

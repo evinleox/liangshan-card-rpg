@@ -59,6 +59,7 @@
   <nav class="sidebar">
     <button class="nav-btn active" onclick="switchTab('configs', this)">📊 表格热更新</button>
     <button class="nav-btn" onclick="switchTab('modules', this)">🎛️ 模块热开关</button>
+    <button class="nav-btn" onclick="switchTab('mail', this)">📮 飞鸽发奖 / 公告</button>
     <button class="nav-btn" onclick="switchTab('audit', this)">📜 GM 审计</button>
   </nav>
   <main>
@@ -101,6 +102,33 @@
         <div id="moduleGrid" class="grid"></div>
       </div>
     </section>
+    <section id="tab-mail" class="tab">
+      <div class="card">
+        <h3><span>📮 飞鸽传书发奖（单人 UID 或 0=全服补偿）</span></h3>
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:760px;">
+          <div class="row">
+            <input id="mailTargetUid" type="number" value="0" placeholder="目标 UID (0 = 全服)" style="width:200px" />
+            <input id="mailTitle" placeholder="邮件标题，例如：梁山聚义维护补偿" style="flex:1;min-width:240px" />
+          </div>
+          <textarea id="mailContent" rows="3" placeholder="邮件正文内容..." style="width:100%"></textarea>
+          <div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">附件 JSON（支持 kind: gold / diamond / arena_coin / boss_coin / hero_shard / equip / item）</div>
+            <textarea id="mailAttachments" rows="3" style="width:100%;font-family:ui-monospace,Consolas,monospace;font-size:13px;">[{"kind":"diamond","id":0,"count":500},{"kind":"gold","id":0,"count":10000}]</textarea>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary" onclick="sendGmMail()">发送飞鸽邮件</button>
+            <button class="btn" onclick="document.getElementById('mailAttachments').value='[]'">清空附件</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span>📣 全服走马灯系统公告</span></h3>
+        <div class="row" style="max-width:760px;">
+          <input id="broadcastContent" placeholder="输入全服公告内容，例如：跨服BOSS「高俅大营」已开启，速速出征！" style="flex:1;min-width:260px" />
+          <button class="btn btn-ok" onclick="sendBroadcast()">立即推送全服公告</button>
+        </div>
+      </div>
+    </section>
     <section id="tab-audit" class="tab">
       <div class="card">
         <h3><span>GM 操作审计日志</span><button class="btn" onclick="loadAudit()">刷新</button></h3>
@@ -110,7 +138,7 @@
   </main>
 </div>
 <script>
-const MODULE_LABELS = { campaign:'主线关卡', arena:'本服竞技场', gacha:'抽卡寻访', battlepass:'通行证', monthlycard:'月卡', shop:'商店', cross_boss:'跨服BOSS战' };
+const MODULE_LABELS = { campaign:'主线关卡', arena:'本服竞技场', gacha:'抽卡寻访', battlepass:'通行证', monthlycard:'月卡', shop:'商店', cross_boss:'跨服BOSS战', quest:'每日功课', mail:'飞鸽传书', chat:'江湖传音', tower:'天罡演武塔' };
 let currentConfig = '';
 document.getElementById('gmPass').value = localStorage.getItem('gm_pass') || '';
 function toast(msg, ok=true){ const e=document.getElementById('toast'); e.textContent=msg; e.className='toast '+(ok?'ok':'err'); clearTimeout(window._t); window._t=setTimeout(()=>e.className='toast',4200); }
@@ -125,6 +153,8 @@ async function triggerReloadOnly(){ try{ const d=await api('/api/configs/reload'
 async function rollbackConfig(){ const backup=document.getElementById('backupSelect').value; if(!currentConfig||!backup) return toast('请选择备份',false); try{ const d=await api('/api/configs/rollback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:currentConfig,backup,reload:true,admin_url:document.getElementById('adminUrlOverride').value.trim()})}); document.getElementById('configEditor').value=d.content; toast(d.message); }catch(e){ toast(e.message,false); } }
 async function loadModules(){ try{ const d=await api('/api/modules'); const g=document.getElementById('moduleGrid'); g.innerHTML=''; Object.keys(d.modules||{}).sort().forEach(k=>{ const on=!!d.modules[k]; const div=document.createElement('div'); div.className='mod-card'; div.innerHTML=`<div><div style="font-weight:600">${MODULE_LABELS[k]||k} (${k})</div><div style="margin-top:4px"><span class="badge ${on?'badge-ok':'badge-err'}">${on?'运行中':'已关闭'}</span></div></div><button class="btn ${on?'btn-danger':'btn-ok'}" onclick="toggleMod('${k}',${!on})">${on?'关闭':'开启'}</button>`; g.appendChild(div); }); }catch(e){ toast(e.message,false); } }
 async function toggleMod(m,en){ try{ await api('/api/modules/toggle',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({module:m,enabled:en,admin_url:document.getElementById('adminUrlOverride').value.trim()})}); toast(`模块 ${m} 已${en?'开启':'关闭'}`); loadModules(); }catch(e){ toast(e.message,false); } }
+async function sendGmMail(){ const title=document.getElementById('mailTitle').value.trim(); const content=document.getElementById('mailContent').value.trim(); if(!title||!content) return toast('请填写标题与正文',false); let attachments=[]; const raw=document.getElementById('mailAttachments').value.trim(); if(raw){ try{ attachments=JSON.parse(raw); if(!Array.isArray(attachments)) throw new Error('附件必须是 JSON 数组'); }catch(e){ return toast('附件 JSON 错误: '+e.message,false); } } const uid=parseInt(document.getElementById('mailTargetUid').value||'0',10)||0; try{ const d=await api('/api/gm/mail/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({target_uid:uid,title,content,attachments,admin_url:document.getElementById('adminUrlOverride').value.trim()})}); toast(d.message); loadAudit(); }catch(e){ toast(e.message,false); } }
+async function sendBroadcast(){ const content=document.getElementById('broadcastContent').value.trim(); if(!content) return toast('请输入公告内容',false); try{ const d=await api('/api/gm/broadcast',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({content,admin_url:document.getElementById('adminUrlOverride').value.trim()})}); toast(d.message); document.getElementById('broadcastContent').value=''; loadAudit(); }catch(e){ toast(e.message,false); } }
 async function loadAudit(){ try{ const d=await api('/api/audit'); const tb=document.getElementById('auditTable'); tb.innerHTML=''; (d.audits||[]).forEach(a=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${a.time}</td><td>${a.action}</td><td>${a.target}</td><td><span class="badge ${a.ok?'badge-ok':'badge-err'}">${a.ok?'成功':'失败'}</span></td><td>${a.detail}</td>`; tb.appendChild(tr); }); }catch(e){ toast(e.message,false); } }
 function refreshAll(){ loadConfigs(); loadModules(); loadAudit(); }
 loadConfigs();

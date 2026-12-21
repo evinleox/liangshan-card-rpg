@@ -61,7 +61,7 @@ func (s *Store) Reload(dir string) error {
 		}
 		for id, e := range prev.equips {
 			n, ok := next.equips[id]
-			if !ok || n.Slot != e.Slot || n.ExclusiveHeroID != e.ExclusiveHeroID {
+			if !ok || len(n.Affixes) != len(e.Affixes) || n.Slot != e.Slot || n.ExclusiveHeroID != e.ExclusiveHeroID {
 				return fmt.Errorf("equips.json: incompatible template %d", id)
 			}
 		}

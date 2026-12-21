@@ -122,7 +122,10 @@ func (c *Config) Rarity(name string) (Rarity, bool) {
 }
 
 type Config struct {
-	boss CrossBoss
+	boss  CrossBoss
+	daily Daily
+	bonds map[int32]Bond
+	tower map[int32]TowerFloor
 	gameplay
 	sets            map[int32]Set
 	weapons         map[int32]int32
@@ -251,6 +254,12 @@ func Load(dir string) (*Config, error) {
 		return nil, err
 	}
 	if err := c.loadGameplay(dir); err != nil {
+		return nil, err
+	}
+	if err := c.loadTower(dir); err != nil {
+		return nil, err
+	}
+	if err := c.loadDaily(filepath.Join(dir, "quests.json")); err != nil {
 		return nil, err
 	}
 	if err := c.loadBoss(filepath.Join(dir, "cross_boss.json")); err != nil {

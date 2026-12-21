@@ -2,7 +2,11 @@ extends "res://scripts/ui/jade_page.gd"
 
 const Town = preload("res://scripts/lobby/town_25d.gd")
 const FeatureGate = preload("res://scripts/lobby/feature_gate.gd")
-const ENTRIES: Array[String] = ["monthlycard","battlepass","cross_boss","hero","bag","gacha","shop","arena","campaign"]
+const ENTRIES: Array[String] = ["monthlycard","battlepass","cross_boss","hero","bag","gacha","shop","arena","quest","mail","campaign","tower"]
+const Drawer = preload("res://scripts/lobby/chat_drawer.gd")
+const Marquee = preload("res://scripts/ui/marquee_bar.gd")
+var chat: Drawer
+var marquee: Marquee
 var shortcuts: Dictionary = {}
 var alerts: Dictionary = {}
 const Fonts = preload("res://scripts/ui/ink_theme.gd")
@@ -27,8 +31,26 @@ func build() -> void:
 	shortcuts.clear()
 	for i: int in ENTRIES.size():
 		_shortcut(ENTRIES[i],i)
+	chat = Drawer.new()
+	page.add_child(chat)
+	chat.setup(self)
+	marquee = Marquee.new()
+	page.add_child(marquee)
+	marquee.setup(self)
+	chat.toggled.connect(marquee.shift)
+	_alerts()
+	if state.modules.get("quest",false):
+		net.request(Cmd.CMD_QUEST_LIST_REQ)
+	if state.modules.get("mail",false):
+		net.request(Cmd.CMD_MAIL_LIST_REQ)
+	if state.modules.get("chat",false):
+		net.request(Cmd.CMD_CHAT_HISTORY_REQ,{"limit":50})
 	if not rank_seq:
 		_poll()
+
+func _alerts() -> void:
+	set_alert("quest",state.modules.get("quest",false) and state.claimable())
+	set_alert("mail",state.modules.get("mail",false) and state.unread>0)
 
 func _edge(node: Control,bottom: bool = false) -> void:
 	node.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT if bottom else Control.PRESET_TOP_RIGHT,false)
@@ -114,8 +136,10 @@ func _volume(value: float,music: bool) -> void:
 func _shortcut(key: String,i: int) -> void:
 	var large: bool = key=="campaign"
 	var side: int = 108 if large else 72
-	var bottom: bool = i>=3
-	var x: int = -284+i*90 if not bottom else (-134 if large else -680+(i-3)*105)
+	var bottom: bool = i>=3 and key!="tower"
+	var x: int = -284+i*90 if not bottom else (-134 if large else -838+(i-3)*94)
+	if key=="tower":
+		x = -374
 	var y: int = 79 if not bottom else -side-34
 	var b: Button = button(page,"",x,y,side,side+25,_entry.bind(key))
 	b.name = "Shortcut_"+key
@@ -145,6 +169,14 @@ func _shortcut(key: String,i: int) -> void:
 	var dot: Panel = panel(b,side-17,0,13,13,Color("d42f1e"),PAPER)
 	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	dot.name = "Alert"
+	var bead: StyleBoxFlat = StyleBoxFlat.new()
+	bead.bg_color = Color("ef4933")
+	bead.set_corner_radius_all(8)
+	bead.set_border_width_all(1)
+	bead.border_color = PAPER
+	bead.shadow_color = Color("ed491b9a")
+	bead.shadow_size = 4
+	dot.add_theme_stylebox_override("panel",bead)
 	dot.visible = alerts.get(key,false)
 	b.modulate = Color.WHITE if FeatureGate.enabled(state.modules,"hero" if key=="bag" else key) else Color("878787")
 	b.button_down.connect(func() -> void: b.scale = Vector2.ONE*0.93)
@@ -189,6 +221,11 @@ func _changed(cmd: int) -> void:
 	if cmd in [Cmd.CMD_PLAYER_INFO_RESP,Cmd.CMD_HERO_LIST_RESP,Cmd.CMD_SET_FORMATION_RESP,Cmd.CMD_SYNTHESIZE_HERO_RESP]:
 		if not busy and not state.player.is_empty():
 			build()
+	elif cmd in [Cmd.CMD_MAIL_LIST_RESP,Cmd.CMD_MAIL_NOTIFY,Cmd.CMD_QUEST_LIST_RESP]:
+		_alerts()
+	elif cmd in [Cmd.CMD_CHAT_HISTORY_RESP,Cmd.CMD_CHAT_SEND_RESP,Cmd.CMD_CHAT_NOTIFY] and is_instance_valid(chat):
+		chat.refresh()
+		marquee.pump()
 	elif cmd==Cmd.CMD_ARENA_RANK_RESP and FeatureGate.enabled(state.modules,"arena"):
 		town.board.refresh(state.arena_top)
 	elif cmd==Cmd.CMD_ARENA_CHALLENGE_RESP:
@@ -216,6 +253,8 @@ func _entry(key: String) -> void:
 		var p: Panel = dialog(tr("NPC_PASS"),520,216)
 		button(p,tr("TXT_MONTHLY_CARD"),37,97,211,64,_entry.bind("monthlycard"),true)
 		button(p,tr("TXT_BATTLE_PASS"),272,97,211,64,_entry.bind("battlepass"),true)
+	elif key=="tower":
+		go("res://scenes/modules/tower/tower_scene.tscn")
 	elif ENTRIES.has(key):
 		var folder: String = key.replace("_","")
 		go("res://scenes/modules/%s/%s_panel.tscn" % [folder,folder])

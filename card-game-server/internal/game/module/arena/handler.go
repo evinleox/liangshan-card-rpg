@@ -18,8 +18,10 @@ func bot(c *config.Config, b config.Bot) *pb.PvpSnapshot {
 	for i, id := range b.Heroes {
 		u := combat.Enemy(c, id, int32(i+1), b.Scale)
 		p.Defense.Units = append(p.Defense.Units, u)
-		a := u.Attr
-		p.Player.Power += a.Hp + 10*a.Atk + 8*a.Def + 5*a.Spd
+	}
+	attr.ApplyBonds(p.Defense, c)
+	for _, u := range p.Defense.Units {
+		p.Player.Power += attr.Power(u.Attr)
 	}
 	return p
 }

@@ -1,0 +1,165 @@
+[
+  {
+    "id": 1,
+    "quests": [
+      {
+        "id": 1,
+        "name": "登录打卡",
+        "event": "login",
+        "target": 1,
+        "activity": 20,
+        "rewards": [
+          {
+            "kind": "gold",
+            "count": 500
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "主线挑战",
+        "event": "campaign",
+        "target": 1,
+        "activity": 20,
+        "rewards": [
+          {
+            "kind": "gold",
+            "count": 500
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "演武切磋",
+        "event": "arena",
+        "target": 1,
+        "activity": 20,
+        "rewards": [
+          {
+            "kind": "gold",
+            "count": 500
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "name": "讨伐跨服 BOSS",
+        "event": "cross_boss",
+        "target": 1,
+        "activity": 20,
+        "rewards": [
+          {
+            "kind": "gold",
+            "count": 500
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "name": "聚义招贤",
+        "event": "gacha",
+        "target": 1,
+        "activity": 10,
+        "rewards": [
+          {
+            "kind": "gold",
+            "count": 500
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "name": "商行采购",
+        "event": "shop",
+        "target": 1,
+        "activity": 10,
+        "rewards": [
+          {
+            "kind": "gold",
+            "count": 500
+          }
+        ]
+      }
+    ],
+    "chests": [
+      {
+        "threshold": 20,
+        "rewards": [
+          {
+            "kind": "gold",
+            "count": 1000
+          },
+          {
+            "kind": "diamond",
+            "count": 20
+          },
+          {
+            "kind": "pass_exp",
+            "count": 50
+          }
+        ]
+      },
+      {
+        "threshold": 50,
+        "rewards": [
+          {
+            "kind": "gold",
+            "count": 2000
+          },
+          {
+            "kind": "diamond",
+            "count": 40
+          },
+          {
+            "kind": "pass_exp",
+            "count": 100
+          }
+        ]
+      },
+      {
+        "threshold": 80,
+        "rewards": [
+          {
+            "kind": "gold",
+            "count": 3000
+          },
+          {
+            "kind": "diamond",
+            "count": 60
+          },
+          {
+            "kind": "pass_exp",
+            "count": 150
+          }
+        ]
+      },
+      {
+        "threshold": 100,
+        "rewards": [
+          {
+            "kind": "gold",
+            "count": 4000
+          },
+          {
+            "kind": "diamond",
+            "count": 80
+          },
+          {
+            "kind": "pass_exp",
+            "count": 200
+          }
+        ]
+      }
+    ],
+    "welcome": [
+      {
+        "kind": "gold",
+        "count": 5000
+      },
+      {
+        "kind": "diamond",
+        "count": 300
+      }
+    ]
+  }
+]

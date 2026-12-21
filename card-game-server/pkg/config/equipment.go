@@ -91,6 +91,9 @@ func (c *Config) validateEquipment() error {
 				return fmt.Errorf("equips.json %d: invalid affix", id)
 			}
 		}
+		if len(c.AffixPool(id)) < 2 {
+			return fmt.Errorf("equips.json %d: insufficient reforge choices", id)
+		}
 		covered[e.SetID][e.Slot] = true
 	}
 	if len(c.weapons) != len(c.heroes) {
@@ -102,4 +105,21 @@ func (c *Config) validateEquipment() error {
 		}
 	}
 	return nil
+}
+
+// AffixPool draws from all distinct configured rolls in the same gear family.
+func (c *Config) AffixPool(id int32) []Affix {
+	group := c.sets[c.equips[id].SetID].Group
+	var out []Affix
+	for _, e := range c.equips {
+		if group == "" || c.sets[e.SetID].Group != group {
+			continue
+		}
+		for _, a := range e.Affixes {
+			if !slices.Contains(out, a) {
+				out = append(out, a)
+			}
+		}
+	}
+	return out
 }

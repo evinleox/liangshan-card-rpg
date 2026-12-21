@@ -3,6 +3,7 @@ package sqlredis
 import (
 	"card-game-server/internal/game/attr"
 	"card-game-server/pkg/config"
+	"card-game-server/pkg/pb"
 	"context"
 	"database/sql/driver"
 	"encoding/json"
@@ -64,7 +65,12 @@ func TestPlayerRoundTripOffline(t *testing.T) {
 	cfg, err := config.Load("../../../configs")
 	check(t, err)
 	p := attr.NewPlayer(42, cfg)
+	p.Tower = repo.TowerState{MaxFloor: 10, ReachedAt: 1234567890123456789, SweepDay: 100, Swept: true}
+	p.Equips[1].Level = 1
 	p.ArenaCoin, p.BossCoin = 1<<40, 1<<41
+	p.Daily = repo.DailyState{Day: "2026-12-20", Activity: 20, Progress: map[int32]int32{1: 1}, Claimed: map[int32]bool{1: true}, Chests: map[int32]bool{20: true}}
+	p.Mail = map[int64]repo.MailFlags{2: {Read: true, Claimed: true, Expires: 1234567}}
+	p.Welcome = &pb.MailItem{MailId: 1, Title: "welcome", Attachments: []*pb.Reward{{Kind: "gold", Count: 1}}}
 	p.Titles = map[int32]repo.Title{1: {Name: "测试", ExpireAt: 12345}}
 	p.Pass = repo.PassState{Premium: true, Paid: map[int32]bool{2: true}}
 	p.Cards[1] = repo.Subscription{Expires: 123}
@@ -99,6 +105,14 @@ func TestPlayerRoundTripOffline(t *testing.T) {
 	if string(want) != string(actual) {
 		t.Fatal("player persistence mismatch")
 	}
+	// A pre-M11 progress blob has no enhancement marker or tower state.
+	raw[len(raw)-2] = []byte("{}")
+	mock.ExpectQuery("SELECT .* FROM players").WithArgs(p.UID).WillReturnRows(sqlmock.NewRows(columns).AddRow(raw...))
+	legacy, err := s.Load(ctx, p.UID)
+	check(t, err)
+	if legacy.Equips[1].Level != 0 || legacy.Tower.MaxFloor != 0 {
+		t.Fatal("legacy progress", legacy.Tower)
+	}
 	check(t, mock.ExpectationsWereMet())
 }
 func TestMigrateCoins(t *testing.T) {
@@ -113,6 +127,18 @@ func TestMigrateCoins(t *testing.T) {
 			}
 		}
 		check(t, migrateCoins(context.Background(), db))
+	}
+	check(t, mock.ExpectationsWereMet())
+}
+func TestTowerRankOutsideLimit(t *testing.T) {
+	db, mock, err := sqlmock.New()
+	check(t, err)
+	defer db.Close()
+	mock.ExpectQuery("WITH clears").WithArgs(1, 42).WillReturnRows(sqlmock.NewRows([]string{"uid", "nickname", "height", "place_no"}).AddRow(9, "first", 15, 1).AddRow(42, "me", 5, 4))
+	entries, mine, err := (&MySQL{db}).TowerRank(context.Background(), 42, 1)
+	check(t, err)
+	if len(entries) != 1 || entries[0].Score != 15 || mine != 4 {
+		t.Fatal(entries, mine)
 	}
 	check(t, mock.ExpectationsWereMet())
 }

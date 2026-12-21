@@ -102,6 +102,12 @@ func Grant(s *repo.PlayerState, c *config.Config, reason string, r config.Reward
 		v.Count = int64(spec.NeedFragments)
 	}
 	switch v.Kind {
+	case "pass_exp":
+		pass := c.Pass()
+		if Season(s, pass).Exp > math.MaxInt64-v.Count {
+			return nil
+		}
+		AddExp(s, pass, v.Count, reason)
 	case "item", "fragment":
 		if s.Items[v.Id] > math.MaxInt64-v.Count {
 			return nil
@@ -117,4 +123,18 @@ func Grant(s *repo.PlayerState, c *config.Config, reason string, r config.Reward
 		return nil
 	}
 	return v
+}
+func GrantBatch(s *repo.PlayerState, c *config.Config, reason string, rs []config.Reward) ([]*pb.Reward, bool) {
+	if !Fits(s, rs) {
+		return nil, false
+	}
+	out := make([]*pb.Reward, 0, len(rs))
+	for _, r := range rs {
+		v := Grant(s, c, reason, r, 1)
+		if v == nil {
+			return nil, false
+		}
+		out = append(out, v)
+	}
+	return out, true
 }

@@ -197,7 +197,7 @@ func (s *Server) apiWrap(h http.HandlerFunc) http.HandlerFunc {
 }
 
 // GMHandler serves ONLY the Game Designer (策划) endpoints:
-// config hot-reload, rollback, module toggles, and audit logs.
+// config hot-reload, rollback, module toggles, GM mail/broadcast, and audit logs.
 func (s *Server) GMHandler(webHandler http.Handler) http.Handler {
 	mux := http.NewServeMux()
 	api := s.apiWrap
@@ -209,6 +209,8 @@ func (s *Server) GMHandler(webHandler http.Handler) http.Handler {
 	mux.HandleFunc("POST /api/configs/rollback", api(s.handleRollbackConfig))
 	mux.HandleFunc("GET /api/modules", api(s.handleListModules))
 	mux.HandleFunc("POST /api/modules/toggle", api(s.handleToggleModule))
+	mux.HandleFunc("POST /api/gm/mail/send", api(s.handleSendMail))
+	mux.HandleFunc("POST /api/gm/broadcast", api(s.handleBroadcast))
 	mux.HandleFunc("GET /api/audit", api(s.handleAudit))
 	if webHandler != nil {
 		mux.Handle("/", webHandler)
@@ -506,6 +508,85 @@ func (s *Server) handleToggleModule(w http.ResponseWriter, r *http.Request) {
 	s.mu.Unlock()
 	s.addAudit("module_toggle", req.Module, true, fmt.Sprintf("enabled=%v", req.Enabled))
 	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "module": req.Module, "enabled": req.Enabled})
+}
+
+type MailAttachment struct {
+	Kind  string `json:"kind"`
+	ID    int32  `json:"id"`
+	Count int64  `json:"count"`
+}
+
+func (s *Server) handleSendMail(w http.ResponseWriter, r *http.Request) {
+	var req struct {
+		TargetUID   int64            `json:"target_uid"`
+		Title       string           `json:"title"`
+		Content     string           `json:"content"`
+		Attachments []MailAttachment `json:"attachments"`
+		AdminURL    string           `json:"admin_url"`
+	}
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 32768)).Decode(&req); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": "参数解析失败"})
+		return
+	}
+	req.Title = strings.TrimSpace(req.Title)
+	req.Content = strings.TrimSpace(req.Content)
+	if req.Title == "" || req.Content == "" {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": "邮件标题和正文不能为空"})
+		return
+	}
+	for _, a := range req.Attachments {
+		if strings.TrimSpace(a.Kind) == "" || a.Count <= 0 {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": "附件格式非法（kind 必填且 count > 0）"})
+			return
+		}
+	}
+	targetLabel := "all"
+	if req.TargetUID > 0 {
+		targetLabel = fmt.Sprintf("uid:%d", req.TargetUID)
+	}
+	payload := map[string]any{
+		"target_uid":  req.TargetUID,
+		"title":       req.Title,
+		"content":     req.Content,
+		"attachments": req.Attachments,
+	}
+	status, respBody, err := s.callAdmin(req.AdminURL, s.opts.AdminSecret, "/admin/mail/send", payload)
+	if err != nil || status >= 300 || !strings.Contains(respBody, `"code":0`) {
+		msg := fmt.Sprintf("飞鸽发奖失败: status=%d body=%s err=%v", status, respBody, err)
+		s.addAudit("gm_mail_send", targetLabel, false, msg)
+		writeJSON(w, http.StatusBadGateway, map[string]any{"ok": false, "error": msg})
+		return
+	}
+	detail := fmt.Sprintf("title=%q attachments=%d resp=%s", req.Title, len(req.Attachments), respBody)
+	s.addAudit("gm_mail_send", targetLabel, true, detail)
+	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "message": "飞鸽邮件已投递 (" + targetLabel + ")", "response": respBody})
+}
+
+func (s *Server) handleBroadcast(w http.ResponseWriter, r *http.Request) {
+	var req struct {
+		Content  string `json:"content"`
+		AdminURL string `json:"admin_url"`
+	}
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 8192)).Decode(&req); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": "参数解析失败"})
+		return
+	}
+	req.Content = strings.TrimSpace(req.Content)
+	if req.Content == "" {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": "公告内容不能为空"})
+		return
+	}
+	status, respBody, err := s.callAdmin(req.AdminURL, s.opts.AdminSecret, "/admin/broadcast", map[string]any{
+		"content": req.Content,
+	})
+	if err != nil || status >= 300 || !strings.Contains(respBody, `"code":0`) {
+		msg := fmt.Sprintf("全服公告发送失败: status=%d body=%s err=%v", status, respBody, err)
+		s.addAudit("gm_broadcast", "world", false, msg)
+		writeJSON(w, http.StatusBadGateway, map[string]any{"ok": false, "error": msg})
+		return
+	}
+	s.addAudit("gm_broadcast", "world", true, req.Content)
+	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "message": "全服走马灯公告已发送", "response": respBody})
 }
 
 func (s *Server) probeNode(n Node) NodeWithStatus {

@@ -18,6 +18,7 @@ const FloatText = preload("res://scripts/battle/battle_float.gd")
 var floats: Array[FloatText] = []
 @onready var assets: Node = get_node("/root/AssetManager")
 var response: Dictionary
+var arena_replay: bool = false
 var active: int = 0
 var strike_pending: bool = false
 @onready var audio: Node = get_node("/root/AudioManager")
@@ -46,8 +47,15 @@ func _ready() -> void:
 	var data: Dictionary = session.pending_battle
 	session.pending_battle = {}
 	if not data.is_empty():
-		hud.return_path = session.battle_return
+		hud.view_only = data.get("view_only",false)
+		hud.replay_id = data.get("replay_id","")
+		hud.return_path = "" if hud.view_only else session.battle_return
 		hud.boss_mode = data.has("weekly_damage")
+		if hud.view_only:
+			# ReplayGetResp carries the encounter type in the archive summary.
+			var summary: String = data.get("summary","")
+			arena_replay = summary.begins_with("演武 · ") or summary.ends_with("|CITY_ARENA") or summary.ends_with("|CITY_TOWER") or summary.contains("演武塔")
+			hud.boss_mode = summary.begins_with("跨服讨伐 · ") or summary.ends_with("|CITY_CROSS_BOSS")
 		hud.score = data.get("score",-1)
 	play_response(Demo.load_response() if data.is_empty() else data)
 
@@ -57,7 +65,7 @@ func _art_key(id: int,slot: int) -> String:
 	if slot<0:
 		if hud.boss_mode or id==9001:
 			return "boss_cross_1"
-		if hud.return_path.is_empty() or hud.return_path.contains("/campaign/"):
+		if not arena_replay and (hud.return_path.is_empty() or hud.return_path.contains("/campaign/")):
 			if id in [1003,1010]:
 				return "enemy_captain"
 			return "enemy_archer" if id in [1001,1004,1005,1008] else "enemy_shield"

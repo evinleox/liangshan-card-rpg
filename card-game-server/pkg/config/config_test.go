@@ -29,7 +29,7 @@ func TestSample(t *testing.T) {
 			}
 		}
 	}
-	if len(c.skills) != 40 || len(c.Modules()) != 7 || len(c.heroes) != 10 || !slices.Equal(c.Starters(), []int32{1002}) || len(rarities) != 1 || !rarities["R"] || len(targets) != 4 || len(buffs) != 3 {
+	if len(c.skills) != 40 || len(c.Modules()) != 11 || len(c.heroes) != 10 || !slices.Equal(c.Starters(), []int32{1002}) || len(rarities) != 1 || !rarities["R"] || len(targets) != 4 || len(buffs) != 3 {
 		t.Fatal("incomplete hero or skill coverage")
 	}
 	p, ok := c.Pool(1)
@@ -86,6 +86,10 @@ func TestInvalidTables(t *testing.T) {
 		{"shop", `"price": 500`, `"price": 0`},
 		{"arena", `"opponents": 4`, `"opponents": 2`},
 		{"arena", `"kind": "arena_coin"`, `"kind": "boss_coin"`},
+		{"tower", `"boss_hero_id": 1008`, `"boss_hero_id": 0`},
+		{"tower", `"scale": 2350`, `"scale": 0`},
+		{"bonds", `"start_rage": 15`, `"start_rage": -1`},
+		{"growth", `"enhance_step": 500`, `"enhance_step": 0`},
 		{"cross_boss", `"min_damage": 15000`, `"min_damage": 5000`},
 		{"cross_boss", `"kind": "boss_coin"`, `"kind": "diamond"`},
 		{"cross_boss", `"bonus": 80`, `"bonus": 2147483647`},
@@ -135,7 +139,7 @@ func TestInvalidTables(t *testing.T) {
 	} {
 		t.Run(tc.file+"_"+tc.from, func(t *testing.T) {
 			dir := t.TempDir()
-			for _, name := range []string{"heroes", "skills", "equips", "gacha", "stages", "rarities", "modules", "growth", "sets", "arena", "shop", "monthlycard", "battlepass", "cross_boss"} {
+			for _, name := range []string{"heroes", "skills", "equips", "gacha", "stages", "rarities", "modules", "growth", "sets", "arena", "shop", "monthlycard", "battlepass", "cross_boss", "quests", "tower", "bonds"} {
 				data, err := os.ReadFile(filepath.Join(sample, name+".json"))
 				if err != nil {
 					t.Fatal(err)

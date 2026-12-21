@@ -23,6 +23,7 @@ func NewPlayer(uid int64, c *config.Config) *repo.PlayerState {
 		Heroes: map[int32]*pb.Hero{}, Items: map[int32]int64{}, Equips: map[int64]*pb.Equip{},
 		Formations: map[pb.FormationType]*pb.Formation{}, Pity: map[int32]int32{},
 	}
+	s.WelcomePending = true
 	s.Record("starter", "diamond", s.Diamond, s.Diamond)
 	s.Record("starter", "gold", s.Gold, s.Gold)
 	for i, id := range c.Starters() {
@@ -52,9 +53,9 @@ func stats(a config.Attr) *pb.Attr {
 }
 
 func NewEquip(uid int64, e config.Equip) *pb.Equip {
-	v := &pb.Equip{EquipUid: uid, CfgId: e.ID, Slot: e.Slot, Level: 1, Flat: stats(e.Flat), Pct: stats(e.Pct), SetId: e.SetID, ExclusiveHeroId: e.ExclusiveHeroID}
+	v := &pb.Equip{EquipUid: uid, CfgId: e.ID, Slot: e.Slot, Flat: stats(e.Flat), Pct: stats(e.Pct), SetId: e.SetID, ExclusiveHeroId: e.ExclusiveHeroID}
 	for _, a := range e.Affixes {
-		v.Affixes = append(v.Affixes, &pb.Affix{Flat: stats(a.Flat), Pct: stats(a.Pct)})
+		v.Affixes = append(v.Affixes, Affix(a))
 	}
 	return v
 }
@@ -119,7 +120,7 @@ func RecalcAttr(h *pb.Hero, equips map[int64]*pb.Equip, c *config.Config) {
 		Hp: calc(a.HP, (*pb.Attr).GetHp), Atk: calc(a.ATK, (*pb.Attr).GetAtk),
 		Def: calc(a.DEF, (*pb.Attr).GetDef), Spd: calc(a.SPD, (*pb.Attr).GetSpd),
 	}
-	h.Power = h.Attr.Hp + 10*h.Attr.Atk + 8*h.Attr.Def + 5*h.Attr.Spd
+	h.Power = Power(h.Attr)
 }
 
 func Snapshot(s *repo.PlayerState, c *config.Config, kind pb.FormationType) *pb.FormationSnap {
@@ -140,6 +141,7 @@ func Snapshot(s *repo.PlayerState, c *config.Config, kind pb.FormationType) *pb.
 		}
 		snap.Units = append(snap.Units, u)
 	}
+	ApplyBonds(snap, c)
 	return snap
 }
 
@@ -147,7 +149,7 @@ func Defense(s *repo.PlayerState, c *config.Config) *pb.PvpSnapshot {
 	d := Snapshot(s, c, pb.FormationType_FORMATION_PVP_DEF)
 	entry := &pb.RankEntry{Uid: s.UID, Nickname: s.Nickname, Score: s.Score}
 	for _, u := range d.Units {
-		entry.Power += s.Heroes[u.HeroId].Power
+		entry.Power += Power(u.Attr)
 	}
 	return &pb.PvpSnapshot{Player: entry, Defense: d}
 }
@@ -203,6 +205,10 @@ func Refresh(s *repo.PlayerState, c *config.Config) {
 		}
 		v := NewEquip(uid, spec)
 		v.Level = e.Level
+		ApplyLevel(v, spec, c.Growth())
+		if len(e.Affixes) == len(v.Affixes) {
+			v.Affixes = e.Affixes
+		}
 		v.OwnerHeroId = e.OwnerHeroId
 		s.Equips[uid] = v
 	}
@@ -210,3 +216,19 @@ func Refresh(s *repo.PlayerState, c *config.Config) {
 		RecalcAttr(h, s.Equips, c)
 	}
 }
+
+func Power(a *pb.Attr) int64 { return a.Hp + 10*a.Atk + 8*a.Def + 5*a.Spd }
+
+// ApplyLevel always starts from the template to avoid compounded rounding.
+func ApplyLevel(e *pb.Equip, spec config.Equip, g config.Growth) {
+	e.Flat, e.Pct = stats(spec.Flat), stats(spec.Pct)
+	for _, a := range []*pb.Attr{e.Flat, e.Pct} {
+		factor := 10000 + int64(e.Level)*g.EnhancePct
+		a.Hp = a.Hp * factor / 10000
+		a.Atk = a.Atk * factor / 10000
+		a.Def = a.Def * factor / 10000
+		a.Spd = a.Spd * factor / 10000
+	}
+}
+
+func Affix(a config.Affix) *pb.Affix { return &pb.Affix{Flat: stats(a.Flat), Pct: stats(a.Pct)} }

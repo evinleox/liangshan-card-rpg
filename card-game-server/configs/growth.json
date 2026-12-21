@@ -3,5 +3,9 @@
   "gold": 10000,
   "star_bonus": 800,
   "star_fragments": 20,
-  "star_gold": 5000
+  "star_gold": 5000,
+  "enhance_step": 500,
+  "enhance_pct": 800,
+  "reforge_gold": 1500,
+  "lock_diamond": 50
 }

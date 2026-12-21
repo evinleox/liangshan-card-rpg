@@ -178,3 +178,27 @@ func TestVersionConflictStopsStaleActor(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestDurableRetryDoesNotDoubleCharge(t *testing.T) {
+	ctx := context.Background()
+	m, db := manager(t)
+	m.players = &flaky{db, true}
+	defer m.Shutdown(ctx)
+	a, err := m.GetOrLoad(1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	spend := func(s *repo.PlayerState) (proto.Message, errcode.Code) {
+		s.Gold -= 500
+		s.Record("test.enhance", "gold", -500, s.Gold)
+		return &pb.EquipEnhanceResp{Gold: s.Gold}, errcode.OK
+	}
+	if _, code := a.SendDurable(ctx, spend); code != errcode.ERR_INTERNAL || len(db.Audits()) != 0 {
+		t.Fatal("failed save leaked", code)
+	}
+	msg, code := a.SendDurable(ctx, spend)
+	saved, err := db.Load(ctx, 1)
+	if err != nil || code != 0 || msg.(*pb.EquipEnhanceResp).Gold != 9500 || saved.Gold != 9500 || len(db.Audits()) != 5 {
+		t.Fatal("retry", err, msg, code, db.Audits())
+	}
+}

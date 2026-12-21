@@ -33,7 +33,7 @@ func run(tree: SceneTree,check: Callable) -> void:
 	var town: Lobby.Town = lobby.town
 	town.set_process(false)
 	check.call(town.npcs.size()==6 and town.get_children().filter(func(n: Node) -> bool: return n is Actor).size()==6,"only shop NPCs")
-	check.call(lobby.shortcuts.size()==9 and lobby.shortcuts.campaign.size.x>lobby.shortcuts.hero.size.x,"nine circular shortcuts")
+	check.call(lobby.shortcuts.size()==12 and lobby.shortcuts.campaign.size.x>lobby.shortcuts.hero.size.x,"twelve circular shortcuts")
 	lobby.set_alert("hero",true)
 	check.call(lobby.shortcuts.hero.get_node("Alert").visible,"notification dot")
 	var valid: bool = true

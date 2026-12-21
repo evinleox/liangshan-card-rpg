@@ -73,6 +73,40 @@ enum CmdID {
   CMD_CROSS_BOSS_RANK_RESP = 7006;
   CMD_CROSS_BOSS_CLAIM_WEEKLY_REWARD_REQ = 7007;
   CMD_CROSS_BOSS_CLAIM_WEEKLY_REWARD_RESP = 7008;
+  CMD_QUEST_LIST_REQ = 8001;
+  CMD_QUEST_LIST_RESP = 8002;
+  CMD_QUEST_CLAIM_REQ = 8003;
+  CMD_QUEST_CLAIM_RESP = 8004;
+  CMD_QUEST_CHEST_CLAIM_REQ = 8005;
+  CMD_QUEST_CHEST_CLAIM_RESP = 8006;
+  CMD_MAIL_LIST_REQ = 8101;
+  CMD_MAIL_LIST_RESP = 8102;
+  CMD_MAIL_CLAIM_REQ = 8103;
+  CMD_MAIL_CLAIM_RESP = 8104;
+  CMD_MAIL_DELETE_REQ = 8105;
+  CMD_MAIL_DELETE_RESP = 8106;
+  CMD_MAIL_NOTIFY = 8107;
+  CMD_CHAT_HISTORY_REQ = 9001;
+  CMD_CHAT_HISTORY_RESP = 9002;
+  CMD_CHAT_SEND_REQ = 9003;
+  CMD_CHAT_SEND_RESP = 9004;
+  CMD_CHAT_NOTIFY = 9005;
+  CMD_REPLAY_GET_REQ = 9013;
+  CMD_REPLAY_GET_RESP = 9014;
+  CMD_EQUIP_ENHANCE_REQ = 3017;
+  CMD_EQUIP_ENHANCE_RESP = 3018;
+  CMD_EQUIP_REFORGE_REQ = 3019;
+  CMD_EQUIP_REFORGE_RESP = 3020;
+  CMD_BOND_LIST_REQ = 3021;
+  CMD_BOND_LIST_RESP = 3022;
+  CMD_TOWER_INFO_REQ = 7101;
+  CMD_TOWER_INFO_RESP = 7102;
+  CMD_TOWER_CHALLENGE_REQ = 7103;
+  CMD_TOWER_CHALLENGE_RESP = 7104;
+  CMD_TOWER_SWEEP_REQ = 7105;
+  CMD_TOWER_SWEEP_RESP = 7106;
+  CMD_TOWER_RANK_REQ = 7107;
+  CMD_TOWER_RANK_RESP = 7108;
 }
 enum KickReason { REASON_UNSPECIFIED = 0; REASON_DUPLICATE_LOGIN = 1; REASON_SHUTDOWN = 2; REASON_HEARTBEAT_TIMEOUT = 3; }
 message KickNotify { KickReason reason = 1; }
@@ -191,6 +225,7 @@ message PveChallengeResp {
   BattleReport report = 2;
   repeated Reward rewards = 3;
   int32 max_stage_id = 4;
+  string replay_id = 10;
 }
 
 message PvpListOpponentsReq {
@@ -282,6 +317,7 @@ message ArenaChallengeResp {
   int64 score = 3;
   int32 rank = 4;
   repeated Reward rewards = 5;
+  string replay_id = 10;
 }
 message ArenaRankReq {
   int32 limit = 1;
@@ -383,6 +419,7 @@ message CrossBossChallengeResp {
   repeated Reward rewards = 6;
   int32 remaining = 7;
   int64 week_id = 8;
+  string replay_id = 10;
 }
 
 message CrossBossRankReq { int32 limit = 1; }
@@ -403,3 +440,125 @@ message CrossBossClaimWeeklyRewardResp {
   PlayerTitle title = 5;
   int64 settle_time = 6;
 }
+
+message QuestListReq {}
+message QuestListResp {
+  ErrorCode code = 1;
+  string day_key = 2;
+  int32 activity = 3;
+  repeated QuestProgress quests = 4;
+  repeated int32 claimed_chests = 5;
+}
+message QuestClaimReq {
+  int32 quest_id = 1;
+}
+message QuestClaimResp {
+  ErrorCode code = 1;
+  int32 activity = 2;
+  repeated Reward rewards = 3;
+}
+message QuestChestClaimReq {
+  int32 threshold = 1;
+}
+message QuestChestClaimResp {
+  ErrorCode code = 1;
+  repeated Reward rewards = 2;
+}
+message MailListReq {}
+message MailListResp {
+  ErrorCode code = 1;
+  repeated MailItem mails = 2;
+  int32 unread_count = 3;
+}
+message MailClaimReq {
+  int64 mail_id = 1;
+}
+message MailClaimResp {
+  ErrorCode code = 1;
+  repeated int64 claimed_ids = 2;
+  repeated Reward rewards = 3;
+}
+message MailDeleteReq {
+  int64 mail_id = 1;
+}
+message MailDeleteResp {
+  ErrorCode code = 1;
+  repeated int64 deleted_ids = 2;
+}
+message MailNotify {
+  int32 unread_count = 1;
+  MailItem latest = 2;
+}
+message ChatHistoryReq {
+  int32 limit = 1;
+}
+message ChatHistoryResp {
+  ErrorCode code = 1;
+  repeated ChatMessage messages = 2;
+}
+message ChatSendReq {
+  string content = 1;
+  string replay_id = 2;
+}
+message ChatSendResp {
+  ErrorCode code = 1;
+  ChatMessage message = 2;
+}
+message ChatNotify {
+  ChatMessage message = 1;
+}
+message ReplayGetReq {
+  string replay_id = 1;
+}
+message ReplayGetResp {
+  ErrorCode code = 1;
+  string replay_id = 2;
+  string summary = 3;
+  BattleReport report = 4;
+}
+message QuestProgress {
+  int32 quest_id = 1;
+  int32 progress = 2;
+  int32 target = 3;
+  bool claimed = 4;
+}
+message MailItem {
+  int64 mail_id = 1;
+  string title = 2;
+  string content = 3;
+  string sender = 4;
+  int64 created_at = 5;
+  int64 expire_at = 6;
+  bool read = 7;
+  bool claimed = 8;
+  repeated Reward attachments = 9;
+}
+message ChatMessage {
+  int64 msg_id = 1;
+  string channel = 2;
+  int64 sender_uid = 3;
+  string sender_name = 4;
+  int32 sender_avatar = 5;
+  int32 sender_title_id = 6;
+  string content = 7;
+  string replay_id = 8;
+  string replay_summary = 9;
+  int64 sent_at = 10;
+}
+
+message EquipEnhanceReq { int64 equip_uid = 1; }
+message EquipEnhanceResp { ErrorCode code = 1; Equip equip = 2; Hero hero = 3; int64 gold = 4; }
+message EquipReforgeReq { int64 equip_uid = 1; repeated int32 lock_indices = 2; }
+message EquipReforgeResp { ErrorCode code = 1; Equip equip = 2; Hero hero = 3; int64 gold = 4; int64 diamond = 5; }
+message BondInfo { int32 bond_id = 1; string name = 2; repeated int32 hero_ids = 3; Attr pct = 4; int32 start_rage = 5; bool active = 6; }
+message BondListReq {}
+message BondListResp { ErrorCode code = 1; repeated BondInfo bonds = 2; }
+message TowerFloorPreview { int32 floor = 1; string name = 2; bool is_boss = 3; int32 boss_hero_id = 4; int64 recommend_power = 5; repeated Reward first_rewards = 6; repeated Reward sweep_rewards = 7; }
+message TowerInfoReq {}
+message TowerInfoResp { ErrorCode code = 1; int32 max_floor = 2; int32 total_floors = 3; bool swept_today = 4; TowerFloorPreview next_floor = 5; repeated Reward sweep_preview = 6; int32 my_rank = 7; }
+message TowerChallengeReq { int32 floor = 1; }
+message TowerChallengeResp { ErrorCode code = 1; BattleReport report = 2; repeated Reward rewards = 3; int32 max_floor = 4; string replay_id = 10; }
+message TowerSweepReq {}
+message TowerSweepResp { ErrorCode code = 1; int32 swept_floors = 2; repeated Reward rewards = 3; bool swept_today = 4; }
+message TowerRankReq { int32 limit = 1; }
+message TowerRankResp { ErrorCode code = 1; repeated RankEntry entries = 2; int32 my_rank = 3; }

@@ -92,6 +92,40 @@ const (
 	CmdID_CMD_CROSS_BOSS_RANK_RESP                CmdID = 7006
 	CmdID_CMD_CROSS_BOSS_CLAIM_WEEKLY_REWARD_REQ  CmdID = 7007
 	CmdID_CMD_CROSS_BOSS_CLAIM_WEEKLY_REWARD_RESP CmdID = 7008
+	CmdID_CMD_QUEST_LIST_REQ                      CmdID = 8001
+	CmdID_CMD_QUEST_LIST_RESP                     CmdID = 8002
+	CmdID_CMD_QUEST_CLAIM_REQ                     CmdID = 8003
+	CmdID_CMD_QUEST_CLAIM_RESP                    CmdID = 8004
+	CmdID_CMD_QUEST_CHEST_CLAIM_REQ               CmdID = 8005
+	CmdID_CMD_QUEST_CHEST_CLAIM_RESP              CmdID = 8006
+	CmdID_CMD_MAIL_LIST_REQ                       CmdID = 8101
+	CmdID_CMD_MAIL_LIST_RESP                      CmdID = 8102
+	CmdID_CMD_MAIL_CLAIM_REQ                      CmdID = 8103
+	CmdID_CMD_MAIL_CLAIM_RESP                     CmdID = 8104
+	CmdID_CMD_MAIL_DELETE_REQ                     CmdID = 8105
+	CmdID_CMD_MAIL_DELETE_RESP                    CmdID = 8106
+	CmdID_CMD_MAIL_NOTIFY                         CmdID = 8107
+	CmdID_CMD_CHAT_HISTORY_REQ                    CmdID = 9001
+	CmdID_CMD_CHAT_HISTORY_RESP                   CmdID = 9002
+	CmdID_CMD_CHAT_SEND_REQ                       CmdID = 9003
+	CmdID_CMD_CHAT_SEND_RESP                      CmdID = 9004
+	CmdID_CMD_CHAT_NOTIFY                         CmdID = 9005
+	CmdID_CMD_REPLAY_GET_REQ                      CmdID = 9013
+	CmdID_CMD_REPLAY_GET_RESP                     CmdID = 9014
+	CmdID_CMD_EQUIP_ENHANCE_REQ                   CmdID = 3017
+	CmdID_CMD_EQUIP_ENHANCE_RESP                  CmdID = 3018
+	CmdID_CMD_EQUIP_REFORGE_REQ                   CmdID = 3019
+	CmdID_CMD_EQUIP_REFORGE_RESP                  CmdID = 3020
+	CmdID_CMD_BOND_LIST_REQ                       CmdID = 3021
+	CmdID_CMD_BOND_LIST_RESP                      CmdID = 3022
+	CmdID_CMD_TOWER_INFO_REQ                      CmdID = 7101
+	CmdID_CMD_TOWER_INFO_RESP                     CmdID = 7102
+	CmdID_CMD_TOWER_CHALLENGE_REQ                 CmdID = 7103
+	CmdID_CMD_TOWER_CHALLENGE_RESP                CmdID = 7104
+	CmdID_CMD_TOWER_SWEEP_REQ                     CmdID = 7105
+	CmdID_CMD_TOWER_SWEEP_RESP                    CmdID = 7106
+	CmdID_CMD_TOWER_RANK_REQ                      CmdID = 7107
+	CmdID_CMD_TOWER_RANK_RESP                     CmdID = 7108
 )
 
 // Enum value maps for CmdID.
@@ -165,6 +199,40 @@ var (
 		7006: "CMD_CROSS_BOSS_RANK_RESP",
 		7007: "CMD_CROSS_BOSS_CLAIM_WEEKLY_REWARD_REQ",
 		7008: "CMD_CROSS_BOSS_CLAIM_WEEKLY_REWARD_RESP",
+		8001: "CMD_QUEST_LIST_REQ",
+		8002: "CMD_QUEST_LIST_RESP",
+		8003: "CMD_QUEST_CLAIM_REQ",
+		8004: "CMD_QUEST_CLAIM_RESP",
+		8005: "CMD_QUEST_CHEST_CLAIM_REQ",
+		8006: "CMD_QUEST_CHEST_CLAIM_RESP",
+		8101: "CMD_MAIL_LIST_REQ",
+		8102: "CMD_MAIL_LIST_RESP",
+		8103: "CMD_MAIL_CLAIM_REQ",
+		8104: "CMD_MAIL_CLAIM_RESP",
+		8105: "CMD_MAIL_DELETE_REQ",
+		8106: "CMD_MAIL_DELETE_RESP",
+		8107: "CMD_MAIL_NOTIFY",
+		9001: "CMD_CHAT_HISTORY_REQ",
+		9002: "CMD_CHAT_HISTORY_RESP",
+		9003: "CMD_CHAT_SEND_REQ",
+		9004: "CMD_CHAT_SEND_RESP",
+		9005: "CMD_CHAT_NOTIFY",
+		9013: "CMD_REPLAY_GET_REQ",
+		9014: "CMD_REPLAY_GET_RESP",
+		3017: "CMD_EQUIP_ENHANCE_REQ",
+		3018: "CMD_EQUIP_ENHANCE_RESP",
+		3019: "CMD_EQUIP_REFORGE_REQ",
+		3020: "CMD_EQUIP_REFORGE_RESP",
+		3021: "CMD_BOND_LIST_REQ",
+		3022: "CMD_BOND_LIST_RESP",
+		7101: "CMD_TOWER_INFO_REQ",
+		7102: "CMD_TOWER_INFO_RESP",
+		7103: "CMD_TOWER_CHALLENGE_REQ",
+		7104: "CMD_TOWER_CHALLENGE_RESP",
+		7105: "CMD_TOWER_SWEEP_REQ",
+		7106: "CMD_TOWER_SWEEP_RESP",
+		7107: "CMD_TOWER_RANK_REQ",
+		7108: "CMD_TOWER_RANK_RESP",
 	}
 	CmdID_value = map[string]int32{
 		"CMD_UNSPECIFIED":                         0,
@@ -235,6 +303,40 @@ var (
 		"CMD_CROSS_BOSS_RANK_RESP":                7006,
 		"CMD_CROSS_BOSS_CLAIM_WEEKLY_REWARD_REQ":  7007,
 		"CMD_CROSS_BOSS_CLAIM_WEEKLY_REWARD_RESP": 7008,
+		"CMD_QUEST_LIST_REQ":                      8001,
+		"CMD_QUEST_LIST_RESP":                     8002,
+		"CMD_QUEST_CLAIM_REQ":                     8003,
+		"CMD_QUEST_CLAIM_RESP":                    8004,
+		"CMD_QUEST_CHEST_CLAIM_REQ":               8005,
+		"CMD_QUEST_CHEST_CLAIM_RESP":              8006,
+		"CMD_MAIL_LIST_REQ":                       8101,
+		"CMD_MAIL_LIST_RESP":                      8102,
+		"CMD_MAIL_CLAIM_REQ":                      8103,
+		"CMD_MAIL_CLAIM_RESP":                     8104,
+		"CMD_MAIL_DELETE_REQ":                     8105,
+		"CMD_MAIL_DELETE_RESP":                    8106,
+		"CMD_MAIL_NOTIFY":                         8107,
+		"CMD_CHAT_HISTORY_REQ":                    9001,
+		"CMD_CHAT_HISTORY_RESP":                   9002,
+		"CMD_CHAT_SEND_REQ":                       9003,
+		"CMD_CHAT_SEND_RESP":                      9004,
+		"CMD_CHAT_NOTIFY":                         9005,
+		"CMD_REPLAY_GET_REQ":                      9013,
+		"CMD_REPLAY_GET_RESP":                     9014,
+		"CMD_EQUIP_ENHANCE_REQ":                   3017,
+		"CMD_EQUIP_ENHANCE_RESP":                  3018,
+		"CMD_EQUIP_REFORGE_REQ":                   3019,
+		"CMD_EQUIP_REFORGE_RESP":                  3020,
+		"CMD_BOND_LIST_REQ":                       3021,
+		"CMD_BOND_LIST_RESP":                      3022,
+		"CMD_TOWER_INFO_REQ":                      7101,
+		"CMD_TOWER_INFO_RESP":                     7102,
+		"CMD_TOWER_CHALLENGE_REQ":                 7103,
+		"CMD_TOWER_CHALLENGE_RESP":                7104,
+		"CMD_TOWER_SWEEP_REQ":                     7105,
+		"CMD_TOWER_SWEEP_RESP":                    7106,
+		"CMD_TOWER_RANK_REQ":                      7107,
+		"CMD_TOWER_RANK_RESP":                     7108,
 	}
 )
 
@@ -1491,6 +1593,7 @@ type PveChallengeResp struct {
 	Report        *BattleReport          `protobuf:"bytes,2,opt,name=report,proto3" json:"report,omitempty"`
 	Rewards       []*Reward              `protobuf:"bytes,3,rep,name=rewards,proto3" json:"rewards,omitempty"`
 	MaxStageId    int32                  `protobuf:"varint,4,opt,name=max_stage_id,json=maxStageId,proto3" json:"max_stage_id,omitempty"`
+	ReplayId      string                 `protobuf:"bytes,10,opt,name=replay_id,json=replayId,proto3" json:"replay_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1551,6 +1654,13 @@ func (x *PveChallengeResp) GetMaxStageId() int32 {
 		return x.MaxStageId
 	}
 	return 0
+}
+
+func (x *PveChallengeResp) GetReplayId() string {
+	if x != nil {
+		return x.ReplayId
+	}
+	return ""
 }
 
 type PvpListOpponentsReq struct {
@@ -2568,6 +2678,7 @@ type ArenaChallengeResp struct {
 	Score         int64                  `protobuf:"varint,3,opt,name=score,proto3" json:"score,omitempty"`
 	Rank          int32                  `protobuf:"varint,4,opt,name=rank,proto3" json:"rank,omitempty"`
 	Rewards       []*Reward              `protobuf:"bytes,5,rep,name=rewards,proto3" json:"rewards,omitempty"`
+	ReplayId      string                 `protobuf:"bytes,10,opt,name=replay_id,json=replayId,proto3" json:"replay_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2635,6 +2746,13 @@ func (x *ArenaChallengeResp) GetRewards() []*Reward {
 		return x.Rewards
 	}
 	return nil
+}
+
+func (x *ArenaChallengeResp) GetReplayId() string {
+	if x != nil {
+		return x.ReplayId
+	}
+	return ""
 }
 
 type ArenaRankReq struct {
@@ -3819,6 +3937,7 @@ type CrossBossChallengeResp struct {
 	Rewards       []*Reward              `protobuf:"bytes,6,rep,name=rewards,proto3" json:"rewards,omitempty"`
 	Remaining     int32                  `protobuf:"varint,7,opt,name=remaining,proto3" json:"remaining,omitempty"`
 	WeekId        int64                  `protobuf:"varint,8,opt,name=week_id,json=weekId,proto3" json:"week_id,omitempty"`
+	ReplayId      string                 `protobuf:"bytes,10,opt,name=replay_id,json=replayId,proto3" json:"replay_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3907,6 +4026,13 @@ func (x *CrossBossChallengeResp) GetWeekId() int64 {
 		return x.WeekId
 	}
 	return 0
+}
+
+func (x *CrossBossChallengeResp) GetReplayId() string {
+	if x != nil {
+		return x.ReplayId
+	}
+	return ""
 }
 
 type CrossBossRankReq struct {
@@ -4141,6 +4267,2274 @@ func (x *CrossBossClaimWeeklyRewardResp) GetSettleTime() int64 {
 	return 0
 }
 
+type QuestListReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QuestListReq) Reset() {
+	*x = QuestListReq{}
+	mi := &file_client_proto_msgTypes[70]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QuestListReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QuestListReq) ProtoMessage() {}
+
+func (x *QuestListReq) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[70]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QuestListReq.ProtoReflect.Descriptor instead.
+func (*QuestListReq) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{70}
+}
+
+type QuestListResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          ErrorCode              `protobuf:"varint,1,opt,name=code,proto3,enum=card.ErrorCode" json:"code,omitempty"`
+	DayKey        string                 `protobuf:"bytes,2,opt,name=day_key,json=dayKey,proto3" json:"day_key,omitempty"`
+	Activity      int32                  `protobuf:"varint,3,opt,name=activity,proto3" json:"activity,omitempty"`
+	Quests        []*QuestProgress       `protobuf:"bytes,4,rep,name=quests,proto3" json:"quests,omitempty"`
+	ClaimedChests []int32                `protobuf:"varint,5,rep,packed,name=claimed_chests,json=claimedChests,proto3" json:"claimed_chests,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QuestListResp) Reset() {
+	*x = QuestListResp{}
+	mi := &file_client_proto_msgTypes[71]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QuestListResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QuestListResp) ProtoMessage() {}
+
+func (x *QuestListResp) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[71]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QuestListResp.ProtoReflect.Descriptor instead.
+func (*QuestListResp) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{71}
+}
+
+func (x *QuestListResp) GetCode() ErrorCode {
+	if x != nil {
+		return x.Code
+	}
+	return ErrorCode_OK
+}
+
+func (x *QuestListResp) GetDayKey() string {
+	if x != nil {
+		return x.DayKey
+	}
+	return ""
+}
+
+func (x *QuestListResp) GetActivity() int32 {
+	if x != nil {
+		return x.Activity
+	}
+	return 0
+}
+
+func (x *QuestListResp) GetQuests() []*QuestProgress {
+	if x != nil {
+		return x.Quests
+	}
+	return nil
+}
+
+func (x *QuestListResp) GetClaimedChests() []int32 {
+	if x != nil {
+		return x.ClaimedChests
+	}
+	return nil
+}
+
+type QuestClaimReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	QuestId       int32                  `protobuf:"varint,1,opt,name=quest_id,json=questId,proto3" json:"quest_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QuestClaimReq) Reset() {
+	*x = QuestClaimReq{}
+	mi := &file_client_proto_msgTypes[72]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QuestClaimReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QuestClaimReq) ProtoMessage() {}
+
+func (x *QuestClaimReq) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[72]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QuestClaimReq.ProtoReflect.Descriptor instead.
+func (*QuestClaimReq) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{72}
+}
+
+func (x *QuestClaimReq) GetQuestId() int32 {
+	if x != nil {
+		return x.QuestId
+	}
+	return 0
+}
+
+type QuestClaimResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          ErrorCode              `protobuf:"varint,1,opt,name=code,proto3,enum=card.ErrorCode" json:"code,omitempty"`
+	Activity      int32                  `protobuf:"varint,2,opt,name=activity,proto3" json:"activity,omitempty"`
+	Rewards       []*Reward              `protobuf:"bytes,3,rep,name=rewards,proto3" json:"rewards,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QuestClaimResp) Reset() {
+	*x = QuestClaimResp{}
+	mi := &file_client_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QuestClaimResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QuestClaimResp) ProtoMessage() {}
+
+func (x *QuestClaimResp) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QuestClaimResp.ProtoReflect.Descriptor instead.
+func (*QuestClaimResp) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{73}
+}
+
+func (x *QuestClaimResp) GetCode() ErrorCode {
+	if x != nil {
+		return x.Code
+	}
+	return ErrorCode_OK
+}
+
+func (x *QuestClaimResp) GetActivity() int32 {
+	if x != nil {
+		return x.Activity
+	}
+	return 0
+}
+
+func (x *QuestClaimResp) GetRewards() []*Reward {
+	if x != nil {
+		return x.Rewards
+	}
+	return nil
+}
+
+type QuestChestClaimReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Threshold     int32                  `protobuf:"varint,1,opt,name=threshold,proto3" json:"threshold,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QuestChestClaimReq) Reset() {
+	*x = QuestChestClaimReq{}
+	mi := &file_client_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QuestChestClaimReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QuestChestClaimReq) ProtoMessage() {}
+
+func (x *QuestChestClaimReq) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QuestChestClaimReq.ProtoReflect.Descriptor instead.
+func (*QuestChestClaimReq) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{74}
+}
+
+func (x *QuestChestClaimReq) GetThreshold() int32 {
+	if x != nil {
+		return x.Threshold
+	}
+	return 0
+}
+
+type QuestChestClaimResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          ErrorCode              `protobuf:"varint,1,opt,name=code,proto3,enum=card.ErrorCode" json:"code,omitempty"`
+	Rewards       []*Reward              `protobuf:"bytes,2,rep,name=rewards,proto3" json:"rewards,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QuestChestClaimResp) Reset() {
+	*x = QuestChestClaimResp{}
+	mi := &file_client_proto_msgTypes[75]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QuestChestClaimResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QuestChestClaimResp) ProtoMessage() {}
+
+func (x *QuestChestClaimResp) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[75]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QuestChestClaimResp.ProtoReflect.Descriptor instead.
+func (*QuestChestClaimResp) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{75}
+}
+
+func (x *QuestChestClaimResp) GetCode() ErrorCode {
+	if x != nil {
+		return x.Code
+	}
+	return ErrorCode_OK
+}
+
+func (x *QuestChestClaimResp) GetRewards() []*Reward {
+	if x != nil {
+		return x.Rewards
+	}
+	return nil
+}
+
+type MailListReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MailListReq) Reset() {
+	*x = MailListReq{}
+	mi := &file_client_proto_msgTypes[76]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MailListReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MailListReq) ProtoMessage() {}
+
+func (x *MailListReq) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[76]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MailListReq.ProtoReflect.Descriptor instead.
+func (*MailListReq) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{76}
+}
+
+type MailListResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          ErrorCode              `protobuf:"varint,1,opt,name=code,proto3,enum=card.ErrorCode" json:"code,omitempty"`
+	Mails         []*MailItem            `protobuf:"bytes,2,rep,name=mails,proto3" json:"mails,omitempty"`
+	UnreadCount   int32                  `protobuf:"varint,3,opt,name=unread_count,json=unreadCount,proto3" json:"unread_count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MailListResp) Reset() {
+	*x = MailListResp{}
+	mi := &file_client_proto_msgTypes[77]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MailListResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MailListResp) ProtoMessage() {}
+
+func (x *MailListResp) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[77]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MailListResp.ProtoReflect.Descriptor instead.
+func (*MailListResp) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{77}
+}
+
+func (x *MailListResp) GetCode() ErrorCode {
+	if x != nil {
+		return x.Code
+	}
+	return ErrorCode_OK
+}
+
+func (x *MailListResp) GetMails() []*MailItem {
+	if x != nil {
+		return x.Mails
+	}
+	return nil
+}
+
+func (x *MailListResp) GetUnreadCount() int32 {
+	if x != nil {
+		return x.UnreadCount
+	}
+	return 0
+}
+
+type MailClaimReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MailId        int64                  `protobuf:"varint,1,opt,name=mail_id,json=mailId,proto3" json:"mail_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MailClaimReq) Reset() {
+	*x = MailClaimReq{}
+	mi := &file_client_proto_msgTypes[78]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MailClaimReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MailClaimReq) ProtoMessage() {}
+
+func (x *MailClaimReq) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[78]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MailClaimReq.ProtoReflect.Descriptor instead.
+func (*MailClaimReq) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{78}
+}
+
+func (x *MailClaimReq) GetMailId() int64 {
+	if x != nil {
+		return x.MailId
+	}
+	return 0
+}
+
+type MailClaimResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          ErrorCode              `protobuf:"varint,1,opt,name=code,proto3,enum=card.ErrorCode" json:"code,omitempty"`
+	ClaimedIds    []int64                `protobuf:"varint,2,rep,packed,name=claimed_ids,json=claimedIds,proto3" json:"claimed_ids,omitempty"`
+	Rewards       []*Reward              `protobuf:"bytes,3,rep,name=rewards,proto3" json:"rewards,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MailClaimResp) Reset() {
+	*x = MailClaimResp{}
+	mi := &file_client_proto_msgTypes[79]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MailClaimResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MailClaimResp) ProtoMessage() {}
+
+func (x *MailClaimResp) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[79]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MailClaimResp.ProtoReflect.Descriptor instead.
+func (*MailClaimResp) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{79}
+}
+
+func (x *MailClaimResp) GetCode() ErrorCode {
+	if x != nil {
+		return x.Code
+	}
+	return ErrorCode_OK
+}
+
+func (x *MailClaimResp) GetClaimedIds() []int64 {
+	if x != nil {
+		return x.ClaimedIds
+	}
+	return nil
+}
+
+func (x *MailClaimResp) GetRewards() []*Reward {
+	if x != nil {
+		return x.Rewards
+	}
+	return nil
+}
+
+type MailDeleteReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MailId        int64                  `protobuf:"varint,1,opt,name=mail_id,json=mailId,proto3" json:"mail_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MailDeleteReq) Reset() {
+	*x = MailDeleteReq{}
+	mi := &file_client_proto_msgTypes[80]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MailDeleteReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MailDeleteReq) ProtoMessage() {}
+
+func (x *MailDeleteReq) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[80]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MailDeleteReq.ProtoReflect.Descriptor instead.
+func (*MailDeleteReq) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{80}
+}
+
+func (x *MailDeleteReq) GetMailId() int64 {
+	if x != nil {
+		return x.MailId
+	}
+	return 0
+}
+
+type MailDeleteResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          ErrorCode              `protobuf:"varint,1,opt,name=code,proto3,enum=card.ErrorCode" json:"code,omitempty"`
+	DeletedIds    []int64                `protobuf:"varint,2,rep,packed,name=deleted_ids,json=deletedIds,proto3" json:"deleted_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MailDeleteResp) Reset() {
+	*x = MailDeleteResp{}
+	mi := &file_client_proto_msgTypes[81]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MailDeleteResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MailDeleteResp) ProtoMessage() {}
+
+func (x *MailDeleteResp) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[81]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MailDeleteResp.ProtoReflect.Descriptor instead.
+func (*MailDeleteResp) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{81}
+}
+
+func (x *MailDeleteResp) GetCode() ErrorCode {
+	if x != nil {
+		return x.Code
+	}
+	return ErrorCode_OK
+}
+
+func (x *MailDeleteResp) GetDeletedIds() []int64 {
+	if x != nil {
+		return x.DeletedIds
+	}
+	return nil
+}
+
+type MailNotify struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UnreadCount   int32                  `protobuf:"varint,1,opt,name=unread_count,json=unreadCount,proto3" json:"unread_count,omitempty"`
+	Latest        *MailItem              `protobuf:"bytes,2,opt,name=latest,proto3" json:"latest,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MailNotify) Reset() {
+	*x = MailNotify{}
+	mi := &file_client_proto_msgTypes[82]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MailNotify) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MailNotify) ProtoMessage() {}
+
+func (x *MailNotify) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[82]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MailNotify.ProtoReflect.Descriptor instead.
+func (*MailNotify) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{82}
+}
+
+func (x *MailNotify) GetUnreadCount() int32 {
+	if x != nil {
+		return x.UnreadCount
+	}
+	return 0
+}
+
+func (x *MailNotify) GetLatest() *MailItem {
+	if x != nil {
+		return x.Latest
+	}
+	return nil
+}
+
+type ChatHistoryReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Limit         int32                  `protobuf:"varint,1,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChatHistoryReq) Reset() {
+	*x = ChatHistoryReq{}
+	mi := &file_client_proto_msgTypes[83]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChatHistoryReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChatHistoryReq) ProtoMessage() {}
+
+func (x *ChatHistoryReq) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[83]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChatHistoryReq.ProtoReflect.Descriptor instead.
+func (*ChatHistoryReq) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{83}
+}
+
+func (x *ChatHistoryReq) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type ChatHistoryResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          ErrorCode              `protobuf:"varint,1,opt,name=code,proto3,enum=card.ErrorCode" json:"code,omitempty"`
+	Messages      []*ChatMessage         `protobuf:"bytes,2,rep,name=messages,proto3" json:"messages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChatHistoryResp) Reset() {
+	*x = ChatHistoryResp{}
+	mi := &file_client_proto_msgTypes[84]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChatHistoryResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChatHistoryResp) ProtoMessage() {}
+
+func (x *ChatHistoryResp) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[84]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChatHistoryResp.ProtoReflect.Descriptor instead.
+func (*ChatHistoryResp) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{84}
+}
+
+func (x *ChatHistoryResp) GetCode() ErrorCode {
+	if x != nil {
+		return x.Code
+	}
+	return ErrorCode_OK
+}
+
+func (x *ChatHistoryResp) GetMessages() []*ChatMessage {
+	if x != nil {
+		return x.Messages
+	}
+	return nil
+}
+
+type ChatSendReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Content       string                 `protobuf:"bytes,1,opt,name=content,proto3" json:"content,omitempty"`
+	ReplayId      string                 `protobuf:"bytes,2,opt,name=replay_id,json=replayId,proto3" json:"replay_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChatSendReq) Reset() {
+	*x = ChatSendReq{}
+	mi := &file_client_proto_msgTypes[85]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChatSendReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChatSendReq) ProtoMessage() {}
+
+func (x *ChatSendReq) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[85]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChatSendReq.ProtoReflect.Descriptor instead.
+func (*ChatSendReq) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{85}
+}
+
+func (x *ChatSendReq) GetContent() string {
+	if x != nil {
+		return x.Content
+	}
+	return ""
+}
+
+func (x *ChatSendReq) GetReplayId() string {
+	if x != nil {
+		return x.ReplayId
+	}
+	return ""
+}
+
+type ChatSendResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          ErrorCode              `protobuf:"varint,1,opt,name=code,proto3,enum=card.ErrorCode" json:"code,omitempty"`
+	Message       *ChatMessage           `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChatSendResp) Reset() {
+	*x = ChatSendResp{}
+	mi := &file_client_proto_msgTypes[86]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChatSendResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChatSendResp) ProtoMessage() {}
+
+func (x *ChatSendResp) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[86]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChatSendResp.ProtoReflect.Descriptor instead.
+func (*ChatSendResp) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{86}
+}
+
+func (x *ChatSendResp) GetCode() ErrorCode {
+	if x != nil {
+		return x.Code
+	}
+	return ErrorCode_OK
+}
+
+func (x *ChatSendResp) GetMessage() *ChatMessage {
+	if x != nil {
+		return x.Message
+	}
+	return nil
+}
+
+type ChatNotify struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Message       *ChatMessage           `protobuf:"bytes,1,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChatNotify) Reset() {
+	*x = ChatNotify{}
+	mi := &file_client_proto_msgTypes[87]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChatNotify) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChatNotify) ProtoMessage() {}
+
+func (x *ChatNotify) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[87]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChatNotify.ProtoReflect.Descriptor instead.
+func (*ChatNotify) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{87}
+}
+
+func (x *ChatNotify) GetMessage() *ChatMessage {
+	if x != nil {
+		return x.Message
+	}
+	return nil
+}
+
+type ReplayGetReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ReplayId      string                 `protobuf:"bytes,1,opt,name=replay_id,json=replayId,proto3" json:"replay_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReplayGetReq) Reset() {
+	*x = ReplayGetReq{}
+	mi := &file_client_proto_msgTypes[88]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReplayGetReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReplayGetReq) ProtoMessage() {}
+
+func (x *ReplayGetReq) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[88]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReplayGetReq.ProtoReflect.Descriptor instead.
+func (*ReplayGetReq) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{88}
+}
+
+func (x *ReplayGetReq) GetReplayId() string {
+	if x != nil {
+		return x.ReplayId
+	}
+	return ""
+}
+
+type ReplayGetResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          ErrorCode              `protobuf:"varint,1,opt,name=code,proto3,enum=card.ErrorCode" json:"code,omitempty"`
+	ReplayId      string                 `protobuf:"bytes,2,opt,name=replay_id,json=replayId,proto3" json:"replay_id,omitempty"`
+	Summary       string                 `protobuf:"bytes,3,opt,name=summary,proto3" json:"summary,omitempty"`
+	Report        *BattleReport          `protobuf:"bytes,4,opt,name=report,proto3" json:"report,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReplayGetResp) Reset() {
+	*x = ReplayGetResp{}
+	mi := &file_client_proto_msgTypes[89]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReplayGetResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReplayGetResp) ProtoMessage() {}
+
+func (x *ReplayGetResp) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[89]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReplayGetResp.ProtoReflect.Descriptor instead.
+func (*ReplayGetResp) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{89}
+}
+
+func (x *ReplayGetResp) GetCode() ErrorCode {
+	if x != nil {
+		return x.Code
+	}
+	return ErrorCode_OK
+}
+
+func (x *ReplayGetResp) GetReplayId() string {
+	if x != nil {
+		return x.ReplayId
+	}
+	return ""
+}
+
+func (x *ReplayGetResp) GetSummary() string {
+	if x != nil {
+		return x.Summary
+	}
+	return ""
+}
+
+func (x *ReplayGetResp) GetReport() *BattleReport {
+	if x != nil {
+		return x.Report
+	}
+	return nil
+}
+
+type QuestProgress struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	QuestId       int32                  `protobuf:"varint,1,opt,name=quest_id,json=questId,proto3" json:"quest_id,omitempty"`
+	Progress      int32                  `protobuf:"varint,2,opt,name=progress,proto3" json:"progress,omitempty"`
+	Target        int32                  `protobuf:"varint,3,opt,name=target,proto3" json:"target,omitempty"`
+	Claimed       bool                   `protobuf:"varint,4,opt,name=claimed,proto3" json:"claimed,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QuestProgress) Reset() {
+	*x = QuestProgress{}
+	mi := &file_client_proto_msgTypes[90]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QuestProgress) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QuestProgress) ProtoMessage() {}
+
+func (x *QuestProgress) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[90]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QuestProgress.ProtoReflect.Descriptor instead.
+func (*QuestProgress) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{90}
+}
+
+func (x *QuestProgress) GetQuestId() int32 {
+	if x != nil {
+		return x.QuestId
+	}
+	return 0
+}
+
+func (x *QuestProgress) GetProgress() int32 {
+	if x != nil {
+		return x.Progress
+	}
+	return 0
+}
+
+func (x *QuestProgress) GetTarget() int32 {
+	if x != nil {
+		return x.Target
+	}
+	return 0
+}
+
+func (x *QuestProgress) GetClaimed() bool {
+	if x != nil {
+		return x.Claimed
+	}
+	return false
+}
+
+type MailItem struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MailId        int64                  `protobuf:"varint,1,opt,name=mail_id,json=mailId,proto3" json:"mail_id,omitempty"`
+	Title         string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Content       string                 `protobuf:"bytes,3,opt,name=content,proto3" json:"content,omitempty"`
+	Sender        string                 `protobuf:"bytes,4,opt,name=sender,proto3" json:"sender,omitempty"`
+	CreatedAt     int64                  `protobuf:"varint,5,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	ExpireAt      int64                  `protobuf:"varint,6,opt,name=expire_at,json=expireAt,proto3" json:"expire_at,omitempty"`
+	Read          bool                   `protobuf:"varint,7,opt,name=read,proto3" json:"read,omitempty"`
+	Claimed       bool                   `protobuf:"varint,8,opt,name=claimed,proto3" json:"claimed,omitempty"`
+	Attachments   []*Reward              `protobuf:"bytes,9,rep,name=attachments,proto3" json:"attachments,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MailItem) Reset() {
+	*x = MailItem{}
+	mi := &file_client_proto_msgTypes[91]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MailItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MailItem) ProtoMessage() {}
+
+func (x *MailItem) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[91]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MailItem.ProtoReflect.Descriptor instead.
+func (*MailItem) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{91}
+}
+
+func (x *MailItem) GetMailId() int64 {
+	if x != nil {
+		return x.MailId
+	}
+	return 0
+}
+
+func (x *MailItem) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *MailItem) GetContent() string {
+	if x != nil {
+		return x.Content
+	}
+	return ""
+}
+
+func (x *MailItem) GetSender() string {
+	if x != nil {
+		return x.Sender
+	}
+	return ""
+}
+
+func (x *MailItem) GetCreatedAt() int64 {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return 0
+}
+
+func (x *MailItem) GetExpireAt() int64 {
+	if x != nil {
+		return x.ExpireAt
+	}
+	return 0
+}
+
+func (x *MailItem) GetRead() bool {
+	if x != nil {
+		return x.Read
+	}
+	return false
+}
+
+func (x *MailItem) GetClaimed() bool {
+	if x != nil {
+		return x.Claimed
+	}
+	return false
+}
+
+func (x *MailItem) GetAttachments() []*Reward {
+	if x != nil {
+		return x.Attachments
+	}
+	return nil
+}
+
+type ChatMessage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MsgId         int64                  `protobuf:"varint,1,opt,name=msg_id,json=msgId,proto3" json:"msg_id,omitempty"`
+	Channel       string                 `protobuf:"bytes,2,opt,name=channel,proto3" json:"channel,omitempty"`
+	SenderUid     int64                  `protobuf:"varint,3,opt,name=sender_uid,json=senderUid,proto3" json:"sender_uid,omitempty"`
+	SenderName    string                 `protobuf:"bytes,4,opt,name=sender_name,json=senderName,proto3" json:"sender_name,omitempty"`
+	SenderAvatar  int32                  `protobuf:"varint,5,opt,name=sender_avatar,json=senderAvatar,proto3" json:"sender_avatar,omitempty"`
+	SenderTitleId int32                  `protobuf:"varint,6,opt,name=sender_title_id,json=senderTitleId,proto3" json:"sender_title_id,omitempty"`
+	Content       string                 `protobuf:"bytes,7,opt,name=content,proto3" json:"content,omitempty"`
+	ReplayId      string                 `protobuf:"bytes,8,opt,name=replay_id,json=replayId,proto3" json:"replay_id,omitempty"`
+	ReplaySummary string                 `protobuf:"bytes,9,opt,name=replay_summary,json=replaySummary,proto3" json:"replay_summary,omitempty"`
+	SentAt        int64                  `protobuf:"varint,10,opt,name=sent_at,json=sentAt,proto3" json:"sent_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChatMessage) Reset() {
+	*x = ChatMessage{}
+	mi := &file_client_proto_msgTypes[92]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChatMessage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChatMessage) ProtoMessage() {}
+
+func (x *ChatMessage) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[92]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChatMessage.ProtoReflect.Descriptor instead.
+func (*ChatMessage) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{92}
+}
+
+func (x *ChatMessage) GetMsgId() int64 {
+	if x != nil {
+		return x.MsgId
+	}
+	return 0
+}
+
+func (x *ChatMessage) GetChannel() string {
+	if x != nil {
+		return x.Channel
+	}
+	return ""
+}
+
+func (x *ChatMessage) GetSenderUid() int64 {
+	if x != nil {
+		return x.SenderUid
+	}
+	return 0
+}
+
+func (x *ChatMessage) GetSenderName() string {
+	if x != nil {
+		return x.SenderName
+	}
+	return ""
+}
+
+func (x *ChatMessage) GetSenderAvatar() int32 {
+	if x != nil {
+		return x.SenderAvatar
+	}
+	return 0
+}
+
+func (x *ChatMessage) GetSenderTitleId() int32 {
+	if x != nil {
+		return x.SenderTitleId
+	}
+	return 0
+}
+
+func (x *ChatMessage) GetContent() string {
+	if x != nil {
+		return x.Content
+	}
+	return ""
+}
+
+func (x *ChatMessage) GetReplayId() string {
+	if x != nil {
+		return x.ReplayId
+	}
+	return ""
+}
+
+func (x *ChatMessage) GetReplaySummary() string {
+	if x != nil {
+		return x.ReplaySummary
+	}
+	return ""
+}
+
+func (x *ChatMessage) GetSentAt() int64 {
+	if x != nil {
+		return x.SentAt
+	}
+	return 0
+}
+
+type EquipEnhanceReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EquipUid      int64                  `protobuf:"varint,1,opt,name=equip_uid,json=equipUid,proto3" json:"equip_uid,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EquipEnhanceReq) Reset() {
+	*x = EquipEnhanceReq{}
+	mi := &file_client_proto_msgTypes[93]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EquipEnhanceReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EquipEnhanceReq) ProtoMessage() {}
+
+func (x *EquipEnhanceReq) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[93]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EquipEnhanceReq.ProtoReflect.Descriptor instead.
+func (*EquipEnhanceReq) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{93}
+}
+
+func (x *EquipEnhanceReq) GetEquipUid() int64 {
+	if x != nil {
+		return x.EquipUid
+	}
+	return 0
+}
+
+type EquipEnhanceResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          ErrorCode              `protobuf:"varint,1,opt,name=code,proto3,enum=card.ErrorCode" json:"code,omitempty"`
+	Equip         *Equip                 `protobuf:"bytes,2,opt,name=equip,proto3" json:"equip,omitempty"`
+	Hero          *Hero                  `protobuf:"bytes,3,opt,name=hero,proto3" json:"hero,omitempty"`
+	Gold          int64                  `protobuf:"varint,4,opt,name=gold,proto3" json:"gold,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EquipEnhanceResp) Reset() {
+	*x = EquipEnhanceResp{}
+	mi := &file_client_proto_msgTypes[94]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EquipEnhanceResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EquipEnhanceResp) ProtoMessage() {}
+
+func (x *EquipEnhanceResp) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[94]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EquipEnhanceResp.ProtoReflect.Descriptor instead.
+func (*EquipEnhanceResp) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{94}
+}
+
+func (x *EquipEnhanceResp) GetCode() ErrorCode {
+	if x != nil {
+		return x.Code
+	}
+	return ErrorCode_OK
+}
+
+func (x *EquipEnhanceResp) GetEquip() *Equip {
+	if x != nil {
+		return x.Equip
+	}
+	return nil
+}
+
+func (x *EquipEnhanceResp) GetHero() *Hero {
+	if x != nil {
+		return x.Hero
+	}
+	return nil
+}
+
+func (x *EquipEnhanceResp) GetGold() int64 {
+	if x != nil {
+		return x.Gold
+	}
+	return 0
+}
+
+type EquipReforgeReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EquipUid      int64                  `protobuf:"varint,1,opt,name=equip_uid,json=equipUid,proto3" json:"equip_uid,omitempty"`
+	LockIndices   []int32                `protobuf:"varint,2,rep,packed,name=lock_indices,json=lockIndices,proto3" json:"lock_indices,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EquipReforgeReq) Reset() {
+	*x = EquipReforgeReq{}
+	mi := &file_client_proto_msgTypes[95]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EquipReforgeReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EquipReforgeReq) ProtoMessage() {}
+
+func (x *EquipReforgeReq) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[95]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EquipReforgeReq.ProtoReflect.Descriptor instead.
+func (*EquipReforgeReq) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{95}
+}
+
+func (x *EquipReforgeReq) GetEquipUid() int64 {
+	if x != nil {
+		return x.EquipUid
+	}
+	return 0
+}
+
+func (x *EquipReforgeReq) GetLockIndices() []int32 {
+	if x != nil {
+		return x.LockIndices
+	}
+	return nil
+}
+
+type EquipReforgeResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          ErrorCode              `protobuf:"varint,1,opt,name=code,proto3,enum=card.ErrorCode" json:"code,omitempty"`
+	Equip         *Equip                 `protobuf:"bytes,2,opt,name=equip,proto3" json:"equip,omitempty"`
+	Hero          *Hero                  `protobuf:"bytes,3,opt,name=hero,proto3" json:"hero,omitempty"`
+	Gold          int64                  `protobuf:"varint,4,opt,name=gold,proto3" json:"gold,omitempty"`
+	Diamond       int64                  `protobuf:"varint,5,opt,name=diamond,proto3" json:"diamond,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EquipReforgeResp) Reset() {
+	*x = EquipReforgeResp{}
+	mi := &file_client_proto_msgTypes[96]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EquipReforgeResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EquipReforgeResp) ProtoMessage() {}
+
+func (x *EquipReforgeResp) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[96]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EquipReforgeResp.ProtoReflect.Descriptor instead.
+func (*EquipReforgeResp) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{96}
+}
+
+func (x *EquipReforgeResp) GetCode() ErrorCode {
+	if x != nil {
+		return x.Code
+	}
+	return ErrorCode_OK
+}
+
+func (x *EquipReforgeResp) GetEquip() *Equip {
+	if x != nil {
+		return x.Equip
+	}
+	return nil
+}
+
+func (x *EquipReforgeResp) GetHero() *Hero {
+	if x != nil {
+		return x.Hero
+	}
+	return nil
+}
+
+func (x *EquipReforgeResp) GetGold() int64 {
+	if x != nil {
+		return x.Gold
+	}
+	return 0
+}
+
+func (x *EquipReforgeResp) GetDiamond() int64 {
+	if x != nil {
+		return x.Diamond
+	}
+	return 0
+}
+
+type BondInfo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	BondId        int32                  `protobuf:"varint,1,opt,name=bond_id,json=bondId,proto3" json:"bond_id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	HeroIds       []int32                `protobuf:"varint,3,rep,packed,name=hero_ids,json=heroIds,proto3" json:"hero_ids,omitempty"`
+	Pct           *Attr                  `protobuf:"bytes,4,opt,name=pct,proto3" json:"pct,omitempty"`
+	StartRage     int32                  `protobuf:"varint,5,opt,name=start_rage,json=startRage,proto3" json:"start_rage,omitempty"`
+	Active        bool                   `protobuf:"varint,6,opt,name=active,proto3" json:"active,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BondInfo) Reset() {
+	*x = BondInfo{}
+	mi := &file_client_proto_msgTypes[97]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BondInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BondInfo) ProtoMessage() {}
+
+func (x *BondInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[97]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BondInfo.ProtoReflect.Descriptor instead.
+func (*BondInfo) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{97}
+}
+
+func (x *BondInfo) GetBondId() int32 {
+	if x != nil {
+		return x.BondId
+	}
+	return 0
+}
+
+func (x *BondInfo) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *BondInfo) GetHeroIds() []int32 {
+	if x != nil {
+		return x.HeroIds
+	}
+	return nil
+}
+
+func (x *BondInfo) GetPct() *Attr {
+	if x != nil {
+		return x.Pct
+	}
+	return nil
+}
+
+func (x *BondInfo) GetStartRage() int32 {
+	if x != nil {
+		return x.StartRage
+	}
+	return 0
+}
+
+func (x *BondInfo) GetActive() bool {
+	if x != nil {
+		return x.Active
+	}
+	return false
+}
+
+type BondListReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BondListReq) Reset() {
+	*x = BondListReq{}
+	mi := &file_client_proto_msgTypes[98]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BondListReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BondListReq) ProtoMessage() {}
+
+func (x *BondListReq) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[98]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BondListReq.ProtoReflect.Descriptor instead.
+func (*BondListReq) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{98}
+}
+
+type BondListResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          ErrorCode              `protobuf:"varint,1,opt,name=code,proto3,enum=card.ErrorCode" json:"code,omitempty"`
+	Bonds         []*BondInfo            `protobuf:"bytes,2,rep,name=bonds,proto3" json:"bonds,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BondListResp) Reset() {
+	*x = BondListResp{}
+	mi := &file_client_proto_msgTypes[99]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BondListResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BondListResp) ProtoMessage() {}
+
+func (x *BondListResp) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[99]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BondListResp.ProtoReflect.Descriptor instead.
+func (*BondListResp) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{99}
+}
+
+func (x *BondListResp) GetCode() ErrorCode {
+	if x != nil {
+		return x.Code
+	}
+	return ErrorCode_OK
+}
+
+func (x *BondListResp) GetBonds() []*BondInfo {
+	if x != nil {
+		return x.Bonds
+	}
+	return nil
+}
+
+type TowerFloorPreview struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Floor          int32                  `protobuf:"varint,1,opt,name=floor,proto3" json:"floor,omitempty"`
+	Name           string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	IsBoss         bool                   `protobuf:"varint,3,opt,name=is_boss,json=isBoss,proto3" json:"is_boss,omitempty"`
+	BossHeroId     int32                  `protobuf:"varint,4,opt,name=boss_hero_id,json=bossHeroId,proto3" json:"boss_hero_id,omitempty"`
+	RecommendPower int64                  `protobuf:"varint,5,opt,name=recommend_power,json=recommendPower,proto3" json:"recommend_power,omitempty"`
+	FirstRewards   []*Reward              `protobuf:"bytes,6,rep,name=first_rewards,json=firstRewards,proto3" json:"first_rewards,omitempty"`
+	SweepRewards   []*Reward              `protobuf:"bytes,7,rep,name=sweep_rewards,json=sweepRewards,proto3" json:"sweep_rewards,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *TowerFloorPreview) Reset() {
+	*x = TowerFloorPreview{}
+	mi := &file_client_proto_msgTypes[100]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TowerFloorPreview) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TowerFloorPreview) ProtoMessage() {}
+
+func (x *TowerFloorPreview) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[100]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TowerFloorPreview.ProtoReflect.Descriptor instead.
+func (*TowerFloorPreview) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{100}
+}
+
+func (x *TowerFloorPreview) GetFloor() int32 {
+	if x != nil {
+		return x.Floor
+	}
+	return 0
+}
+
+func (x *TowerFloorPreview) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *TowerFloorPreview) GetIsBoss() bool {
+	if x != nil {
+		return x.IsBoss
+	}
+	return false
+}
+
+func (x *TowerFloorPreview) GetBossHeroId() int32 {
+	if x != nil {
+		return x.BossHeroId
+	}
+	return 0
+}
+
+func (x *TowerFloorPreview) GetRecommendPower() int64 {
+	if x != nil {
+		return x.RecommendPower
+	}
+	return 0
+}
+
+func (x *TowerFloorPreview) GetFirstRewards() []*Reward {
+	if x != nil {
+		return x.FirstRewards
+	}
+	return nil
+}
+
+func (x *TowerFloorPreview) GetSweepRewards() []*Reward {
+	if x != nil {
+		return x.SweepRewards
+	}
+	return nil
+}
+
+type TowerInfoReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TowerInfoReq) Reset() {
+	*x = TowerInfoReq{}
+	mi := &file_client_proto_msgTypes[101]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TowerInfoReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TowerInfoReq) ProtoMessage() {}
+
+func (x *TowerInfoReq) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[101]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TowerInfoReq.ProtoReflect.Descriptor instead.
+func (*TowerInfoReq) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{101}
+}
+
+type TowerInfoResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          ErrorCode              `protobuf:"varint,1,opt,name=code,proto3,enum=card.ErrorCode" json:"code,omitempty"`
+	MaxFloor      int32                  `protobuf:"varint,2,opt,name=max_floor,json=maxFloor,proto3" json:"max_floor,omitempty"`
+	TotalFloors   int32                  `protobuf:"varint,3,opt,name=total_floors,json=totalFloors,proto3" json:"total_floors,omitempty"`
+	SweptToday    bool                   `protobuf:"varint,4,opt,name=swept_today,json=sweptToday,proto3" json:"swept_today,omitempty"`
+	NextFloor     *TowerFloorPreview     `protobuf:"bytes,5,opt,name=next_floor,json=nextFloor,proto3" json:"next_floor,omitempty"`
+	SweepPreview  []*Reward              `protobuf:"bytes,6,rep,name=sweep_preview,json=sweepPreview,proto3" json:"sweep_preview,omitempty"`
+	MyRank        int32                  `protobuf:"varint,7,opt,name=my_rank,json=myRank,proto3" json:"my_rank,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TowerInfoResp) Reset() {
+	*x = TowerInfoResp{}
+	mi := &file_client_proto_msgTypes[102]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TowerInfoResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TowerInfoResp) ProtoMessage() {}
+
+func (x *TowerInfoResp) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[102]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TowerInfoResp.ProtoReflect.Descriptor instead.
+func (*TowerInfoResp) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{102}
+}
+
+func (x *TowerInfoResp) GetCode() ErrorCode {
+	if x != nil {
+		return x.Code
+	}
+	return ErrorCode_OK
+}
+
+func (x *TowerInfoResp) GetMaxFloor() int32 {
+	if x != nil {
+		return x.MaxFloor
+	}
+	return 0
+}
+
+func (x *TowerInfoResp) GetTotalFloors() int32 {
+	if x != nil {
+		return x.TotalFloors
+	}
+	return 0
+}
+
+func (x *TowerInfoResp) GetSweptToday() bool {
+	if x != nil {
+		return x.SweptToday
+	}
+	return false
+}
+
+func (x *TowerInfoResp) GetNextFloor() *TowerFloorPreview {
+	if x != nil {
+		return x.NextFloor
+	}
+	return nil
+}
+
+func (x *TowerInfoResp) GetSweepPreview() []*Reward {
+	if x != nil {
+		return x.SweepPreview
+	}
+	return nil
+}
+
+func (x *TowerInfoResp) GetMyRank() int32 {
+	if x != nil {
+		return x.MyRank
+	}
+	return 0
+}
+
+type TowerChallengeReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Floor         int32                  `protobuf:"varint,1,opt,name=floor,proto3" json:"floor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TowerChallengeReq) Reset() {
+	*x = TowerChallengeReq{}
+	mi := &file_client_proto_msgTypes[103]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TowerChallengeReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TowerChallengeReq) ProtoMessage() {}
+
+func (x *TowerChallengeReq) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[103]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TowerChallengeReq.ProtoReflect.Descriptor instead.
+func (*TowerChallengeReq) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{103}
+}
+
+func (x *TowerChallengeReq) GetFloor() int32 {
+	if x != nil {
+		return x.Floor
+	}
+	return 0
+}
+
+type TowerChallengeResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          ErrorCode              `protobuf:"varint,1,opt,name=code,proto3,enum=card.ErrorCode" json:"code,omitempty"`
+	Report        *BattleReport          `protobuf:"bytes,2,opt,name=report,proto3" json:"report,omitempty"`
+	Rewards       []*Reward              `protobuf:"bytes,3,rep,name=rewards,proto3" json:"rewards,omitempty"`
+	MaxFloor      int32                  `protobuf:"varint,4,opt,name=max_floor,json=maxFloor,proto3" json:"max_floor,omitempty"`
+	ReplayId      string                 `protobuf:"bytes,10,opt,name=replay_id,json=replayId,proto3" json:"replay_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TowerChallengeResp) Reset() {
+	*x = TowerChallengeResp{}
+	mi := &file_client_proto_msgTypes[104]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TowerChallengeResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TowerChallengeResp) ProtoMessage() {}
+
+func (x *TowerChallengeResp) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[104]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TowerChallengeResp.ProtoReflect.Descriptor instead.
+func (*TowerChallengeResp) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{104}
+}
+
+func (x *TowerChallengeResp) GetCode() ErrorCode {
+	if x != nil {
+		return x.Code
+	}
+	return ErrorCode_OK
+}
+
+func (x *TowerChallengeResp) GetReport() *BattleReport {
+	if x != nil {
+		return x.Report
+	}
+	return nil
+}
+
+func (x *TowerChallengeResp) GetRewards() []*Reward {
+	if x != nil {
+		return x.Rewards
+	}
+	return nil
+}
+
+func (x *TowerChallengeResp) GetMaxFloor() int32 {
+	if x != nil {
+		return x.MaxFloor
+	}
+	return 0
+}
+
+func (x *TowerChallengeResp) GetReplayId() string {
+	if x != nil {
+		return x.ReplayId
+	}
+	return ""
+}
+
+type TowerSweepReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TowerSweepReq) Reset() {
+	*x = TowerSweepReq{}
+	mi := &file_client_proto_msgTypes[105]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TowerSweepReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TowerSweepReq) ProtoMessage() {}
+
+func (x *TowerSweepReq) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[105]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TowerSweepReq.ProtoReflect.Descriptor instead.
+func (*TowerSweepReq) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{105}
+}
+
+type TowerSweepResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          ErrorCode              `protobuf:"varint,1,opt,name=code,proto3,enum=card.ErrorCode" json:"code,omitempty"`
+	SweptFloors   int32                  `protobuf:"varint,2,opt,name=swept_floors,json=sweptFloors,proto3" json:"swept_floors,omitempty"`
+	Rewards       []*Reward              `protobuf:"bytes,3,rep,name=rewards,proto3" json:"rewards,omitempty"`
+	SweptToday    bool                   `protobuf:"varint,4,opt,name=swept_today,json=sweptToday,proto3" json:"swept_today,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TowerSweepResp) Reset() {
+	*x = TowerSweepResp{}
+	mi := &file_client_proto_msgTypes[106]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TowerSweepResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TowerSweepResp) ProtoMessage() {}
+
+func (x *TowerSweepResp) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[106]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TowerSweepResp.ProtoReflect.Descriptor instead.
+func (*TowerSweepResp) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{106}
+}
+
+func (x *TowerSweepResp) GetCode() ErrorCode {
+	if x != nil {
+		return x.Code
+	}
+	return ErrorCode_OK
+}
+
+func (x *TowerSweepResp) GetSweptFloors() int32 {
+	if x != nil {
+		return x.SweptFloors
+	}
+	return 0
+}
+
+func (x *TowerSweepResp) GetRewards() []*Reward {
+	if x != nil {
+		return x.Rewards
+	}
+	return nil
+}
+
+func (x *TowerSweepResp) GetSweptToday() bool {
+	if x != nil {
+		return x.SweptToday
+	}
+	return false
+}
+
+type TowerRankReq struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Limit         int32                  `protobuf:"varint,1,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TowerRankReq) Reset() {
+	*x = TowerRankReq{}
+	mi := &file_client_proto_msgTypes[107]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TowerRankReq) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TowerRankReq) ProtoMessage() {}
+
+func (x *TowerRankReq) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[107]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TowerRankReq.ProtoReflect.Descriptor instead.
+func (*TowerRankReq) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{107}
+}
+
+func (x *TowerRankReq) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type TowerRankResp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          ErrorCode              `protobuf:"varint,1,opt,name=code,proto3,enum=card.ErrorCode" json:"code,omitempty"`
+	Entries       []*RankEntry           `protobuf:"bytes,2,rep,name=entries,proto3" json:"entries,omitempty"`
+	MyRank        int32                  `protobuf:"varint,3,opt,name=my_rank,json=myRank,proto3" json:"my_rank,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TowerRankResp) Reset() {
+	*x = TowerRankResp{}
+	mi := &file_client_proto_msgTypes[108]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TowerRankResp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TowerRankResp) ProtoMessage() {}
+
+func (x *TowerRankResp) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[108]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TowerRankResp.ProtoReflect.Descriptor instead.
+func (*TowerRankResp) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{108}
+}
+
+func (x *TowerRankResp) GetCode() ErrorCode {
+	if x != nil {
+		return x.Code
+	}
+	return ErrorCode_OK
+}
+
+func (x *TowerRankResp) GetEntries() []*RankEntry {
+	if x != nil {
+		return x.Entries
+	}
+	return nil
+}
+
+func (x *TowerRankResp) GetMyRank() int32 {
+	if x != nil {
+		return x.MyRank
+	}
+	return 0
+}
+
 var File_client_proto protoreflect.FileDescriptor
 
 const file_client_proto_rawDesc = "" +
@@ -4230,13 +6624,15 @@ const file_client_proto_rawDesc = "" +
 	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12-\n" +
 	"\tformation\x18\x02 \x01(\v2\x0f.card.FormationR\tformation\",\n" +
 	"\x0fPveChallengeReq\x12\x19\n" +
-	"\bstage_id\x18\x01 \x01(\x05R\astageId\"\xad\x01\n" +
+	"\bstage_id\x18\x01 \x01(\x05R\astageId\"\xca\x01\n" +
 	"\x10PveChallengeResp\x12#\n" +
 	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12*\n" +
 	"\x06report\x18\x02 \x01(\v2\x12.card.BattleReportR\x06report\x12&\n" +
 	"\arewards\x18\x03 \x03(\v2\f.card.RewardR\arewards\x12 \n" +
 	"\fmax_stage_id\x18\x04 \x01(\x05R\n" +
-	"maxStageId\"\x15\n" +
+	"maxStageId\x12\x1b\n" +
+	"\treplay_id\x18\n" +
+	" \x01(\tR\breplayId\"\x15\n" +
 	"\x13PvpListOpponentsReq\"j\n" +
 	"\x14PvpListOpponentsResp\x12#\n" +
 	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12-\n" +
@@ -4309,13 +6705,15 @@ const file_client_proto_rawDesc = "" +
 	"\topponents\x18\x02 \x03(\v2\x0f.card.RankEntryR\topponents\"2\n" +
 	"\x11ArenaChallengeReq\x12\x1d\n" +
 	"\n" +
-	"target_uid\x18\x01 \x01(\x03R\ttargetUid\"\xb7\x01\n" +
+	"target_uid\x18\x01 \x01(\x03R\ttargetUid\"\xd4\x01\n" +
 	"\x12ArenaChallengeResp\x12#\n" +
 	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12*\n" +
 	"\x06report\x18\x02 \x01(\v2\x12.card.BattleReportR\x06report\x12\x14\n" +
 	"\x05score\x18\x03 \x01(\x03R\x05score\x12\x12\n" +
 	"\x04rank\x18\x04 \x01(\x05R\x04rank\x12&\n" +
-	"\arewards\x18\x05 \x03(\v2\f.card.RewardR\arewards\"$\n" +
+	"\arewards\x18\x05 \x03(\v2\f.card.RewardR\arewards\x12\x1b\n" +
+	"\treplay_id\x18\n" +
+	" \x01(\tR\breplayId\"$\n" +
 	"\fArenaRankReq\x12\x14\n" +
 	"\x05limit\x18\x01 \x01(\x05R\x05limit\"_\n" +
 	"\rArenaRankResp\x12#\n" +
@@ -4382,7 +6780,7 @@ const file_client_proto_rawDesc = "" +
 	"\rweekly_damage\x18\a \x01(\x03R\fweeklyDamage\x12\x12\n" +
 	"\x04rank\x18\b \x01(\x05R\x04rank\x12*\n" +
 	"\x11claimable_week_id\x18\t \x01(\x03R\x0fclaimableWeekId\"\x17\n" +
-	"\x15CrossBossChallengeReq\"\x99\x02\n" +
+	"\x15CrossBossChallengeReq\"\xb6\x02\n" +
 	"\x16CrossBossChallengeResp\x12#\n" +
 	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12*\n" +
 	"\x06report\x18\x02 \x01(\v2\x12.card.BattleReportR\x06report\x12\x16\n" +
@@ -4391,7 +6789,9 @@ const file_client_proto_rawDesc = "" +
 	"\x04rank\x18\x05 \x01(\x05R\x04rank\x12&\n" +
 	"\arewards\x18\x06 \x03(\v2\f.card.RewardR\arewards\x12\x1c\n" +
 	"\tremaining\x18\a \x01(\x05R\tremaining\x12\x17\n" +
-	"\aweek_id\x18\b \x01(\x03R\x06weekId\"(\n" +
+	"\aweek_id\x18\b \x01(\x03R\x06weekId\x12\x1b\n" +
+	"\treplay_id\x18\n" +
+	" \x01(\tR\breplayId\"(\n" +
 	"\x10CrossBossRankReq\x12\x14\n" +
 	"\x05limit\x18\x01 \x01(\x05R\x05limit\"\x80\x01\n" +
 	"\x11CrossBossRankResp\x12#\n" +
@@ -4407,7 +6807,171 @@ const file_client_proto_rawDesc = "" +
 	"\arewards\x18\x04 \x03(\v2\f.card.RewardR\arewards\x12'\n" +
 	"\x05title\x18\x05 \x01(\v2\x11.card.PlayerTitleR\x05title\x12\x1f\n" +
 	"\vsettle_time\x18\x06 \x01(\x03R\n" +
-	"settleTime*\xe5\x0f\n" +
+	"settleTime\"\x0e\n" +
+	"\fQuestListReq\"\xbd\x01\n" +
+	"\rQuestListResp\x12#\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12\x17\n" +
+	"\aday_key\x18\x02 \x01(\tR\x06dayKey\x12\x1a\n" +
+	"\bactivity\x18\x03 \x01(\x05R\bactivity\x12+\n" +
+	"\x06quests\x18\x04 \x03(\v2\x13.card.QuestProgressR\x06quests\x12%\n" +
+	"\x0eclaimed_chests\x18\x05 \x03(\x05R\rclaimedChests\"*\n" +
+	"\rQuestClaimReq\x12\x19\n" +
+	"\bquest_id\x18\x01 \x01(\x05R\aquestId\"y\n" +
+	"\x0eQuestClaimResp\x12#\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12\x1a\n" +
+	"\bactivity\x18\x02 \x01(\x05R\bactivity\x12&\n" +
+	"\arewards\x18\x03 \x03(\v2\f.card.RewardR\arewards\"2\n" +
+	"\x12QuestChestClaimReq\x12\x1c\n" +
+	"\tthreshold\x18\x01 \x01(\x05R\tthreshold\"b\n" +
+	"\x13QuestChestClaimResp\x12#\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12&\n" +
+	"\arewards\x18\x02 \x03(\v2\f.card.RewardR\arewards\"\r\n" +
+	"\vMailListReq\"|\n" +
+	"\fMailListResp\x12#\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12$\n" +
+	"\x05mails\x18\x02 \x03(\v2\x0e.card.MailItemR\x05mails\x12!\n" +
+	"\funread_count\x18\x03 \x01(\x05R\vunreadCount\"'\n" +
+	"\fMailClaimReq\x12\x17\n" +
+	"\amail_id\x18\x01 \x01(\x03R\x06mailId\"}\n" +
+	"\rMailClaimResp\x12#\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12\x1f\n" +
+	"\vclaimed_ids\x18\x02 \x03(\x03R\n" +
+	"claimedIds\x12&\n" +
+	"\arewards\x18\x03 \x03(\v2\f.card.RewardR\arewards\"(\n" +
+	"\rMailDeleteReq\x12\x17\n" +
+	"\amail_id\x18\x01 \x01(\x03R\x06mailId\"V\n" +
+	"\x0eMailDeleteResp\x12#\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12\x1f\n" +
+	"\vdeleted_ids\x18\x02 \x03(\x03R\n" +
+	"deletedIds\"W\n" +
+	"\n" +
+	"MailNotify\x12!\n" +
+	"\funread_count\x18\x01 \x01(\x05R\vunreadCount\x12&\n" +
+	"\x06latest\x18\x02 \x01(\v2\x0e.card.MailItemR\x06latest\"&\n" +
+	"\x0eChatHistoryReq\x12\x14\n" +
+	"\x05limit\x18\x01 \x01(\x05R\x05limit\"e\n" +
+	"\x0fChatHistoryResp\x12#\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12-\n" +
+	"\bmessages\x18\x02 \x03(\v2\x11.card.ChatMessageR\bmessages\"D\n" +
+	"\vChatSendReq\x12\x18\n" +
+	"\acontent\x18\x01 \x01(\tR\acontent\x12\x1b\n" +
+	"\treplay_id\x18\x02 \x01(\tR\breplayId\"`\n" +
+	"\fChatSendResp\x12#\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12+\n" +
+	"\amessage\x18\x02 \x01(\v2\x11.card.ChatMessageR\amessage\"9\n" +
+	"\n" +
+	"ChatNotify\x12+\n" +
+	"\amessage\x18\x01 \x01(\v2\x11.card.ChatMessageR\amessage\"+\n" +
+	"\fReplayGetReq\x12\x1b\n" +
+	"\treplay_id\x18\x01 \x01(\tR\breplayId\"\x97\x01\n" +
+	"\rReplayGetResp\x12#\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12\x1b\n" +
+	"\treplay_id\x18\x02 \x01(\tR\breplayId\x12\x18\n" +
+	"\asummary\x18\x03 \x01(\tR\asummary\x12*\n" +
+	"\x06report\x18\x04 \x01(\v2\x12.card.BattleReportR\x06report\"x\n" +
+	"\rQuestProgress\x12\x19\n" +
+	"\bquest_id\x18\x01 \x01(\x05R\aquestId\x12\x1a\n" +
+	"\bprogress\x18\x02 \x01(\x05R\bprogress\x12\x16\n" +
+	"\x06target\x18\x03 \x01(\x05R\x06target\x12\x18\n" +
+	"\aclaimed\x18\x04 \x01(\bR\aclaimed\"\x85\x02\n" +
+	"\bMailItem\x12\x17\n" +
+	"\amail_id\x18\x01 \x01(\x03R\x06mailId\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12\x18\n" +
+	"\acontent\x18\x03 \x01(\tR\acontent\x12\x16\n" +
+	"\x06sender\x18\x04 \x01(\tR\x06sender\x12\x1d\n" +
+	"\n" +
+	"created_at\x18\x05 \x01(\x03R\tcreatedAt\x12\x1b\n" +
+	"\texpire_at\x18\x06 \x01(\x03R\bexpireAt\x12\x12\n" +
+	"\x04read\x18\a \x01(\bR\x04read\x12\x18\n" +
+	"\aclaimed\x18\b \x01(\bR\aclaimed\x12.\n" +
+	"\vattachments\x18\t \x03(\v2\f.card.RewardR\vattachments\"\xc2\x02\n" +
+	"\vChatMessage\x12\x15\n" +
+	"\x06msg_id\x18\x01 \x01(\x03R\x05msgId\x12\x18\n" +
+	"\achannel\x18\x02 \x01(\tR\achannel\x12\x1d\n" +
+	"\n" +
+	"sender_uid\x18\x03 \x01(\x03R\tsenderUid\x12\x1f\n" +
+	"\vsender_name\x18\x04 \x01(\tR\n" +
+	"senderName\x12#\n" +
+	"\rsender_avatar\x18\x05 \x01(\x05R\fsenderAvatar\x12&\n" +
+	"\x0fsender_title_id\x18\x06 \x01(\x05R\rsenderTitleId\x12\x18\n" +
+	"\acontent\x18\a \x01(\tR\acontent\x12\x1b\n" +
+	"\treplay_id\x18\b \x01(\tR\breplayId\x12%\n" +
+	"\x0ereplay_summary\x18\t \x01(\tR\rreplaySummary\x12\x17\n" +
+	"\asent_at\x18\n" +
+	" \x01(\x03R\x06sentAt\".\n" +
+	"\x0fEquipEnhanceReq\x12\x1b\n" +
+	"\tequip_uid\x18\x01 \x01(\x03R\bequipUid\"\x8e\x01\n" +
+	"\x10EquipEnhanceResp\x12#\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12!\n" +
+	"\x05equip\x18\x02 \x01(\v2\v.card.EquipR\x05equip\x12\x1e\n" +
+	"\x04hero\x18\x03 \x01(\v2\n" +
+	".card.HeroR\x04hero\x12\x12\n" +
+	"\x04gold\x18\x04 \x01(\x03R\x04gold\"Q\n" +
+	"\x0fEquipReforgeReq\x12\x1b\n" +
+	"\tequip_uid\x18\x01 \x01(\x03R\bequipUid\x12!\n" +
+	"\flock_indices\x18\x02 \x03(\x05R\vlockIndices\"\xa8\x01\n" +
+	"\x10EquipReforgeResp\x12#\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12!\n" +
+	"\x05equip\x18\x02 \x01(\v2\v.card.EquipR\x05equip\x12\x1e\n" +
+	"\x04hero\x18\x03 \x01(\v2\n" +
+	".card.HeroR\x04hero\x12\x12\n" +
+	"\x04gold\x18\x04 \x01(\x03R\x04gold\x12\x18\n" +
+	"\adiamond\x18\x05 \x01(\x03R\adiamond\"\xa7\x01\n" +
+	"\bBondInfo\x12\x17\n" +
+	"\abond_id\x18\x01 \x01(\x05R\x06bondId\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x19\n" +
+	"\bhero_ids\x18\x03 \x03(\x05R\aheroIds\x12\x1c\n" +
+	"\x03pct\x18\x04 \x01(\v2\n" +
+	".card.AttrR\x03pct\x12\x1d\n" +
+	"\n" +
+	"start_rage\x18\x05 \x01(\x05R\tstartRage\x12\x16\n" +
+	"\x06active\x18\x06 \x01(\bR\x06active\"\r\n" +
+	"\vBondListReq\"Y\n" +
+	"\fBondListResp\x12#\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12$\n" +
+	"\x05bonds\x18\x02 \x03(\v2\x0e.card.BondInfoR\x05bonds\"\x87\x02\n" +
+	"\x11TowerFloorPreview\x12\x14\n" +
+	"\x05floor\x18\x01 \x01(\x05R\x05floor\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x17\n" +
+	"\ais_boss\x18\x03 \x01(\bR\x06isBoss\x12 \n" +
+	"\fboss_hero_id\x18\x04 \x01(\x05R\n" +
+	"bossHeroId\x12'\n" +
+	"\x0frecommend_power\x18\x05 \x01(\x03R\x0erecommendPower\x121\n" +
+	"\rfirst_rewards\x18\x06 \x03(\v2\f.card.RewardR\ffirstRewards\x121\n" +
+	"\rsweep_rewards\x18\a \x03(\v2\f.card.RewardR\fsweepRewards\"\x0e\n" +
+	"\fTowerInfoReq\"\x99\x02\n" +
+	"\rTowerInfoResp\x12#\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12\x1b\n" +
+	"\tmax_floor\x18\x02 \x01(\x05R\bmaxFloor\x12!\n" +
+	"\ftotal_floors\x18\x03 \x01(\x05R\vtotalFloors\x12\x1f\n" +
+	"\vswept_today\x18\x04 \x01(\bR\n" +
+	"sweptToday\x126\n" +
+	"\n" +
+	"next_floor\x18\x05 \x01(\v2\x17.card.TowerFloorPreviewR\tnextFloor\x121\n" +
+	"\rsweep_preview\x18\x06 \x03(\v2\f.card.RewardR\fsweepPreview\x12\x17\n" +
+	"\amy_rank\x18\a \x01(\x05R\x06myRank\")\n" +
+	"\x11TowerChallengeReq\x12\x14\n" +
+	"\x05floor\x18\x01 \x01(\x05R\x05floor\"\xc7\x01\n" +
+	"\x12TowerChallengeResp\x12#\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12*\n" +
+	"\x06report\x18\x02 \x01(\v2\x12.card.BattleReportR\x06report\x12&\n" +
+	"\arewards\x18\x03 \x03(\v2\f.card.RewardR\arewards\x12\x1b\n" +
+	"\tmax_floor\x18\x04 \x01(\x05R\bmaxFloor\x12\x1b\n" +
+	"\treplay_id\x18\n" +
+	" \x01(\tR\breplayId\"\x0f\n" +
+	"\rTowerSweepReq\"\xa1\x01\n" +
+	"\x0eTowerSweepResp\x12#\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12!\n" +
+	"\fswept_floors\x18\x02 \x01(\x05R\vsweptFloors\x12&\n" +
+	"\arewards\x18\x03 \x03(\v2\f.card.RewardR\arewards\x12\x1f\n" +
+	"\vswept_today\x18\x04 \x01(\bR\n" +
+	"sweptToday\"$\n" +
+	"\fTowerRankReq\x12\x14\n" +
+	"\x05limit\x18\x01 \x01(\x05R\x05limit\"x\n" +
+	"\rTowerRankResp\x12#\n" +
+	"\x04code\x18\x01 \x01(\x0e2\x0f.card.ErrorCodeR\x04code\x12)\n" +
+	"\aentries\x18\x02 \x03(\v2\x0f.card.RankEntryR\aentries\x12\x17\n" +
+	"\amy_rank\x18\x03 \x01(\x05R\x06myRank*\xe9\x16\n" +
 	"\x05CmdID\x12\x13\n" +
 	"\x0fCMD_UNSPECIFIED\x10\x00\x12\x11\n" +
 	"\fCMD_AUTH_REQ\x10\xe9\a\x12\x12\n" +
@@ -4476,7 +7040,41 @@ const file_client_proto_rawDesc = "" +
 	"\x17CMD_CROSS_BOSS_RANK_REQ\x10\xdd6\x12\x1d\n" +
 	"\x18CMD_CROSS_BOSS_RANK_RESP\x10\xde6\x12+\n" +
 	"&CMD_CROSS_BOSS_CLAIM_WEEKLY_REWARD_REQ\x10\xdf6\x12,\n" +
-	"'CMD_CROSS_BOSS_CLAIM_WEEKLY_REWARD_RESP\x10\xe06*s\n" +
+	"'CMD_CROSS_BOSS_CLAIM_WEEKLY_REWARD_RESP\x10\xe06\x12\x17\n" +
+	"\x12CMD_QUEST_LIST_REQ\x10\xc1>\x12\x18\n" +
+	"\x13CMD_QUEST_LIST_RESP\x10\xc2>\x12\x18\n" +
+	"\x13CMD_QUEST_CLAIM_REQ\x10\xc3>\x12\x19\n" +
+	"\x14CMD_QUEST_CLAIM_RESP\x10\xc4>\x12\x1e\n" +
+	"\x19CMD_QUEST_CHEST_CLAIM_REQ\x10\xc5>\x12\x1f\n" +
+	"\x1aCMD_QUEST_CHEST_CLAIM_RESP\x10\xc6>\x12\x16\n" +
+	"\x11CMD_MAIL_LIST_REQ\x10\xa5?\x12\x17\n" +
+	"\x12CMD_MAIL_LIST_RESP\x10\xa6?\x12\x17\n" +
+	"\x12CMD_MAIL_CLAIM_REQ\x10\xa7?\x12\x18\n" +
+	"\x13CMD_MAIL_CLAIM_RESP\x10\xa8?\x12\x18\n" +
+	"\x13CMD_MAIL_DELETE_REQ\x10\xa9?\x12\x19\n" +
+	"\x14CMD_MAIL_DELETE_RESP\x10\xaa?\x12\x14\n" +
+	"\x0fCMD_MAIL_NOTIFY\x10\xab?\x12\x19\n" +
+	"\x14CMD_CHAT_HISTORY_REQ\x10\xa9F\x12\x1a\n" +
+	"\x15CMD_CHAT_HISTORY_RESP\x10\xaaF\x12\x16\n" +
+	"\x11CMD_CHAT_SEND_REQ\x10\xabF\x12\x17\n" +
+	"\x12CMD_CHAT_SEND_RESP\x10\xacF\x12\x14\n" +
+	"\x0fCMD_CHAT_NOTIFY\x10\xadF\x12\x17\n" +
+	"\x12CMD_REPLAY_GET_REQ\x10\xb5F\x12\x18\n" +
+	"\x13CMD_REPLAY_GET_RESP\x10\xb6F\x12\x1a\n" +
+	"\x15CMD_EQUIP_ENHANCE_REQ\x10\xc9\x17\x12\x1b\n" +
+	"\x16CMD_EQUIP_ENHANCE_RESP\x10\xca\x17\x12\x1a\n" +
+	"\x15CMD_EQUIP_REFORGE_REQ\x10\xcb\x17\x12\x1b\n" +
+	"\x16CMD_EQUIP_REFORGE_RESP\x10\xcc\x17\x12\x16\n" +
+	"\x11CMD_BOND_LIST_REQ\x10\xcd\x17\x12\x17\n" +
+	"\x12CMD_BOND_LIST_RESP\x10\xce\x17\x12\x17\n" +
+	"\x12CMD_TOWER_INFO_REQ\x10\xbd7\x12\x18\n" +
+	"\x13CMD_TOWER_INFO_RESP\x10\xbe7\x12\x1c\n" +
+	"\x17CMD_TOWER_CHALLENGE_REQ\x10\xbf7\x12\x1d\n" +
+	"\x18CMD_TOWER_CHALLENGE_RESP\x10\xc07\x12\x18\n" +
+	"\x13CMD_TOWER_SWEEP_REQ\x10\xc17\x12\x19\n" +
+	"\x14CMD_TOWER_SWEEP_RESP\x10\xc27\x12\x17\n" +
+	"\x12CMD_TOWER_RANK_REQ\x10\xc37\x12\x18\n" +
+	"\x13CMD_TOWER_RANK_RESP\x10\xc47*s\n" +
 	"\n" +
 	"KickReason\x12\x16\n" +
 	"\x12REASON_UNSPECIFIED\x10\x00\x12\x1a\n" +
@@ -4497,7 +7095,7 @@ func file_client_proto_rawDescGZIP() []byte {
 }
 
 var file_client_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_client_proto_msgTypes = make([]protoimpl.MessageInfo, 70)
+var file_client_proto_msgTypes = make([]protoimpl.MessageInfo, 109)
 var file_client_proto_goTypes = []any{
 	(CmdID)(0),                             // 0: card.CmdID
 	(KickReason)(0),                        // 1: card.KickReason
@@ -4571,101 +7169,182 @@ var file_client_proto_goTypes = []any{
 	(*CrossBossRankResp)(nil),              // 69: card.CrossBossRankResp
 	(*CrossBossClaimWeeklyRewardReq)(nil),  // 70: card.CrossBossClaimWeeklyRewardReq
 	(*CrossBossClaimWeeklyRewardResp)(nil), // 71: card.CrossBossClaimWeeklyRewardResp
-	(ErrorCode)(0),                         // 72: card.ErrorCode
-	(*Formation)(nil),                      // 73: card.Formation
-	(*PlayerTitle)(nil),                    // 74: card.PlayerTitle
-	(*Item)(nil),                           // 75: card.Item
-	(*Hero)(nil),                           // 76: card.Hero
-	(*Equip)(nil),                          // 77: card.Equip
-	(*BattleReport)(nil),                   // 78: card.BattleReport
-	(*Reward)(nil),                         // 79: card.Reward
-	(*RankEntry)(nil),                      // 80: card.RankEntry
-	(*BossRankEntry)(nil),                  // 81: card.BossRankEntry
+	(*QuestListReq)(nil),                   // 72: card.QuestListReq
+	(*QuestListResp)(nil),                  // 73: card.QuestListResp
+	(*QuestClaimReq)(nil),                  // 74: card.QuestClaimReq
+	(*QuestClaimResp)(nil),                 // 75: card.QuestClaimResp
+	(*QuestChestClaimReq)(nil),             // 76: card.QuestChestClaimReq
+	(*QuestChestClaimResp)(nil),            // 77: card.QuestChestClaimResp
+	(*MailListReq)(nil),                    // 78: card.MailListReq
+	(*MailListResp)(nil),                   // 79: card.MailListResp
+	(*MailClaimReq)(nil),                   // 80: card.MailClaimReq
+	(*MailClaimResp)(nil),                  // 81: card.MailClaimResp
+	(*MailDeleteReq)(nil),                  // 82: card.MailDeleteReq
+	(*MailDeleteResp)(nil),                 // 83: card.MailDeleteResp
+	(*MailNotify)(nil),                     // 84: card.MailNotify
+	(*ChatHistoryReq)(nil),                 // 85: card.ChatHistoryReq
+	(*ChatHistoryResp)(nil),                // 86: card.ChatHistoryResp
+	(*ChatSendReq)(nil),                    // 87: card.ChatSendReq
+	(*ChatSendResp)(nil),                   // 88: card.ChatSendResp
+	(*ChatNotify)(nil),                     // 89: card.ChatNotify
+	(*ReplayGetReq)(nil),                   // 90: card.ReplayGetReq
+	(*ReplayGetResp)(nil),                  // 91: card.ReplayGetResp
+	(*QuestProgress)(nil),                  // 92: card.QuestProgress
+	(*MailItem)(nil),                       // 93: card.MailItem
+	(*ChatMessage)(nil),                    // 94: card.ChatMessage
+	(*EquipEnhanceReq)(nil),                // 95: card.EquipEnhanceReq
+	(*EquipEnhanceResp)(nil),               // 96: card.EquipEnhanceResp
+	(*EquipReforgeReq)(nil),                // 97: card.EquipReforgeReq
+	(*EquipReforgeResp)(nil),               // 98: card.EquipReforgeResp
+	(*BondInfo)(nil),                       // 99: card.BondInfo
+	(*BondListReq)(nil),                    // 100: card.BondListReq
+	(*BondListResp)(nil),                   // 101: card.BondListResp
+	(*TowerFloorPreview)(nil),              // 102: card.TowerFloorPreview
+	(*TowerInfoReq)(nil),                   // 103: card.TowerInfoReq
+	(*TowerInfoResp)(nil),                  // 104: card.TowerInfoResp
+	(*TowerChallengeReq)(nil),              // 105: card.TowerChallengeReq
+	(*TowerChallengeResp)(nil),             // 106: card.TowerChallengeResp
+	(*TowerSweepReq)(nil),                  // 107: card.TowerSweepReq
+	(*TowerSweepResp)(nil),                 // 108: card.TowerSweepResp
+	(*TowerRankReq)(nil),                   // 109: card.TowerRankReq
+	(*TowerRankResp)(nil),                  // 110: card.TowerRankResp
+	(ErrorCode)(0),                         // 111: card.ErrorCode
+	(*Formation)(nil),                      // 112: card.Formation
+	(*PlayerTitle)(nil),                    // 113: card.PlayerTitle
+	(*Item)(nil),                           // 114: card.Item
+	(*Hero)(nil),                           // 115: card.Hero
+	(*Equip)(nil),                          // 116: card.Equip
+	(*BattleReport)(nil),                   // 117: card.BattleReport
+	(*Reward)(nil),                         // 118: card.Reward
+	(*RankEntry)(nil),                      // 119: card.RankEntry
+	(*BossRankEntry)(nil),                  // 120: card.BossRankEntry
+	(*Attr)(nil),                           // 121: card.Attr
 }
 var file_client_proto_depIdxs = []int32{
-	1,  // 0: card.KickNotify.reason:type_name -> card.KickReason
-	72, // 1: card.AuthResp.code:type_name -> card.ErrorCode
-	72, // 2: card.HeartbeatResp.code:type_name -> card.ErrorCode
-	72, // 3: card.PlayerInfoResp.code:type_name -> card.ErrorCode
-	73, // 4: card.PlayerInfoResp.formations:type_name -> card.Formation
-	74, // 5: card.PlayerInfoResp.titles:type_name -> card.PlayerTitle
-	72, // 6: card.GachaDrawResp.code:type_name -> card.ErrorCode
-	75, // 7: card.GachaDrawResp.drops:type_name -> card.Item
-	72, // 8: card.SynthesizeHeroResp.code:type_name -> card.ErrorCode
-	76, // 9: card.SynthesizeHeroResp.hero:type_name -> card.Hero
-	75, // 10: card.SynthesizeHeroResp.remaining:type_name -> card.Item
-	72, // 11: card.BagListResp.code:type_name -> card.ErrorCode
-	75, // 12: card.BagListResp.items:type_name -> card.Item
-	77, // 13: card.BagListResp.equips:type_name -> card.Equip
-	72, // 14: card.HeroListResp.code:type_name -> card.ErrorCode
-	76, // 15: card.HeroListResp.heroes:type_name -> card.Hero
-	72, // 16: card.EquipItemResp.code:type_name -> card.ErrorCode
-	76, // 17: card.EquipItemResp.heroes:type_name -> card.Hero
-	77, // 18: card.EquipItemResp.equips:type_name -> card.Equip
-	72, // 19: card.UnequipItemResp.code:type_name -> card.ErrorCode
-	76, // 20: card.UnequipItemResp.hero:type_name -> card.Hero
-	77, // 21: card.UnequipItemResp.equip:type_name -> card.Equip
-	73, // 22: card.SetFormationReq.formation:type_name -> card.Formation
-	72, // 23: card.SetFormationResp.code:type_name -> card.ErrorCode
-	73, // 24: card.SetFormationResp.formation:type_name -> card.Formation
-	72, // 25: card.PveChallengeResp.code:type_name -> card.ErrorCode
-	78, // 26: card.PveChallengeResp.report:type_name -> card.BattleReport
-	79, // 27: card.PveChallengeResp.rewards:type_name -> card.Reward
-	72, // 28: card.PvpListOpponentsResp.code:type_name -> card.ErrorCode
-	80, // 29: card.PvpListOpponentsResp.opponents:type_name -> card.RankEntry
-	72, // 30: card.PvpChallengeResp.code:type_name -> card.ErrorCode
-	78, // 31: card.PvpChallengeResp.report:type_name -> card.BattleReport
-	72, // 32: card.PvpRankResp.code:type_name -> card.ErrorCode
-	80, // 33: card.PvpRankResp.entries:type_name -> card.RankEntry
-	72, // 34: card.UpgradeHeroRarityResp.code:type_name -> card.ErrorCode
-	76, // 35: card.UpgradeHeroRarityResp.hero:type_name -> card.Hero
-	75, // 36: card.UpgradeHeroRarityResp.remaining:type_name -> card.Item
-	72, // 37: card.UpgradeHeroStarResp.code:type_name -> card.ErrorCode
-	76, // 38: card.UpgradeHeroStarResp.hero:type_name -> card.Hero
-	75, // 39: card.UpgradeHeroStarResp.remaining:type_name -> card.Item
-	79, // 40: card.ShopGoods.reward:type_name -> card.Reward
-	72, // 41: card.SynthesizeWeaponResp.code:type_name -> card.ErrorCode
-	77, // 42: card.SynthesizeWeaponResp.equip:type_name -> card.Equip
-	75, // 43: card.SynthesizeWeaponResp.remaining:type_name -> card.Item
-	72, // 44: card.ArenaListOpponentsResp.code:type_name -> card.ErrorCode
-	80, // 45: card.ArenaListOpponentsResp.opponents:type_name -> card.RankEntry
-	72, // 46: card.ArenaChallengeResp.code:type_name -> card.ErrorCode
-	78, // 47: card.ArenaChallengeResp.report:type_name -> card.BattleReport
-	79, // 48: card.ArenaChallengeResp.rewards:type_name -> card.Reward
-	72, // 49: card.ArenaRankResp.code:type_name -> card.ErrorCode
-	80, // 50: card.ArenaRankResp.entries:type_name -> card.RankEntry
-	72, // 51: card.ShopListResp.code:type_name -> card.ErrorCode
-	35, // 52: card.ShopListResp.goods:type_name -> card.ShopGoods
-	72, // 53: card.ShopBuyResp.code:type_name -> card.ErrorCode
-	79, // 54: card.ShopBuyResp.rewards:type_name -> card.Reward
-	72, // 55: card.MonthlyCardInfoResp.code:type_name -> card.ErrorCode
-	36, // 56: card.MonthlyCardInfoResp.cards:type_name -> card.MonthlyCard
-	72, // 57: card.MonthlyCardActivateResp.code:type_name -> card.ErrorCode
-	36, // 58: card.MonthlyCardActivateResp.card:type_name -> card.MonthlyCard
-	72, // 59: card.MonthlyCardClaimResp.code:type_name -> card.ErrorCode
-	36, // 60: card.MonthlyCardClaimResp.card:type_name -> card.MonthlyCard
-	72, // 61: card.BattlePassInfoResp.code:type_name -> card.ErrorCode
-	37, // 62: card.BattlePassInfoResp.state:type_name -> card.PassState
-	72, // 63: card.BattlePassUnlockPremiumResp.code:type_name -> card.ErrorCode
-	37, // 64: card.BattlePassUnlockPremiumResp.state:type_name -> card.PassState
-	72, // 65: card.BattlePassClaimResp.code:type_name -> card.ErrorCode
-	37, // 66: card.BattlePassClaimResp.state:type_name -> card.PassState
-	79, // 67: card.BattlePassClaimResp.rewards:type_name -> card.Reward
-	72, // 68: card.EquipTitleResp.code:type_name -> card.ErrorCode
-	72, // 69: card.CrossBossInfoResp.code:type_name -> card.ErrorCode
-	72, // 70: card.CrossBossChallengeResp.code:type_name -> card.ErrorCode
-	78, // 71: card.CrossBossChallengeResp.report:type_name -> card.BattleReport
-	79, // 72: card.CrossBossChallengeResp.rewards:type_name -> card.Reward
-	72, // 73: card.CrossBossRankResp.code:type_name -> card.ErrorCode
-	81, // 74: card.CrossBossRankResp.entries:type_name -> card.BossRankEntry
-	72, // 75: card.CrossBossClaimWeeklyRewardResp.code:type_name -> card.ErrorCode
-	79, // 76: card.CrossBossClaimWeeklyRewardResp.rewards:type_name -> card.Reward
-	74, // 77: card.CrossBossClaimWeeklyRewardResp.title:type_name -> card.PlayerTitle
-	78, // [78:78] is the sub-list for method output_type
-	78, // [78:78] is the sub-list for method input_type
-	78, // [78:78] is the sub-list for extension type_name
-	78, // [78:78] is the sub-list for extension extendee
-	0,  // [0:78] is the sub-list for field type_name
+	1,   // 0: card.KickNotify.reason:type_name -> card.KickReason
+	111, // 1: card.AuthResp.code:type_name -> card.ErrorCode
+	111, // 2: card.HeartbeatResp.code:type_name -> card.ErrorCode
+	111, // 3: card.PlayerInfoResp.code:type_name -> card.ErrorCode
+	112, // 4: card.PlayerInfoResp.formations:type_name -> card.Formation
+	113, // 5: card.PlayerInfoResp.titles:type_name -> card.PlayerTitle
+	111, // 6: card.GachaDrawResp.code:type_name -> card.ErrorCode
+	114, // 7: card.GachaDrawResp.drops:type_name -> card.Item
+	111, // 8: card.SynthesizeHeroResp.code:type_name -> card.ErrorCode
+	115, // 9: card.SynthesizeHeroResp.hero:type_name -> card.Hero
+	114, // 10: card.SynthesizeHeroResp.remaining:type_name -> card.Item
+	111, // 11: card.BagListResp.code:type_name -> card.ErrorCode
+	114, // 12: card.BagListResp.items:type_name -> card.Item
+	116, // 13: card.BagListResp.equips:type_name -> card.Equip
+	111, // 14: card.HeroListResp.code:type_name -> card.ErrorCode
+	115, // 15: card.HeroListResp.heroes:type_name -> card.Hero
+	111, // 16: card.EquipItemResp.code:type_name -> card.ErrorCode
+	115, // 17: card.EquipItemResp.heroes:type_name -> card.Hero
+	116, // 18: card.EquipItemResp.equips:type_name -> card.Equip
+	111, // 19: card.UnequipItemResp.code:type_name -> card.ErrorCode
+	115, // 20: card.UnequipItemResp.hero:type_name -> card.Hero
+	116, // 21: card.UnequipItemResp.equip:type_name -> card.Equip
+	112, // 22: card.SetFormationReq.formation:type_name -> card.Formation
+	111, // 23: card.SetFormationResp.code:type_name -> card.ErrorCode
+	112, // 24: card.SetFormationResp.formation:type_name -> card.Formation
+	111, // 25: card.PveChallengeResp.code:type_name -> card.ErrorCode
+	117, // 26: card.PveChallengeResp.report:type_name -> card.BattleReport
+	118, // 27: card.PveChallengeResp.rewards:type_name -> card.Reward
+	111, // 28: card.PvpListOpponentsResp.code:type_name -> card.ErrorCode
+	119, // 29: card.PvpListOpponentsResp.opponents:type_name -> card.RankEntry
+	111, // 30: card.PvpChallengeResp.code:type_name -> card.ErrorCode
+	117, // 31: card.PvpChallengeResp.report:type_name -> card.BattleReport
+	111, // 32: card.PvpRankResp.code:type_name -> card.ErrorCode
+	119, // 33: card.PvpRankResp.entries:type_name -> card.RankEntry
+	111, // 34: card.UpgradeHeroRarityResp.code:type_name -> card.ErrorCode
+	115, // 35: card.UpgradeHeroRarityResp.hero:type_name -> card.Hero
+	114, // 36: card.UpgradeHeroRarityResp.remaining:type_name -> card.Item
+	111, // 37: card.UpgradeHeroStarResp.code:type_name -> card.ErrorCode
+	115, // 38: card.UpgradeHeroStarResp.hero:type_name -> card.Hero
+	114, // 39: card.UpgradeHeroStarResp.remaining:type_name -> card.Item
+	118, // 40: card.ShopGoods.reward:type_name -> card.Reward
+	111, // 41: card.SynthesizeWeaponResp.code:type_name -> card.ErrorCode
+	116, // 42: card.SynthesizeWeaponResp.equip:type_name -> card.Equip
+	114, // 43: card.SynthesizeWeaponResp.remaining:type_name -> card.Item
+	111, // 44: card.ArenaListOpponentsResp.code:type_name -> card.ErrorCode
+	119, // 45: card.ArenaListOpponentsResp.opponents:type_name -> card.RankEntry
+	111, // 46: card.ArenaChallengeResp.code:type_name -> card.ErrorCode
+	117, // 47: card.ArenaChallengeResp.report:type_name -> card.BattleReport
+	118, // 48: card.ArenaChallengeResp.rewards:type_name -> card.Reward
+	111, // 49: card.ArenaRankResp.code:type_name -> card.ErrorCode
+	119, // 50: card.ArenaRankResp.entries:type_name -> card.RankEntry
+	111, // 51: card.ShopListResp.code:type_name -> card.ErrorCode
+	35,  // 52: card.ShopListResp.goods:type_name -> card.ShopGoods
+	111, // 53: card.ShopBuyResp.code:type_name -> card.ErrorCode
+	118, // 54: card.ShopBuyResp.rewards:type_name -> card.Reward
+	111, // 55: card.MonthlyCardInfoResp.code:type_name -> card.ErrorCode
+	36,  // 56: card.MonthlyCardInfoResp.cards:type_name -> card.MonthlyCard
+	111, // 57: card.MonthlyCardActivateResp.code:type_name -> card.ErrorCode
+	36,  // 58: card.MonthlyCardActivateResp.card:type_name -> card.MonthlyCard
+	111, // 59: card.MonthlyCardClaimResp.code:type_name -> card.ErrorCode
+	36,  // 60: card.MonthlyCardClaimResp.card:type_name -> card.MonthlyCard
+	111, // 61: card.BattlePassInfoResp.code:type_name -> card.ErrorCode
+	37,  // 62: card.BattlePassInfoResp.state:type_name -> card.PassState
+	111, // 63: card.BattlePassUnlockPremiumResp.code:type_name -> card.ErrorCode
+	37,  // 64: card.BattlePassUnlockPremiumResp.state:type_name -> card.PassState
+	111, // 65: card.BattlePassClaimResp.code:type_name -> card.ErrorCode
+	37,  // 66: card.BattlePassClaimResp.state:type_name -> card.PassState
+	118, // 67: card.BattlePassClaimResp.rewards:type_name -> card.Reward
+	111, // 68: card.EquipTitleResp.code:type_name -> card.ErrorCode
+	111, // 69: card.CrossBossInfoResp.code:type_name -> card.ErrorCode
+	111, // 70: card.CrossBossChallengeResp.code:type_name -> card.ErrorCode
+	117, // 71: card.CrossBossChallengeResp.report:type_name -> card.BattleReport
+	118, // 72: card.CrossBossChallengeResp.rewards:type_name -> card.Reward
+	111, // 73: card.CrossBossRankResp.code:type_name -> card.ErrorCode
+	120, // 74: card.CrossBossRankResp.entries:type_name -> card.BossRankEntry
+	111, // 75: card.CrossBossClaimWeeklyRewardResp.code:type_name -> card.ErrorCode
+	118, // 76: card.CrossBossClaimWeeklyRewardResp.rewards:type_name -> card.Reward
+	113, // 77: card.CrossBossClaimWeeklyRewardResp.title:type_name -> card.PlayerTitle
+	111, // 78: card.QuestListResp.code:type_name -> card.ErrorCode
+	92,  // 79: card.QuestListResp.quests:type_name -> card.QuestProgress
+	111, // 80: card.QuestClaimResp.code:type_name -> card.ErrorCode
+	118, // 81: card.QuestClaimResp.rewards:type_name -> card.Reward
+	111, // 82: card.QuestChestClaimResp.code:type_name -> card.ErrorCode
+	118, // 83: card.QuestChestClaimResp.rewards:type_name -> card.Reward
+	111, // 84: card.MailListResp.code:type_name -> card.ErrorCode
+	93,  // 85: card.MailListResp.mails:type_name -> card.MailItem
+	111, // 86: card.MailClaimResp.code:type_name -> card.ErrorCode
+	118, // 87: card.MailClaimResp.rewards:type_name -> card.Reward
+	111, // 88: card.MailDeleteResp.code:type_name -> card.ErrorCode
+	93,  // 89: card.MailNotify.latest:type_name -> card.MailItem
+	111, // 90: card.ChatHistoryResp.code:type_name -> card.ErrorCode
+	94,  // 91: card.ChatHistoryResp.messages:type_name -> card.ChatMessage
+	111, // 92: card.ChatSendResp.code:type_name -> card.ErrorCode
+	94,  // 93: card.ChatSendResp.message:type_name -> card.ChatMessage
+	94,  // 94: card.ChatNotify.message:type_name -> card.ChatMessage
+	111, // 95: card.ReplayGetResp.code:type_name -> card.ErrorCode
+	117, // 96: card.ReplayGetResp.report:type_name -> card.BattleReport
+	118, // 97: card.MailItem.attachments:type_name -> card.Reward
+	111, // 98: card.EquipEnhanceResp.code:type_name -> card.ErrorCode
+	116, // 99: card.EquipEnhanceResp.equip:type_name -> card.Equip
+	115, // 100: card.EquipEnhanceResp.hero:type_name -> card.Hero
+	111, // 101: card.EquipReforgeResp.code:type_name -> card.ErrorCode
+	116, // 102: card.EquipReforgeResp.equip:type_name -> card.Equip
+	115, // 103: card.EquipReforgeResp.hero:type_name -> card.Hero
+	121, // 104: card.BondInfo.pct:type_name -> card.Attr
+	111, // 105: card.BondListResp.code:type_name -> card.ErrorCode
+	99,  // 106: card.BondListResp.bonds:type_name -> card.BondInfo
+	118, // 107: card.TowerFloorPreview.first_rewards:type_name -> card.Reward
+	118, // 108: card.TowerFloorPreview.sweep_rewards:type_name -> card.Reward
+	111, // 109: card.TowerInfoResp.code:type_name -> card.ErrorCode
+	102, // 110: card.TowerInfoResp.next_floor:type_name -> card.TowerFloorPreview
+	118, // 111: card.TowerInfoResp.sweep_preview:type_name -> card.Reward
+	111, // 112: card.TowerChallengeResp.code:type_name -> card.ErrorCode
+	117, // 113: card.TowerChallengeResp.report:type_name -> card.BattleReport
+	118, // 114: card.TowerChallengeResp.rewards:type_name -> card.Reward
+	111, // 115: card.TowerSweepResp.code:type_name -> card.ErrorCode
+	118, // 116: card.TowerSweepResp.rewards:type_name -> card.Reward
+	111, // 117: card.TowerRankResp.code:type_name -> card.ErrorCode
+	119, // 118: card.TowerRankResp.entries:type_name -> card.RankEntry
+	119, // [119:119] is the sub-list for method output_type
+	119, // [119:119] is the sub-list for method input_type
+	119, // [119:119] is the sub-list for extension type_name
+	119, // [119:119] is the sub-list for extension extendee
+	0,   // [0:119] is the sub-list for field type_name
 }
 
 func init() { file_client_proto_init() }
@@ -4680,7 +7359,7 @@ func file_client_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_client_proto_rawDesc), len(file_client_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   70,
+			NumMessages:   109,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

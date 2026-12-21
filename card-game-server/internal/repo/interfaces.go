@@ -71,7 +71,20 @@ type Title struct {
 	Name     string
 	ExpireAt int64
 }
+type TowerState struct {
+	MaxFloor  int32
+	ReachedAt int64
+	SweepDay  int64
+	Swept     bool
+}
+
+type TowerBoard interface {
+	TowerRank(context.Context, int64, int) ([]*pb.RankEntry, int32, error)
+}
+
 type PlayerState struct {
+	Tower TowerState
+	SocialState
 	Version              int64
 	Titles               map[int32]Title
 	EquippedTitleID      int32
@@ -117,6 +130,13 @@ func cloneMap[K comparable, V proto.Message](m map[K]V) map[K]V {
 
 func (s *PlayerState) Clone() *PlayerState {
 	v := *s
+	v.Daily.Progress = maps.Clone(s.Daily.Progress)
+	v.Daily.Claimed = maps.Clone(s.Daily.Claimed)
+	v.Daily.Chests = maps.Clone(s.Daily.Chests)
+	v.Mail = maps.Clone(s.Mail)
+	if s.Welcome != nil {
+		v.Welcome = proto.Clone(s.Welcome).(*pb.MailItem)
+	}
 	v.Titles = maps.Clone(s.Titles)
 	v.Purchases = maps.Clone(s.Purchases)
 	v.Cards = maps.Clone(s.Cards)

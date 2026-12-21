@@ -268,3 +268,83 @@ func TestMultiNodeReleaseAndRollback(t *testing.T) {
 		t.Fatalf("unexpected active versions: %+v", versions)
 	}
 }
+
+func TestGMMailAndBroadcastIsolation(t *testing.T) {
+	var mailCalled, broadcastCalled bool
+	var gotMailTitle, gotBroadcast string
+	mockAdmin := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/admin/mail/send":
+			var body struct {
+				TargetUID   int64                `json:"target_uid"`
+				Title       string               `json:"title"`
+				Content     string               `json:"content"`
+				Attachments []ops.MailAttachment `json:"attachments"`
+			}
+			_ = json.NewDecoder(r.Body).Decode(&body)
+			mailCalled = true
+			gotMailTitle = body.Title
+			_, _ = w.Write([]byte(`{"code":0,"msg":"ok","mail_id":1001}`))
+		case "/admin/broadcast":
+			var body struct {
+				Content string `json:"content"`
+			}
+			_ = json.NewDecoder(r.Body).Decode(&body)
+			broadcastCalled = true
+			gotBroadcast = body.Content
+			_, _ = w.Write([]byte(`{"code":0,"msg":"ok"}`))
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer mockAdmin.Close()
+
+	srv, err := ops.New(ops.Options{
+		ConfigDir:   t.TempDir(),
+		DataDir:     t.TempDir(),
+		AdminURL:    mockAdmin.URL,
+		AdminSecret: "secret-gm",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	gmSrv := httptest.NewServer(srv.GMHandler(web.GMHandler()))
+	defer gmSrv.Close()
+	relSrv := httptest.NewServer(srv.ReleaseHandler(web.ReleaseHandler()))
+	defer relSrv.Close()
+
+	// 1. GM mail send succeeds on GMHandler
+	mailBody := `{"target_uid":0,"title":"维护补偿","content":"感谢各位好汉支持","attachments":[{"kind":"diamond","id":0,"count":500}]}`
+	resp, err := http.Post(gmSrv.URL+"/api/gm/mail/send", "application/json", strings.NewReader(mailBody))
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp.Body.Close()
+	if resp.StatusCode != 200 || !mailCalled || gotMailTitle != "维护补偿" {
+		t.Fatalf("gm mail send failed: status=%d called=%v title=%q", resp.StatusCode, mailCalled, gotMailTitle)
+	}
+
+	// 2. GM broadcast succeeds on GMHandler
+	bcBody := `{"content":"跨服BOSS即将开启"}`
+	resp2, err := http.Post(gmSrv.URL+"/api/gm/broadcast", "application/json", strings.NewReader(bcBody))
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp2.Body.Close()
+	if resp2.StatusCode != 200 || !broadcastCalled || gotBroadcast != "跨服BOSS即将开启" {
+		t.Fatalf("gm broadcast failed: status=%d called=%v content=%q", resp2.StatusCode, broadcastCalled, gotBroadcast)
+	}
+
+	// 3. Isolation check: ReleaseHandler MUST return 404 for GM mail & broadcast
+	for _, path := range []string{"/api/gm/mail/send", "/api/gm/broadcast"} {
+		iso, err := http.Post(relSrv.URL+path, "application/json", strings.NewReader(`{}`))
+		if err != nil {
+			t.Fatal(err)
+		}
+		iso.Body.Close()
+		if iso.StatusCode != 404 {
+			t.Fatalf("expected ReleaseHandler to return 404 for %s, got %d", path, iso.StatusCode)
+		}
+	}
+}

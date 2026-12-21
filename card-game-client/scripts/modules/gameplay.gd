@@ -115,7 +115,7 @@ func _top() -> void:
 		var x: int = (156+i*173) if special else (911 if i else 197)
 		strip(page,"",x,25,172,46)
 		icon(page,"icon_"+currency,"ui","",x+22,27,43,43)
-		label(page,str(state.player[currency]),x+57,25,92,46,18,MINT if i else PAPER)
+		label(page,str(state.player[currency]),x+57,25,92,46,18,Color("ffe19b") if i else PAPER)
 	framed(button(page,tr("TXT_REFRESH"),1127 if special else 1107,21,130 if special else 150,54,refresh_panel))
 	if special:
 		_exchange("arena_coin" if background_key=="ui_arena" else "boss_coin",868,21)
@@ -237,6 +237,7 @@ func _response(cmd: int, seq: int, data: Dictionary) -> void:
 func reward_name(r: Dictionary) -> String:
 	var id: int = int(r.get("id",0))
 	match r.kind:
+		"pass_exp": return tr("F21_EXP")
 		"diamond": return tr("UI_DIAMOND")
 		"gold": return tr("UI_GOLD")
 		"arena_coin": return tr("UI_ARENA_COIN")
@@ -257,7 +258,10 @@ func reward_icon(parent: Control,r: Dictionary,x: int,y: int,side: int,goods_id:
 	var id: int = int(r.get("id",0))
 	var key: String = r.kind if id==0 else "%s_%d" % [r.kind,id]
 	var folder: String = {"hero":"heroes","equip":"equips"}.get(r.kind,"items")
-	if r.kind in State.CURRENCIES:
+	if r.kind=="pass_exp":
+		key = "icon_mod_battlepass"
+		folder = "ui"
+	elif r.kind in State.CURRENCIES:
 		key = "icon_"+str(r.kind)
 		folder = "ui"
 	var preferred: Array[String] = []
@@ -295,19 +299,29 @@ func rewards_popup(caption: String,rows: Array) -> void:
 	var p: Panel = dialog(caption,980,566)
 	var columns: int = clampi(rows.size(),1,5)
 	var start: int = (980-180*columns)/2
+	var tiles: Control = p
+	if rows.size()>10:
+		var scroll: ScrollContainer = ScrollContainer.new()
+		scroll.position = Vector2(0,75)
+		scroll.size = Vector2(980,383)
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		p.add_child(scroll)
+		tiles = Control.new()
+		tiles.custom_minimum_size = Vector2(950,ceili(rows.size()/5.0)*190)
+		scroll.add_child(tiles)
 	for i: int in rows.size():
 		var x: int = start+(i%columns)*180
 		var y: int = (167 if rows.size()<=5 else 75)+floori(i/5.0)*190
-		var tile: Panel = card(p,x+5,y,170,180)
+		var tile: Panel = card(tiles,x+5,y if tiles==p else y-75,170,180)
 		reward_icon(tile,rows[i],36,12,98)
 		brush(tile,reward_name(rows[i]),9,110,152,36,22)
-		label(tile,"× %d" % rows[i].count,12,144,146,27,17,MINT)
+		label(tile,"× %d" % rows[i].count,12,144,146,27,17,PAPER)
 		tile.pivot_offset = tile.size/2
 		tile.scale = Vector2.ONE*0.78
 		tile.modulate.a = 0
 		var shine: TextureRect = haze(tile,Rect2(-12,-12,194,204),Color("ffd472c9"))
 		var reveal: Tween = tile.create_tween()
-		reveal.tween_interval(i*0.065)
+		reveal.tween_interval(mini(i,9)*0.065)
 		reveal.tween_property(tile,"modulate:a",1.0,0.17)
 		reveal.parallel().tween_property(tile,"scale",Vector2.ONE,0.29).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		reveal.parallel().tween_property(shine,"modulate:a",0,0.5)

@@ -65,6 +65,10 @@ func TestFourNodes(t *testing.T) {
 			}
 		}
 		if n.role == "gate" {
+			gameURL := "http://" + addresses["GAME_ADDR"] + "/admin/"
+			post(t, gameURL+"mail/send", `{"target_uid":10001,"title":"定向投递"}`, key, 200)
+			post(t, gameURL+"broadcast", `{"content":"开服"}`, key, 200)
+			post(t, gameURL+"broadcast", `{"content":"未授权"}`, "", 403)
 			journey(t, dir, key, cluster{"http://" + addresses["LOGIN_ADDR"], addresses["GATE_TCP_ADDR"], "ws://" + addresses[n.addr] + "/ws", nil, func(ctx context.Context) error {
 				cancel()
 				select {
