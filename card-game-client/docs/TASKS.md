@@ -1,6 +1,6 @@
 # 前端研发里程碑与 Codex 执行任务单（TASKS — Godot 4.7.2）
 
-> **协作说明**：前端在 `d:\Antigravity Projects\card-game-client` 独立开发，可与后端 `card-game-server` 并行推进。每个里程碑完成后需通过 Godot 无头自动化测试验收。
+> **协作说明**：前端在本次目标客户端根目录（含 `project.godot`）独立开发和验收，可与同一套目录下的后端 `../card-game-server` 并行推进。每个里程碑完成后需通过 Godot 无头自动化测试验收。
 
 ---
 
@@ -555,7 +555,7 @@
 
 ## F20：主线第一章《水泊聚义》国风剧情对话演出系统（基于《水浒传》原著剧本）
 
-产品经理已完成忠实《水浒传》原著脉络且与 5 关新手引导严格对齐的完整剧本：[docs/STORY_CHAPTER_1.md](file:///d:/Antigravity%20Projects/card-game-client/docs/STORY_CHAPTER_1.md)（含楔子《天罡降世》+ 第 `1-1` 至 `1-5` 关战前/战后全套对白）。
+产品经理已完成忠实《水浒传》原著脉络且与 5 关新手引导严格对齐的完整剧本：[docs/STORY_CHAPTER_1.md](STORY_CHAPTER_1.md)（含楔子《天罡降世》+ 第 `1-1` 至 `1-5` 关战前/战后全套对白）。
 
 请在客户端完整落地**商业级国风剧情对话演出系统**：
 1. **结构化剧情配置与三语支持（`assets/configs/story_ch1.json` + `assets/i18n/extra.csv`）**：

@@ -12,14 +12,14 @@
 
 ### 1. 启动策划专用 GM 平台（`:9090`）
 ```powershell
-cd "d:\Antigravity Projects\card-game-ops"
+cd card-game-ops
 go run ./cmd/gm-panel -addr :9090 -configs ../card-game-server/configs -admin-url http://127.0.0.1:8080 -pass gm-secret
 ```
 访问：`http://127.0.0.1:9090`
 
 ### 2. 启动运维专用版本发布平台（`:9091`）
 ```powershell
-cd "d:\Antigravity Projects\card-game-ops"
+cd card-game-ops
 go run ./cmd/release-panel -addr :9091 -pass ops-secret
 ```
 访问：`http://127.0.0.1:9091`

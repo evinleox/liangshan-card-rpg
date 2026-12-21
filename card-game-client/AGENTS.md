@@ -36,14 +36,18 @@
    - 收到后端错误码 `ERR_MODULE_DISABLED` 时，全局弹窗提示「该玩法暂未开放」，不卡死 UI、不崩溃。
 
 5. **高可维护的模块化 UI 结构**
-   - 每个玩法模块（`campaign`, `arena`, `gacha`, `shop`, `monthlycard`, `battlepass`, `crossboss`, `hero`）拥有独立的 `scenes/modules/<name>/` 与 `scripts/modules/<name>/`，后期新增玩法直接照着 `shop` 抄。
+   - 每个玩法模块（`campaign`, `arena`, `gacha`, `shop`, `monthlycard`, `battlepass`, `crossboss`, `hero`）拥有独立的 `scenes/modules/<name>/` 与 `scripts/modules/<name>/`，新增玩法参考 `shop` 的目录和接口组织，复用公共组件。
 
 ---
 
 ## 3. 验收与测试要求（每个里程碑必须满足）
-声明完成前，必须用 Godot 控制台命令跑通脚本检查与自动化测试脚本（无语法错误、零运行报错）：
+每个里程碑声明完成前，必须通过以下两项 Godot 无头验证，检查退出码与日志，确保无语法错误、运行报错及测试失败。先切换到本次修改的客户端根目录，核对路径和 `project.godot`，不得用其他副本代测。优先使用下列控制台程序，缺失时查找同版本控制台并核实版本，报告实际路径和版本。
 ```powershell
-& "D:\Godot_v4.7.2\Godot_v4.7.2-stable_win64_console.exe" --headless --path "d:\Antigravity Projects\card-game-client" --quit
-& "D:\Godot_v4.7.2\Godot_v4.7.2-stable_win64_console.exe" --headless --path "d:\Antigravity Projects\card-game-client" --script res://tests/run_tests.gd
+$GodotConsole = 'D:\Godot_v4.7.2\Godot_v4.7.2-stable_win64_console.exe'
+if (!(Test-Path -LiteralPath './project.godot' -PathType Leaf) -or !(Test-Path -LiteralPath './tests/run_tests.gd' -PathType Leaf)) { throw '请核对当前客户端根目录和测试入口' }
+& $GodotConsole --headless --path . --quit
+if ($LASTEXITCODE -ne 0) { throw 'Godot 启动检查失败' }
+& $GodotConsole --headless --path . --script res://tests/run_tests.gd
+if ($LASTEXITCODE -ne 0) { throw 'Godot 自动化测试失败' }
 ```
-每次完成后汇报：新增/修改文件列表、无头测试日志摘要、以及打开 Godot 编辑器可直接预览的场景路径。
+普通代码改动执行相关检查和测试，核心逻辑或协议改动执行完整回归。纯文档修改检查内容与差异。验证受阻时说明原因并继续独立工作，完整验收未通过不得宣称里程碑完成。按实际情况汇报变更文件、验证结果及风险，涉及可视化场景时附可预览的场景路径。
